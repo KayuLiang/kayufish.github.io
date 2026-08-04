@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FishMark from '../components/FishMark.astro';
+---
+
+<BaseLayout title="404 — 这条鱼游远了" description="页面不存在。" pageKey="article">
+  <div class="page-shell">
+    <section class="page-intro" style="min-height: 80svh; align-items: center;">
+      <div><FishMark size={64} /><p class="micro-label">404 / LOST CURRENT</p><h1>这条鱼游远了。</h1><p class="page-intro__lead">你寻找的页面不在这片海域，回到首页重新出发吧。</p><p><a class="primary-button" href="/">返回 Home <span>↘</span></a></p></div>
+      <span class="page-intro__index" aria-hidden="true">404</span>
+    </section>
+  </div>
+</BaseLayout>

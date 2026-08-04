@@ -1,0 +1,48 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+
+const project = await getEntry('projects', 'rememorial');
+if (!project) throw new Error('RE: Memorial project entry is missing.');
+const archives = (await getCollection('archives', ({ data }) => data.project === 'rememorial')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="RE: Memorial — 卡鱼 Project" description={project.data.description} pageKey="project" image={project.data.poster}>
+  <article>
+    <div class="page-shell project-hero">
+      <div class="project-hero__title">
+        <div><p class="micro-label">PROJECT / {project.data.year}</p><h1>{project.data.title}<span>{project.data.subtitle}</span></h1></div>
+        <span class="project-status">{project.data.status}</span>
+      </div>
+      <figure class="project-hero__poster"><img src={project.data.poster} alt={project.data.posterAlt} width="1600" height="900" /></figure>
+      <section class="project-overview"><h2>项目概述</h2><p>{project.data.description} 这是一部关于记忆、告别与重逢的视觉叙事游戏。首轮公开以世界观与美术设计为中心，内容将随制作逐步补全。</p></section>
+    </div>
+
+    <section class="archive-board">
+      <div class="page-shell">
+        <SectionHeader title="世界观档案" english="WORLD ARCHIVE" note="每一份档案都有独立、可分享的地址。" />
+        <div class="archive-grid">
+          {archives.map((archive) => (
+            <a class="archive-card reveal" href={`/project/rememorial/archive/${archive.id}/`}>
+              <img src={archive.data.image} alt={archive.data.imageAlt} width="1200" height="900" loading="lazy" />
+              <div class="archive-card__text"><div><p class="micro-label">{archive.data.kind} / {String(archive.data.order).padStart(2, '0')}</p><h3>{archive.data.title}</h3><p>{archive.data.summary}</p></div><strong>OPEN ARCHIVE ↗</strong></div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="design-sections page-shell">
+      <SectionHeader title="美术与开发设计" english="ART & DEVELOPMENT" note="角色、服装、场景与界面将逐项公开。" />
+      <div class="design-grid reveal">
+        <section class="design-cell"><p class="micro-label">01 / CHARACTER</p><h3>角色设计</h3><p>角色比例、轮廓与表情设定的资料入口。正式设计稿整理中。</p></section>
+        <section class="design-cell"><p class="micro-label">02 / COSTUME</p><h3>服装设计</h3><p>服装结构、材质与角色叙事之间的对应关系。资料整理中。</p></section>
+        <section class="design-cell"><p class="micro-label">03 / SCENE</p><h3>场景设计</h3><p>地点、空间气氛与山海世界的视觉线索。资料整理中。</p></section>
+        <section class="design-cell"><p class="micro-label">04 / UI</p><h3>UI / 版式设计</h3><p>界面结构、档案编排与视觉叙事系统。资料整理中。</p></section>
+        <section class="design-cell"><p class="micro-label">05 / LOGO</p><h3>Logo</h3><p>RE: Memorial 的字标与辅助识别系统将在定稿后公开。</p></section>
+        <section class="design-cell"><p class="micro-label">06 / DEV LOG</p><h3>开发日志</h3><p>从玩法原型到可运行版本的过程会同步收录进 Blog。</p></section>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

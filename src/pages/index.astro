@@ -1,0 +1,192 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import FishMark from '../components/FishMark.astro';
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const projects = (await getCollection('projects')).sort((a, b) => b.data.year - a.data.year);
+const latestPosts = posts.slice(0, 3);
+const currentDate = new Date('2026-08-04T00:00:00+08:00');
+const isNew = (date: Date, index: number) => index === 0 || (currentDate.valueOf() - date.valueOf()) / 86400000 <= 14;
+const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(date).replaceAll('/', '.');
+const primaryProject = projects[0];
+---
+
+<BaseLayout title="卡鱼 / Kayu — 山上之海的个人网站" description="卡鱼的个人主页、项目档案与博客记录。" pageKey="home">
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="hero__line-art" viewBox="0 0 1600 430" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 335C164 170 304 332 451 204c140-122 232-139 372-21 140 119 260 91 389-25 117-106 241-122 388-37" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M0 381c185-92 298 36 470-18 168-53 253-160 449-66 183 88 395-34 681-82" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="9 14"/>
+      <path d="m1244 114 80-62 88 62-46 2-42-26-40 26z" fill="currentColor" opacity=".3"/>
+      <path d="M150 239c38-29 79-27 120 5-41 30-82 33-120 5l-38 30 11-35-11-34zM450 303c28-21 57-20 86 3-29 22-58 24-86 4l-27 21 8-25-8-24z" fill="currentColor"/>
+    </svg>
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="hero__eyebrow"><FishMark size={30} /> KAYUFISH.LINK / WELCOME</p>
+        <h1 id="hero-title"><span class="hero__hello">你好 / HELLO</span>不知道是初次见面<br />还是老友重逢，<br />总之，我叫卡鱼。</h1>
+        <p class="hero__body">今后的日子，也请你多多关照啦~</p>
+        <p class="hero__signature">卡鱼 · KAYU / 山上之海</p>
+      </div>
+      <div class="hero__art" aria-label="卡鱼角色立绘">
+        <img class="hero__character" src="/images/kayu-character.png" width="1668" height="2388" alt="白色毛发、橙色纹样与蓝色衣料的卡鱼坐姿立绘" fetchpriority="high" />
+      </div>
+    </div>
+    <a class="hero__scroll" href="#about-kayu">
+      <span>向下滑动以了解更多</span>
+      <svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true"><path d="M12 0v25m-8-8 8 8 8-8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </a>
+  </section>
+
+  <section id="about-kayu" class="home-section bio-section">
+    <div class="page-shell">
+      <SectionHeader title="关于卡鱼" english="IDENTITY ARCHIVE" note="设定、互联网身份与现实研究兴趣。" />
+      <div class="bio-layout">
+        <figure class="bio-portrait reveal">
+          <div class="bio-portrait__label"><span>CHARACTER / 02</span><span>REFERENCE SLOT</span></div>
+          <img src="/images/kayu-character.png" width="1668" height="2388" alt="卡鱼角色局部展示，未来可替换为角色三视图" loading="lazy" />
+        </figure>
+        <div class="bio-cards reveal">
+          <article class="bio-card">
+            <span class="bio-card__number">01</span>
+            <h3>关于设定 <small>LORE / WHO IS KAYU</small></h3>
+            <p>海洋霸主与极北住民的结合体——鲨鱼与白熊在云端相遇，遂成卡鱼。栖居于“山上之海”，掌管时间、梦境与情绪的权柄；姑且可以把我理解为某种尚未写完神谱的幻想种神明，或者不太守规矩的 immortal。</p>
+          </article>
+          <article class="bio-card">
+            <span class="bio-card__number">02</span>
+            <h3>关于互联网身份 <small>ONLINE / THINGS I MAKE</small></h3>
+            <p>我在互联网上什么都做一点：画画、写歌，也用 vibe coding 做游戏。这里会收纳这些创作留下的痕迹。</p>
+            <ul>
+              <li>微博 / 哔哩哔哩：@Kayu_卡鱼鱼</li>
+              <li>小红书：@变态辣酱三大勺</li>
+            </ul>
+          </article>
+          <article class="bio-card">
+            <span class="bio-card__number">03</span>
+            <h3>关于现实生活 <small>RESEARCH / INTERESTS</small></h3>
+            <p>关注 K12 情境下 culturally adapted SEL intervention、国内教育框架中的 gender minority 实践，以及人与 AI 等非人实体如何建立情感关系。也对 MBTI 感兴趣。</p>
+            <ul><li>欢迎聊天交流，但不提供心理咨询。</li></ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {primaryProject && (
+    <section class="home-section" id="project">
+      <div class="page-shell"><SectionHeader title="项目" english="PROJECT" note="每一项创作都拥有完整的展示空间。" /></div>
+      <article class="project-feature reveal">
+        <figure class="project-poster">
+          <img src={primaryProject.data.poster} alt={primaryProject.data.posterAlt} width="1600" height="900" loading="lazy" />
+          <figcaption>PROJECT VISUAL / FIRST EDITION</figcaption>
+        </figure>
+        <div class="project-meta">
+          <div>
+            <h3>{primaryProject.data.title}<span>{primaryProject.data.subtitle}</span></h3>
+            <p>{primaryProject.data.description}</p>
+          </div>
+          <a class="primary-button" href={`/project/${primaryProject.id}/`}>Learn More <span>↘</span></a>
+        </div>
+      </article>
+    </section>
+  )}
+
+  <section class="home-section blog-section" id="blog">
+    <div class="page-shell">
+      <SectionHeader title="卡鱼的一切世界" english="BLOG / THE WORLD OF EVERYTHING ABOUT KAYU" note="创作存档、开发日志与偶尔的碎碎念。" />
+      <div class="blog-board reveal">
+        {latestPosts.map((post, index) => (
+          <a
+            class:list={['blog-card', { 'blog-card--lead': index === 0 }]}
+            href={`/blog/${post.id}/`}
+            data-lightbox-post
+            data-title={post.data.title}
+            data-description={post.data.description}
+            data-cover={post.data.cover}
+            data-cover-alt={post.data.coverAlt}
+            data-date={formatDate(post.data.pubDate)}
+            data-categories={post.data.categories.join(' / ')}
+          >
+            <div class="blog-card__media">
+              <img src={post.data.cover} alt={post.data.coverAlt} width="900" height="620" loading="lazy" />
+              {isNew(post.data.pubDate, index) && <span class="new-label">NEW</span>}
+            </div>
+            <div class="blog-card__content">
+              <div class="blog-card__meta"><time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time><span>{post.data.categories.join(' / ')}</span></div>
+              <h3>{post.data.title}</h3>
+              <p class="blog-card__description">{post.data.description}</p>
+              <div class="blog-card__tags">{post.data.tags.map((tag) => <span>#{tag}</span>)}</div>
+            </div>
+          </a>
+        ))}
+        <div class="blog-board__more"><a class="primary-button" href="/blog/">Learn More <span>↘</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section" id="contact">
+    <div class="page-shell">
+      <SectionHeader title="找到卡鱼" english="ABOUT / CONTACT" note="如果想聊天、交流创作，欢迎从这里出发。" />
+      <div class="contact-strip reveal">
+        <div class="contact-intro"><h3>海面很大，<br />总会再见。</h3><p>这里不放现实身份，只留下公开的创作账号与可抵达的入口。</p></div>
+        <div class="social-list">
+          <a class="social-link" href="https://s.weibo.com/user?q=Kayu_%E5%8D%A1%E9%B1%BC%E9%B1%BC" target="_blank" rel="noreferrer"><span class="social-link__index">01</span><span><strong>微博</strong><small>@Kayu_卡鱼鱼</small></span><span class="social-link__arrow">↗</span></a>
+          <a class="social-link" href="https://search.bilibili.com/upuser?keyword=Kayu_%E5%8D%A1%E9%B1%BC%E9%B1%BC" target="_blank" rel="noreferrer"><span class="social-link__index">02</span><span><strong>哔哩哔哩</strong><small>@Kayu_卡鱼鱼</small></span><span class="social-link__arrow">↗</span></a>
+          <a class="social-link" href="https://www.xiaohongshu.com/search_result?keyword=%E5%8F%98%E6%80%81%E8%BE%A3%E9%85%B1%E4%B8%89%E5%A4%A7%E5%8B%BA" target="_blank" rel="noreferrer"><span class="social-link__index">03</span><span><strong>小红书</strong><small>@变态辣酱三大勺</small></span><span class="social-link__arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="post-lightbox" class="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox__media"><img id="lightbox-image" alt="" /></div>
+    <div class="lightbox__copy">
+      <p id="lightbox-meta" class="micro-label"></p>
+      <h2 id="lightbox-title"></h2>
+      <p id="lightbox-description"></p>
+      <div class="lightbox__actions">
+        <button id="close-lightbox" class="secondary-button" type="button">Close ×</button>
+        <a id="open-full-article" class="primary-button" href="/blog/">Full View <span>↗</span></a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const dialog = document.querySelector<HTMLDialogElement>('#post-lightbox');
+    const image = document.querySelector<HTMLImageElement>('#lightbox-image');
+    const title = document.querySelector<HTMLElement>('#lightbox-title');
+    const description = document.querySelector<HTMLElement>('#lightbox-description');
+    const meta = document.querySelector<HTMLElement>('#lightbox-meta');
+    const full = document.querySelector<HTMLAnchorElement>('#open-full-article');
+    const close = document.querySelector<HTMLButtonElement>('#close-lightbox');
+    let returnScroll = 0;
+    let lightboxActive = false;
+
+    const closePreview = () => {
+      lightboxActive = false;
+      dialog?.close();
+      requestAnimationFrame(() => window.scrollTo({ top: returnScroll, behavior: 'instant' }));
+    };
+
+    document.querySelectorAll<HTMLAnchorElement>('[data-lightbox-post]').forEach((card) => {
+      card.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        returnScroll = window.scrollY;
+        if (image) { image.src = card.dataset.cover ?? ''; image.alt = card.dataset.coverAlt ?? ''; }
+        if (title) title.textContent = card.dataset.title ?? '';
+        if (description) description.textContent = card.dataset.description ?? '';
+        if (meta) meta.textContent = `${card.dataset.date} / ${card.dataset.categories}`;
+        if (full) full.href = card.href;
+        history.pushState({ kayuLightbox: true }, '', card.href);
+        lightboxActive = true;
+        dialog?.showModal();
+      });
+    });
+
+    close?.addEventListener('click', () => history.back());
+    dialog?.addEventListener('cancel', (event) => { event.preventDefault(); history.back(); });
+    dialog?.addEventListener('click', (event) => { if (event.target === dialog) history.back(); });
+    window.addEventListener('popstate', () => { if (lightboxActive) closePreview(); });
+  </script>
+</BaseLayout>

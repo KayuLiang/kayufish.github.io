@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">RE Memorial 概念海报</title>
+  <desc id="desc">白色底面上，以深蓝档案框、橙色花与时间圆环组成的扁平海报。</desc>
+  <rect width="1600" height="900" fill="#f4f4ef"/>
+  <path d="M0 0h410L230 900H0z" fill="#123b5d"/>
+  <path d="M1330 0h270v900h-430z" fill="#ff5a1f"/>
+  <g fill="none" stroke="#17191b">
+    <path d="M330 96h966M300 788h970" stroke-width="4"/>
+    <circle cx="900" cy="430" r="258" stroke-width="2"/>
+    <circle cx="900" cy="430" r="193" stroke-width="1" stroke-dasharray="8 13"/>
+    <path d="M900 105v650M575 430h650" stroke-width="1" opacity=".4"/>
+  </g>
+  <g transform="translate(900 430)">
+    <path d="M0 10c-76-108-76-208 0-242 76 34 76 134 0 242Z" fill="#ff5a1f"/>
+    <path d="M-6 8c-131-20-207-85-180-162 76-36 145 38 180 162Z" fill="#fff" stroke="#17191b" stroke-width="4"/>
+    <path d="M6 8c131-20 207-85 180-162-76-36-145 38-180 162Z" fill="#fff" stroke="#17191b" stroke-width="4"/>
+    <path d="M0 8c98 90 111 188 43 234-81-21-84-122-43-234Z" fill="#123b5d"/>
+    <circle r="26" fill="#17191b"/>
+  </g>
+  <text x="340" y="180" fill="#17191b" font-family="Arial, sans-serif" font-size="30" letter-spacing="9">PROJECT ARCHIVE / 2026</text>
+  <text x="340" y="680" fill="#17191b" font-family="Arial, sans-serif" font-weight="800" font-size="126" letter-spacing="-8">RE: MEMORIAL</text>
+  <text x="346" y="750" fill="#17191b" font-family="sans-serif" font-size="38" letter-spacing="7">再一次向你献上花束</text>
+  <text x="1450" y="120" fill="#fff" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" transform="rotate(90 1450 120)" letter-spacing="6">MEMORY / FAREWELL / REUNION</text>
+</svg>

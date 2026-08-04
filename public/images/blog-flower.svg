@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620">
+  <rect width="900" height="620" fill="#f4f4ef"/>
+  <path d="M0 80h900M0 540h900" stroke="#17191b" stroke-width="3"/>
+  <rect x="70" y="50" width="110" height="520" fill="#123b5d"/>
+  <g transform="translate(520 310)">
+    <path d="M0 8c-69-98-70-190 0-221 70 31 69 123 0 221Z" fill="#ff5a1f"/>
+    <path d="M-4 4c-121-18-190-78-165-149 70-33 133 35 165 149Z" fill="#fff" stroke="#17191b" stroke-width="4"/>
+    <path d="M4 4c121-18 190-78 165-149-70-33-133 35-165 149Z" fill="#fff" stroke="#17191b" stroke-width="4"/>
+    <path d="M0 4c90 83 102 173 40 216-75-20-77-112-40-216Z" fill="#123b5d"/>
+    <circle r="22" fill="#17191b"/>
+  </g>
+  <text x="225" y="105" fill="#17191b" font-family="Arial,sans-serif" font-size="28" letter-spacing="8">VISUAL NOTE / 003</text>
+</svg>

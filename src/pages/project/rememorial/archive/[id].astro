@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const archives = await getCollection('archives', ({ data }) => data.project === 'rememorial');
+  return archives.map((archive) => ({ params: { id: archive.id }, props: { archive } }));
+}
+
+const { archive } = Astro.props;
+const { Content } = await render(archive);
+---
+
+<BaseLayout title={`${archive.data.title} — RE: Memorial 档案`} description={archive.data.summary} pageKey="project" image={archive.data.image}>
+  <article class="archive-detail">
+    <figure class="archive-detail__image"><img src={archive.data.image} alt={archive.data.imageAlt} width="1200" height="900" /></figure>
+    <div class="archive-detail__copy">
+      <p class="micro-label">{archive.data.kind} / RE: MEMORIAL</p>
+      <h1>{archive.data.title}</h1>
+      <p>{archive.data.summary}</p>
+      <div class="prose"><Content /></div>
+      <div class="article-back"><a class="secondary-button" href="/project/rememorial/">← 返回项目档案</a></div>
+    </div>
+  </article>
+</BaseLayout>

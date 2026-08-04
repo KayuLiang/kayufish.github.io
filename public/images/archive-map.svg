@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#eef0ec"/>
+  <g stroke="#123b5d" fill="none">
+    <path d="M0 678c151-192 276-46 402-172 96-96 183-176 310-77 123 96 239 40 488-167" stroke-width="34" opacity=".18"/>
+    <path d="M0 678c151-192 276-46 402-172 96-96 183-176 310-77 123 96 239 40 488-167" stroke-width="4"/>
+    <circle cx="714" cy="428" r="173" stroke-width="3" stroke-dasharray="10 16"/>
+    <circle cx="714" cy="428" r="78" stroke-width="2"/>
+    <path d="M714 175v506M461 428h506" stroke-width="1" opacity=".45"/>
+  </g>
+  <path d="m168 675 196-276 155 187 126-104 175 193z" fill="#123b5d"/>
+  <path d="M0 694c170-48 313 33 452 14 215-29 336-91 748-7v199H0z" fill="#c8e4eb"/>
+  <path d="M979 145c48-38 103-35 158 8-54 40-109 43-158 6l-51 41 14-47-14-46z" fill="#ff5a1f"/>
+  <circle cx="1101" cy="147" r="5" fill="#fff"/>
+  <g fill="#17191b" font-family="Arial,sans-serif">
+    <text x="65" y="92" font-size="30" letter-spacing="7">ARCHIVE MAP / MOUNTAIN SEA</text>
+    <text x="65" y="132" font-size="18" letter-spacing="4">山上之海 / 观测图 01</text>
+    <text x="65" y="835" font-size="18" letter-spacing="4">NOT TO SCALE · FICTIONAL TOPOGRAPHY</text>
+  </g>
+</svg>

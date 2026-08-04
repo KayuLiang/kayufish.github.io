@@ -1,0 +1,29 @@
+<dialog id="options-panel" class="options-panel" aria-labelledby="options-title">
+  <div class="options-panel__edge" aria-hidden="true">OPTIONS / 选项</div>
+  <div class="options-panel__content">
+    <header>
+      <p class="micro-label">DISPLAY & LANGUAGE</p>
+      <h2 id="options-title">设置</h2>
+      <button id="close-options" class="icon-button" type="button" aria-label="关闭设置">×</button>
+    </header>
+
+    <fieldset>
+      <legend>颜色模式</legend>
+      <p>选择会保存在这台设备上。</p>
+      <div class="segmented-options">
+        <label><input type="radio" name="theme" value="system" checked /><span>跟随系统</span></label>
+        <label><input type="radio" name="theme" value="light" /><span>浅色</span></label>
+        <label><input type="radio" name="theme" value="dark" /><span>深色</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>语言</legend>
+      <p>首版内容仅提供中文。</p>
+      <div class="segmented-options">
+        <label><input type="radio" name="language" value="zh" checked /><span>中文</span></label>
+        <label class="is-disabled"><input type="radio" name="language" value="en" disabled /><span>English <small>准备中</small></span></label>
+      </div>
+    </fieldset>
+  </div>
+</dialog>

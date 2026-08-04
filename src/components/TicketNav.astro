@@ -1,0 +1,37 @@
+---
+const pathname = Astro.url.pathname;
+const items = [
+  { href: '/', label: 'Home', key: 'home' },
+  { href: '/project/', label: 'Project', key: 'project' },
+  { href: '/blog/', label: 'Blog', key: 'blog' },
+  { href: '/about/', label: 'About', key: 'about' },
+];
+
+const isActive = (href: string) => href === '/' ? pathname === '/' : pathname.startsWith(href);
+---
+
+<nav id="site-nav" class="ticket-nav" aria-label="主导航" data-visibility="hidden">
+  <div class="ticket-nav__brand" aria-hidden="true">KAYUFISH.LINK</div>
+  <div class="ticket-nav__tabs">
+    {items.map((item) => (
+      <a
+        class:list={['ticket-tab', { 'is-active': isActive(item.href) }]}
+        href={item.href}
+        aria-current={isActive(item.href) ? 'page' : undefined}
+        data-section={item.key}
+      >
+        <span>{item.label}</span>
+        <small>{item.key === 'home' ? '主页' : item.key === 'project' ? '项目' : item.key === 'blog' ? '记录' : '联系'}</small>
+      </a>
+    ))}
+    <button class="ticket-tab ticket-tab--settings" id="open-options" type="button" aria-label="设置" aria-controls="options-panel">
+      <span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+      <small>设置</small>
+    </button>
+  </div>
+  <button class="ticket-nav__collapse" id="collapse-nav" type="button">收起导航 ↑</button>
+</nav>
+
+<button id="nav-reveal-sensor" class="nav-reveal-sensor" type="button" aria-label="展开导航">
+  <span>展开导航 ↓</span>
+</button>

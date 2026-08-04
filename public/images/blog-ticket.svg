@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620">
+  <rect width="900" height="620" fill="#123b5d"/>
+  <g transform="rotate(-8 450 310)">
+    <path d="M125 130h650v90a32 32 0 0 0 0 64v206H125V284a32 32 0 0 0 0-64z" fill="#f4f4ef"/>
+    <path d="M260 130v360" stroke="#17191b" stroke-width="3" stroke-dasharray="10 12"/>
+    <rect x="296" y="173" width="418" height="170" fill="#ff5a1f"/>
+    <path d="M326 389h350M326 422h225" stroke="#17191b" stroke-width="12"/>
+    <text x="186" y="437" font-family="Arial,sans-serif" font-size="32" text-anchor="middle" transform="rotate(-90 186 437)" letter-spacing="6">KAYUFISH.LINK</text>
+  </g>
+</svg>

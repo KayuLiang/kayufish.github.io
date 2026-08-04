@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' }).format(date);
+---
+
+<BaseLayout title={`${post.data.title} — 卡鱼 Blog`} description={post.data.description} pageKey="blog" image={post.data.cover}>
+  <article class="article-shell">
+    <header class="article-header">
+      <div>
+        <p class="micro-label">BLOG / {post.data.categories.join(' · ')}</p>
+        <h1>{post.data.title}</h1>
+        <p class="article-header__description">{post.data.description}</p>
+        <div class="article-meta"><time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time><span>{post.data.tags.map((tag: string) => `#${tag}`).join(' ')}</span></div>
+      </div>
+      <img src={post.data.cover} alt={post.data.coverAlt} width="900" height="620" />
+    </header>
+    <div class="prose"><Content /></div>
+    <div class="article-back"><a class="secondary-button" href="/blog/">← 返回 Blog</a></div>
+  </article>
+</BaseLayout>

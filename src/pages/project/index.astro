@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => b.data.year - a.data.year);
+---
+
+<BaseLayout title="Project — 卡鱼 / Kayu" description="卡鱼的项目与创作档案。" pageKey="project">
+  <div class="page-shell">
+    <header class="page-intro">
+      <div><p class="micro-label">PROJECT / CREATIVE ARCHIVE</p><h1>项目不是橱窗里的缩略图。<br />每一项，都值得完整展开。</h1><p class="page-intro__lead">目前公开《RE: Memorial / 再一次向你献上花束》。后续项目会沿用同等规格继续向下扩展。</p></div>
+      <span class="page-intro__index" aria-hidden="true">P</span>
+    </header>
+    <section class="listing-section project-list">
+      {projects.map((project) => (
+        <article class="project-feature reveal">
+          <figure class="project-poster"><img src={project.data.poster} alt={project.data.posterAlt} width="1600" height="900" /><figcaption>{project.data.year} / {project.data.status}</figcaption></figure>
+          <div class="project-meta"><div><h3>{project.data.title}<span>{project.data.subtitle}</span></h3><p>{project.data.description}</p></div><a class="primary-button" href={`/project/${project.id}/`}>Learn More <span>↘</span></a></div>
+        </article>
+      ))}
+    </section>
+  </div>
+</BaseLayout>

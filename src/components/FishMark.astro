@@ -1,0 +1,22 @@
+---
+interface Props {
+  size?: number;
+  label?: string;
+  class?: string;
+}
+
+const { size = 28, label, class: className = '' } = Astro.props;
+---
+
+<svg
+  class:list={['fish-mark', className]}
+  width={size}
+  height={Math.round(size * 0.62)}
+  viewBox="0 0 48 30"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+>
+  <path d="M3 15 15 4v7C25 2 38 5 45 15c-7 10-20 13-30 4v7L3 15Z" fill="currentColor" />
+  <circle cx="36" cy="12" r="1.8" fill="var(--color-bg)" />
+</svg>

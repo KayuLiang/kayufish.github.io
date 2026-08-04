@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const now = new Date();
+const isNew = (date: Date, index: number) => index === 0 || (now.valueOf() - date.valueOf()) / 86400000 <= 14;
+const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(date).replaceAll('/', '.');
+const filters = ['全部', '创作存档', '开发日志', '卡鱼的碎碎念'];
+---
+
+<BaseLayout title="Blog — 卡鱼的一切世界" description="卡鱼的创作存档、开发日志与碎碎念。" pageKey="blog">
+  <div class="page-shell">
+    <header class="page-intro">
+      <div><p class="micro-label">BLOG / THE WORLD OF EVERYTHING ABOUT KAYU</p><h1>卡鱼的一切世界</h1><p class="page-intro__lead">创作存档、开发日志与没有必要被归得太整齐的碎碎念。最新内容永远从左上角开始。</p></div>
+      <span class="page-intro__index" aria-hidden="true">B</span>
+    </header>
+    <section class="listing-section">
+      <div class="filter-bar" aria-label="按分类筛选">
+        {filters.map((filter, index) => <button class="filter-button" type="button" data-filter={filter} aria-pressed={index === 0 ? 'true' : 'false'}>{filter}</button>)}
+      </div>
+      <div class="blog-index-grid" id="blog-grid">
+        {posts.map((post, index) => (
+          <a class="blog-card" href={`/blog/${post.id}/`} data-blog-entry data-categories={post.data.categories.join('|')}>
+            <div class="blog-card__media"><img src={post.data.cover} alt={post.data.coverAlt} width="900" height="620" loading={index === 0 ? 'eager' : 'lazy'} />{isNew(post.data.pubDate, index) && <span class="new-label">NEW</span>}</div>
+            <div class="blog-card__content"><div class="blog-card__meta"><time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time><span>{post.data.categories.join(' / ')}</span></div><h2>{post.data.title}</h2><p class="blog-card__description">{post.data.description}</p><div class="blog-card__tags">{post.data.tags.map((tag) => <span>#{tag}</span>)}</div></div>
+          </a>
+        ))}
+      </div>
+      <section class="timeline" aria-labelledby="timeline-title">
+        <h2 id="timeline-title">时间线</h2>
+        <div class="timeline-list">
+          {posts.map((post) => <a class="timeline-item" href={`/blog/${post.id}/`}><time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time><strong>{post.data.title}</strong><span>↗</span></a>)}
+        </div>
+      </section>
+    </section>
+  </div>
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const entries = document.querySelectorAll<HTMLElement>('[data-blog-entry]');
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      const filter = button.dataset.filter ?? '全部';
+      buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      entries.forEach((entry) => {
+        const categories = (entry.dataset.categories ?? '').split('|');
+        entry.hidden = filter !== '全部' && !categories.includes(filter);
+      });
+    }));
+  </script>
+</BaseLayout>

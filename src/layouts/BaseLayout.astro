@@ -1,0 +1,61 @@
+---
+import TicketNav from '../components/TicketNav.astro';
+import OptionsPanel from '../components/OptionsPanel.astro';
+import FishMark from '../components/FishMark.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  pageKey?: 'home' | 'project' | 'blog' | 'about' | 'article';
+  image?: string;
+}
+
+const {
+  title,
+  description,
+  pageKey = 'article',
+  image = '/images/kayu-character.png',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="zh-CN" data-ark-theme="ark" data-ark-depth="complex">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FAF7F3" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:type" content="website" />
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        document.documentElement.classList.add('js');
+        try {
+          const saved = localStorage.getItem('kayu-theme');
+          if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body data-page={pageKey}>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <TicketNav />
+    <OptionsPanel />
+    <main id="main-content"><slot /></main>
+    <footer class="site-footer">
+      <FishMark size={34} />
+      <p><strong>卡鱼 / Kayu</strong><span>山上之海，仍在更新。</span></p>
+      <p class="site-footer__domain">KAYUFISH.LINK · 2026</p>
+    </footer>
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>
