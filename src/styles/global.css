@@ -17,6 +17,14 @@
   --ark-ink: var(--color-text);
   --ark-signal: var(--color-signal-orange);
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  /* Typography roles stay on local fallbacks until a reviewed font is installed. */
+  --font-ui: var(--font-sans);
+  --font-display: var(--font-sans);
+  --font-editorial: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+  --font-condensed: "Arial Narrow", "Roboto Condensed", var(--font-sans);
+  --font-script: "Segoe Script", "Brush Script MT", cursive;
+  --font-pixel: "Courier New", monospace;
+  --font-typewriter: "Courier New", "Noto Sans Mono CJK SC", monospace;
   --text-display: clamp(2.5rem, 5vw, 4.5rem);
   --text-page-title: clamp(2rem, 3.5vw, 3rem);
   --text-section-title: clamp(1.75rem, 2.6vw, 2.25rem);
@@ -67,7 +75,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--color-bg); }
-body { margin: 0; min-width: 320px; overflow-x: clip; background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); line-height: 1.75; text-rendering: optimizeLegibility; }
+body { margin: 0; min-width: 320px; overflow-x: clip; background: var(--color-bg); color: var(--color-text); font-family: var(--font-ui); line-height: 1.75; text-rendering: optimizeLegibility; }
 button, input { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
