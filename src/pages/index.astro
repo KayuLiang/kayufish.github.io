@@ -38,37 +38,82 @@ const primaryProject = projects[0];
     </a>
   </section>
 
-  <section id="about-kayu" class="home-section bio-section">
-    <div class="page-shell">
-      <SectionHeader title="关于卡鱼" english="IDENTITY ARCHIVE" note="设定、互联网身份与现实研究兴趣。" />
-      <div class="bio-layout">
-        <figure class="bio-portrait reveal">
-          <div class="bio-portrait__label"><span>CHARACTER / 02</span><span>REFERENCE SLOT</span></div>
-          <img src="/images/kayu-character.png" width="1668" height="2388" alt="卡鱼角色局部展示，未来可替换为角色三视图" loading="lazy" />
+  <section id="about-kayu" class="bio-section" aria-labelledby="about-kayu-title">
+    <div class="page-shell bio-intro">
+      <SectionHeader title="关于卡鱼" english="IDENTITY ARCHIVE" note="从正面开始，认识住在山上之海的卡鱼。" />
+      <div class="bio-intro__copy reveal">
+        <p class="bio-intro__index" aria-hidden="true">01—03</p>
+        <div>
+          <p class="micro-label">CHARACTER TURNAROUND / WORK IN PROGRESS</p>
+          <h2 id="about-kayu-title">先看见角色，<br />再慢慢认识我。</h2>
+        </div>
+        <p>正面与侧面设定已经归档；背面仍在绘制，因此这里保留它应有的位置，不用临时内容假装完成。</p>
+      </div>
+    </div>
+
+    <div class="turnaround-stage reveal" aria-label="卡鱼角色正面、侧面与背面设定展示">
+      <div class="turnaround-stage__sticky">
+        <svg class="turnaround-stage__geometry" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="710" cy="492" r="344" />
+          <circle cx="710" cy="492" r="278" stroke-dasharray="7 13" />
+          <path d="M366 492h688M710 148v688M467 249l486 486M953 249 467 735" />
+          <path class="turnaround-stage__arc" d="M118 742c286-118 504-91 729 19 196 96 385 90 635-28" />
+          <path class="turnaround-stage__measure" d="M190 205h218m-218 0v26m218-26v26M1210 178h196m-196 0v26m196-26v26" />
+        </svg>
+
+        <div class="turnaround-stage__title" aria-hidden="true">
+          <span>KAYU</span>
+          <span>卡鱼</span>
+        </div>
+
+        <figure class="turnaround-view turnaround-view--side">
+          <figcaption><span>VIEW / 02</span><strong>侧面 · SIDE</strong></figcaption>
+          <img src="/images/characters/kayu-side.webp" width="1559" height="2600" alt="卡鱼角色侧面设定" loading="lazy" />
+          <span class="turnaround-view__halftone" aria-hidden="true"></span>
         </figure>
-        <div class="bio-cards reveal">
-          <article class="bio-card">
-            <span class="bio-card__number">01</span>
-            <h3>关于设定 <small>LORE / WHO IS KAYU</small></h3>
-            <p>海洋霸主与极北住民的结合体——鲨鱼与白熊在云端相遇，遂成卡鱼。栖居于“山上之海”，掌管时间、梦境与情绪的权柄；姑且可以把我理解为某种尚未写完神谱的幻想种神明，或者不太守规矩的 immortal。</p>
-          </article>
-          <article class="bio-card">
-            <span class="bio-card__number">02</span>
-            <h3>关于互联网身份 <small>ONLINE / THINGS I MAKE</small></h3>
-            <p>我在互联网上什么都做一点：画画、写歌，也用 vibe coding 做游戏。这里会收纳这些创作留下的痕迹。</p>
-            <ul>
-              <li>微博 / 哔哩哔哩：@Kayu_卡鱼鱼</li>
-              <li>小红书：@变态辣酱三大勺</li>
-            </ul>
-          </article>
-          <article class="bio-card">
-            <span class="bio-card__number">03</span>
-            <h3>关于现实生活 <small>RESEARCH / INTERESTS</small></h3>
-            <p>关注 K12 情境下 culturally adapted SEL intervention、国内教育框架中的 gender minority 实践，以及人与 AI 等非人实体如何建立情感关系。也对 MBTI 感兴趣。</p>
-            <ul><li>欢迎聊天交流，但不提供心理咨询。</li></ul>
-          </article>
+
+        <figure class="turnaround-view turnaround-view--front">
+          <figcaption><span>VIEW / 01</span><strong>正面 · FRONT</strong></figcaption>
+          <img src="/images/characters/kayu-front.webp" width="1678" height="2600" alt="卡鱼角色正面设定" loading="lazy" />
+        </figure>
+
+        <figure class="turnaround-view turnaround-view--rear" aria-label="卡鱼角色背面设定尚在绘制">
+          <figcaption><span>VIEW / 03</span><strong>背面 · REAR</strong></figcaption>
+          <div class="rear-placeholder" aria-hidden="true">
+            <svg viewBox="0 0 320 760">
+              <path d="M160 45v650M82 181c35-33 121-33 156 0M104 205c-17 89-16 188 3 282M216 205c17 89 16 188-3 282M107 487l-33 197M213 487l33 197" />
+              <circle cx="160" cy="127" r="54" />
+              <path stroke-dasharray="6 11" d="M38 340h244M66 539h188" />
+            </svg>
+            <p><span>DRAWING IN PROGRESS</span>背面设定绘制中</p>
+          </div>
+        </figure>
+
+        <div class="turnaround-stage__legend" aria-hidden="true">
+          <span>正面保留原始色彩</span>
+          <span>侧面作为勘探底图</span>
+          <span>背面等待正式设定</span>
         </div>
       </div>
+    </div>
+
+    <div class="page-shell bio-notes reveal">
+      <article class="bio-note bio-note--lead">
+        <p class="micro-label">WHO IS KAYU / 山上之海</p>
+        <h3>鲨鱼与白熊，在云端相遇。</h3>
+        <p>卡鱼是诞生于海与极地想象之间的幻想角色，住在“山上之海”。关于时间、梦境与情绪的能力仍会继续生长；比起写死的神谱，我更愿意把他留成一段可以不断续写的设定。</p>
+      </article>
+      <article class="bio-note">
+        <span class="bio-note__number">01</span>
+        <h3>我在创作</h3>
+        <p>画画、写歌，也做游戏。这个网站负责把散落在互联网各处的作品重新收回来。</p>
+      </article>
+      <article class="bio-note">
+        <span class="bio-note__number">02</span>
+        <h3>我在关注</h3>
+        <p>教育情境中的社会情感学习与性别少数实践，以及人与 AI 等非人主体如何建立情感关系。</p>
+        <small>欢迎交流；这里不提供心理咨询。</small>
+      </article>
     </div>
   </section>
 

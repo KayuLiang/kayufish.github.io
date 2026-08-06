@@ -144,8 +144,11 @@ try {
 
   await cdp.evaluate(`localStorage.setItem('kayu-theme','light'); document.documentElement.dataset.theme='light'; document.querySelector('.bio-section')?.scrollIntoView();`);
   await pause(850);
-  results.bioVisual = await cdp.evaluate(`(() => { const el = document.querySelector('.bio-cards'); const section = document.querySelector('.bio-section'); return { scrollY, sectionTop: Math.round(section.getBoundingClientRect().top), cardTop: Math.round(el.getBoundingClientRect().top), visible: el.dataset.visible, opacity: getComputedStyle(el).opacity }; })()`);
+  results.bioVisual = await cdp.evaluate(`(() => { const el = document.querySelector('.turnaround-stage'); const section = document.querySelector('.bio-section'); return { scrollY, sectionTop: Math.round(section.getBoundingClientRect().top), stageTop: Math.round(el.getBoundingClientRect().top), visible: el.dataset.visible, opacity: getComputedStyle(el).opacity, frontLoaded: document.querySelector('.turnaround-view--front img')?.complete, sideLoaded: document.querySelector('.turnaround-view--side img')?.complete }; })()`);
   await cdp.screenshot('home-bio-1440.png');
+  await cdp.evaluate(`scrollBy(0, Math.round(innerHeight * .78))`);
+  await pause(500);
+  await cdp.screenshot('home-turnaround-1440.png');
   await cdp.evaluate(`document.querySelector('#project')?.scrollIntoView()`);
   await pause(850);
   results.projectVisual = await cdp.evaluate(`(() => { const el = document.querySelector('.project-feature'); return { scrollY, top: Math.round(el.getBoundingClientRect().top), visible: el.dataset.visible, opacity: getComputedStyle(el).opacity }; })()`);
@@ -182,6 +185,9 @@ try {
     return { width: innerWidth, scrollWidth: document.documentElement.scrollWidth, overflow: document.documentElement.scrollWidth > innerWidth, navLeft: Math.round(nav.getBoundingClientRect().left), navHeight: Math.round(nav.getBoundingClientRect().height), targets };
   })()`);
   await cdp.screenshot('home-375.png');
+  await cdp.evaluate(`(() => { const stage = document.querySelector('.turnaround-stage'); scrollTo(0, Math.round(stage.offsetTop + innerHeight * .62)); })()`);
+  await pause(550);
+  await cdp.screenshot('home-turnaround-375.png');
 
   console.log(JSON.stringify(results, null, 2));
 } finally {
