@@ -87,10 +87,22 @@ if (homeMain && homeScenes.length) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let activeScene = 0;
   let transitionLocked = false;
-  let wheelIntent = 0;
-  let wheelReset = 0;
+  let wheelSettleTimer = 0;
+  let wheelFrame = 0;
   let wheelBlockedUntil = 0;
   let scrollTimer = 0;
+
+  type WheelGesture = {
+    from: number;
+    to: number;
+    direction: 'forward' | 'backward';
+    variant: 'juice' | 'layer';
+    targetProgress: number;
+    renderedProgress: number;
+    settling: boolean;
+  };
+
+  let wheelGesture: WheelGesture | null = null;
 
   const wait = (duration: number) => new Promise((resolve) => window.setTimeout(resolve, duration));
 
@@ -124,16 +136,131 @@ if (homeMain && homeScenes.length) {
     homeMain.style.scrollBehavior = previousBehavior;
   };
 
+  const resetTransitionLayer = () => {
+    if (!transitionLayer) return;
+    transitionLayer.classList.remove('is-running', 'is-interactive');
+    transitionLayer.style.removeProperty('transition');
+    transitionLayer.style.removeProperty('transform');
+    transitionLayer.style.removeProperty('--scene-drag-progress');
+    transitionLayer.removeAttribute('data-drag-progress');
+    transitionLayer.removeAttribute('data-variant');
+    transitionLayer.removeAttribute('data-direction');
+  };
+
   const finishTransition = (from: number, to: number) => {
     homeScenes[from]?.classList.remove('is-scene-leaving');
     homeScenes[to]?.classList.remove('is-scene-entering');
-    transitionLayer?.classList.remove('is-running');
-    transitionLayer?.removeAttribute('data-variant');
-    transitionLayer?.removeAttribute('data-direction');
+    resetTransitionLayer();
     homeMain.removeAttribute('data-transitioning');
     transitionLocked = false;
     wheelBlockedUntil = performance.now() + 260;
     window.dispatchEvent(new CustomEvent('kayu:scenechange', { detail: { from, to } }));
+  };
+
+  const applyWheelProgress = (gesture: WheelGesture, progress: number) => {
+    if (!transitionLayer) return;
+    const clamped = Math.max(0, Math.min(1, progress));
+    const offset = gesture.direction === 'forward'
+      ? (1 - clamped) * 100
+      : (-1 + clamped) * 100;
+    transitionLayer.style.setProperty('--scene-drag-progress', clamped.toFixed(4));
+    transitionLayer.style.transform = `translateY(${offset.toFixed(3)}%)`;
+    transitionLayer.dataset.dragProgress = clamped.toFixed(3);
+  };
+
+  const renderWheelProgress = () => {
+    wheelFrame = 0;
+    const gesture = wheelGesture;
+    if (!gesture || gesture.settling) return;
+    gesture.renderedProgress += (gesture.targetProgress - gesture.renderedProgress) * 0.24;
+    if (Math.abs(gesture.targetProgress - gesture.renderedProgress) < 0.001) {
+      gesture.renderedProgress = gesture.targetProgress;
+    }
+    applyWheelProgress(gesture, gesture.renderedProgress);
+    if (gesture.renderedProgress !== gesture.targetProgress) {
+      wheelFrame = window.requestAnimationFrame(renderWheelProgress);
+    }
+  };
+
+  const requestWheelRender = () => {
+    if (!wheelFrame) wheelFrame = window.requestAnimationFrame(renderWheelProgress);
+  };
+
+  const settleWheelGesture = async (commit: boolean) => {
+    const gesture = wheelGesture;
+    if (!gesture || gesture.settling) return;
+    gesture.settling = true;
+    window.clearTimeout(wheelSettleTimer);
+    window.cancelAnimationFrame(wheelFrame);
+    wheelFrame = 0;
+
+    if (!commit) {
+      if (transitionLayer && !reducedMotion.matches) {
+        transitionLayer.style.transition = 'transform 360ms cubic-bezier(.22,.78,.18,1)';
+        applyWheelProgress(gesture, 0);
+        await wait(360);
+      }
+      homeScenes[gesture.from]?.classList.remove('is-scene-leaving');
+      homeScenes[gesture.to]?.classList.remove('is-scene-entering');
+      resetTransitionLayer();
+      homeMain.removeAttribute('data-transitioning');
+      wheelGesture = null;
+      transitionLocked = false;
+      wheelBlockedUntil = performance.now() + 90;
+      return;
+    }
+
+    if (transitionLayer && !reducedMotion.matches) {
+      transitionLayer.style.transition = 'transform 260ms cubic-bezier(.16,.84,.24,1)';
+      applyWheelProgress(gesture, 1);
+      await wait(260);
+    }
+
+    jumpToScene(gesture.to);
+    setActiveScene(gesture.to);
+
+    if (transitionLayer && !reducedMotion.matches) {
+      transitionLayer.style.transition = 'transform 400ms cubic-bezier(.7,0,.2,1)';
+      transitionLayer.style.transform = gesture.direction === 'forward'
+        ? 'translateY(-108%)'
+        : 'translateY(108%)';
+      await wait(400);
+    }
+
+    wheelGesture = null;
+    finishTransition(gesture.from, gesture.to);
+  };
+
+  const beginWheelGesture = (delta: number) => {
+    const direction = delta > 0 ? 'forward' : 'backward';
+    const to = activeScene + (direction === 'forward' ? 1 : -1);
+    if (!homeScenes[to]) return null;
+
+    const isJuiceTransition = (activeScene === 0 && to === 1) || (activeScene === 1 && to === 0);
+    const gesture: WheelGesture = {
+      from: activeScene,
+      to,
+      direction,
+      variant: isJuiceTransition ? 'juice' : 'layer',
+      targetProgress: 0,
+      renderedProgress: 0,
+      settling: false,
+    };
+
+    wheelGesture = gesture;
+    transitionLocked = true;
+    homeMain.dataset.transitioning = 'true';
+    homeScenes[gesture.from]?.classList.add('is-scene-leaving');
+    homeScenes[gesture.to]?.classList.add('is-scene-entering');
+
+    if (transitionLayer) {
+      transitionLayer.dataset.variant = gesture.variant;
+      transitionLayer.dataset.direction = gesture.direction;
+      transitionLayer.classList.add('is-interactive');
+      transitionLayer.style.transition = 'none';
+      applyWheelProgress(gesture, 0);
+    }
+    return gesture;
   };
 
   const goToScene = async (requestedIndex: number) => {
@@ -171,14 +298,28 @@ if (homeMain && homeScenes.length) {
   homeMain.addEventListener('wheel', (event) => {
     if (document.querySelector('dialog[open]') || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
     event.preventDefault();
-    if (transitionLocked || performance.now() < wheelBlockedUntil) return;
-    wheelIntent += event.deltaY;
-    window.clearTimeout(wheelReset);
-    wheelReset = window.setTimeout(() => { wheelIntent = 0; }, 160);
-    if (Math.abs(wheelIntent) < 24) return;
-    const direction = wheelIntent > 0 ? 1 : -1;
-    wheelIntent = 0;
-    void goToScene(activeScene + direction);
+    if (performance.now() < wheelBlockedUntil) return;
+    if (transitionLocked && (!wheelGesture || wheelGesture.settling)) return;
+
+    const normalizedDelta = event.deltaMode === WheelEvent.DOM_DELTA_LINE
+      ? event.deltaY * 16
+      : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
+        ? event.deltaY * window.innerHeight
+        : event.deltaY;
+    if (Math.abs(normalizedDelta) < 0.5) return;
+
+    const gesture = wheelGesture ?? beginWheelGesture(normalizedDelta);
+    if (!gesture || gesture.settling) return;
+    const directionFactor = gesture.direction === 'forward' ? 1 : -1;
+    gesture.targetProgress = Math.max(0, Math.min(0.5, gesture.targetProgress + (normalizedDelta * directionFactor) / 900));
+    requestWheelRender();
+
+    window.clearTimeout(wheelSettleTimer);
+    if (gesture.targetProgress >= 0.5) {
+      void settleWheelGesture(true);
+    } else {
+      wheelSettleTimer = window.setTimeout(() => { void settleWheelGesture(false); }, 190);
+    }
   }, { passive: false });
 
   window.addEventListener('keydown', (event) => {

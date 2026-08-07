@@ -5,7 +5,7 @@ import { join } from 'node:path';
 
 const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 const PORT = 9333;
-const BASE = 'http://127.0.0.1:4321/';
+const BASE = 'http://localhost:4321/';
 const outputDir = join(process.cwd(), 'qa', 'screenshots');
 const profile = await mkdtemp(join(tmpdir(), 'kayufish-edge-'));
 await mkdir(outputDir, { recursive: true });
@@ -137,10 +137,45 @@ try {
     };
   })()`);
   await cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 720, y: 720, deltaX: 0, deltaY: 180 });
-  await pause(360);
-  results.juiceMidpoint = await cdp.evaluate(`(() => ({ running: document.querySelector('#scene-transition')?.classList.contains('is-running'), variant: document.querySelector('#scene-transition')?.dataset.variant, active: document.documentElement.dataset.homeScene }))()`);
-  await cdp.screenshot('home-juice-transition-1440.png');
-  await pause(920);
+  await pause(110);
+  results.wheelPartial = await cdp.evaluate(`(() => {
+    const layer = document.querySelector('#scene-transition');
+    return {
+      interactive: layer?.classList.contains('is-interactive'),
+      variant: layer?.dataset.variant,
+      progress: Number(layer?.dataset.dragProgress ?? 0),
+      active: document.documentElement.dataset.homeScene,
+      scrollTop: Math.round(document.querySelector('#main-content')?.scrollTop ?? -1)
+    };
+  })()`);
+  await cdp.screenshot('home-juice-partial-1440.png');
+
+  await cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 720, y: 720, deltaX: 0, deltaY: -150 });
+  await pause(640);
+  results.wheelReversal = await cdp.evaluate(`(() => {
+    const layer = document.querySelector('#scene-transition');
+    return {
+      interactive: layer?.classList.contains('is-interactive'),
+      active: document.documentElement.dataset.homeScene,
+      scrollTop: Math.round(document.querySelector('#main-content')?.scrollTop ?? -1)
+    };
+  })()`);
+
+  for (let notch = 0; notch < 3; notch += 1) {
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 720, y: 720, deltaX: 0, deltaY: 180 });
+    await pause(36);
+  }
+  await pause(120);
+  results.wheelCommitted = await cdp.evaluate(`(() => {
+    const layer = document.querySelector('#scene-transition');
+    return {
+      interactive: layer?.classList.contains('is-interactive'),
+      progress: Number(layer?.dataset.dragProgress ?? 0),
+      active: document.documentElement.dataset.homeScene
+    };
+  })()`);
+  await cdp.screenshot('home-juice-committed-1440.png');
+  await pause(560);
 
   results.desktopInteractions = await cdp.evaluate(`(async () => {
     const nav = document.querySelector('#site-nav');
@@ -163,18 +198,18 @@ try {
 
   await cdp.evaluate(`(() => { try { localStorage.setItem('kayu-theme','light'); } catch {} document.documentElement.dataset.theme='light'; document.querySelector('.bio-section')?.scrollIntoView(); })()`);
   await pause(850);
-  results.bioVisual = await cdp.evaluate(`(() => { const el = document.querySelector('.about-composite__stage'); const section = document.querySelector('.bio-section'); return { scrollY, sectionTop: Math.round(section.getBoundingClientRect().top), stageTop: Math.round(el.getBoundingClientRect().top), visible: el.dataset.visible, opacity: getComputedStyle(el).opacity, frontLoaded: document.querySelector('.about-art__front img')?.complete, sideLoaded: document.querySelector('.about-art__sketch img')?.complete, topicCount: document.querySelectorAll('.about-topic').length }; })()`);
+  results.bioVisual = await cdp.evaluate(`(() => { const el = document.querySelector('.about-composite__stage'); const section = document.querySelector('.bio-section'); if (!el || !section) return { missing: true, url: location.href }; return { scrollY, sectionTop: Math.round(section.getBoundingClientRect().top), stageTop: Math.round(el.getBoundingClientRect().top), visible: el.dataset.visible, opacity: getComputedStyle(el).opacity, frontLoaded: document.querySelector('.about-art__front img')?.complete, sideLoaded: document.querySelector('.about-art__sketch img')?.complete, topicCount: document.querySelectorAll('.about-topic').length }; })()`);
   await cdp.screenshot('home-bio-1440.png');
   await cdp.evaluate(`scrollBy(0, Math.round(innerHeight * .52))`);
   await pause(500);
   await cdp.screenshot('home-turnaround-1440.png');
   await cdp.evaluate(`document.querySelector('#project')?.scrollIntoView()`);
   await pause(850);
-  results.projectVisual = await cdp.evaluate(`(() => { const el = document.querySelector('.project-feature'); return { scrollY, top: Math.round(el.getBoundingClientRect().top), visible: el.dataset.visible, opacity: getComputedStyle(el).opacity }; })()`);
+  results.projectVisual = await cdp.evaluate(`(() => { const el = document.querySelector('.project-feature'); if (!el) return { missing: true, url: location.href }; return { scrollY, top: Math.round(el.getBoundingClientRect().top), visible: el.dataset.visible, opacity: getComputedStyle(el).opacity }; })()`);
   await cdp.screenshot('home-project-1440.png');
   await cdp.evaluate(`document.querySelector('#blog')?.scrollIntoView()`);
   await pause(850);
-  results.blogVisual = await cdp.evaluate(`(() => { const el = document.querySelector('.blog-board'); return { scrollY, top: Math.round(el.getBoundingClientRect().top), visible: el.dataset.visible, opacity: getComputedStyle(el).opacity }; })()`);
+  results.blogVisual = await cdp.evaluate(`(() => { const el = document.querySelector('.blog-board'); if (!el) return { missing: true, url: location.href }; return { scrollY, top: Math.round(el.getBoundingClientRect().top), visible: el.dataset.visible, opacity: getComputedStyle(el).opacity }; })()`);
   await cdp.screenshot('home-blog-1440.png');
 
   results.lightboxOpen = await cdp.evaluate(`(async () => {
@@ -192,9 +227,16 @@ try {
     return { closedAfterBack: !document.querySelector('#post-lightbox')?.open, homePath: location.pathname };
   })()`);
 
+  if (await cdp.evaluate(`location.pathname !== '/'`)) {
+    const homeLoaded = cdp.wait('Page.loadEventFired');
+    await cdp.send('Page.navigate', { url: BASE });
+    await homeLoaded;
+    await pause(550);
+  }
+
   await cdp.evaluate(`document.querySelector('#contact')?.scrollIntoView()`);
   await pause(550);
-  results.contactVisual = await cdp.evaluate(`(() => { const scene = document.querySelector('#contact'); return { active: document.documentElement.dataset.homeScene, top: Math.round(scene.getBoundingClientRect().top), height: Math.round(scene.getBoundingClientRect().height), overflow: scene.scrollHeight > scene.clientHeight }; })()`);
+  results.contactVisual = await cdp.evaluate(`(() => { const scene = document.querySelector('#contact'); if (!scene) return { missing: true, url: location.href }; return { active: document.documentElement.dataset.homeScene, top: Math.round(scene.getBoundingClientRect().top), height: Math.round(scene.getBoundingClientRect().height), overflow: scene.scrollHeight > scene.clientHeight }; })()`);
   await cdp.screenshot('home-contact-1440.png');
   await cdp.evaluate(`document.querySelector('[data-scene-target="0"]')?.click()`);
   await pause(850);

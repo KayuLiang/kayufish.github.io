@@ -618,7 +618,7 @@ img, svg { display: block; max-width: 100%; }
 }
 
 /* Home story controller: five viewport-sized scenes with native snap as the
-   baseline and a JS-enhanced one-wheel / one-scene transition. */
+   baseline and a damped, reversible wheel-driven transition. */
 body[data-page="home"] { height: 100svh; overflow: hidden; }
 body[data-page="home"] #main-content { height: 100svh; overflow-x: clip; overflow-y: auto; overscroll-behavior-y: contain; scroll-behavior: smooth; scroll-snap-type: y mandatory; scrollbar-width: none; }
 body[data-page="home"] #main-content::-webkit-scrollbar { display: none; }
@@ -640,8 +640,10 @@ body[data-page="home"] .ticket-nav__tabs { grid-template-columns: repeat(5,minma
 .scene-transition__surface i:nth-child(3) { left: 55%; width: 14px; animation-delay: -.45s; }
 .scene-transition__surface i:nth-child(4) { left: 72%; width: 27px; animation-delay: -.9s; }
 .scene-transition__surface i:nth-child(5) { left: 88%; width: 20px; animation-delay: -.58s; }
-.scene-transition.is-running { visibility: visible; }
-.scene-transition.is-running[data-variant="juice"] .scene-transition__surface i { animation: juice-bubble 1.15s ease-in infinite; }
+.scene-transition.is-running,
+.scene-transition.is-interactive { visibility: visible; }
+.scene-transition.is-running[data-variant="juice"] .scene-transition__surface i,
+.scene-transition.is-interactive[data-variant="juice"] .scene-transition__surface i { animation: juice-bubble 1.15s ease-in infinite; }
 .scene-transition.is-running[data-variant="juice"][data-direction="forward"] { animation: juice-rise 1.08s cubic-bezier(.7,0,.2,1) both; }
 .scene-transition.is-running[data-variant="juice"][data-direction="backward"] { animation: juice-return 1.08s cubic-bezier(.7,0,.2,1) both; }
 .scene-transition[data-variant="layer"] .scene-transition__surface { background: #18375f; }
