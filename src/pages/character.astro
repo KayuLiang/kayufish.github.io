@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FishMark from '../components/FishMark.astro';
+---
+
+<BaseLayout
+  title="稿件与立绘 — 卡鱼 / Kayu"
+  description="卡鱼角色的全装、外裤、基础体、侧面设定与视觉稿件展厅。"
+  pageKey="about"
+  image="/images/characters/kayu-front-full.webp"
+  depth="maximal"
+>
+  <div class="character-gallery">
+    <section class="gallery-hero" aria-labelledby="gallery-title">
+      <div class="gallery-hero__halftone" aria-hidden="true"></div>
+      <div class="gallery-hero__word" aria-hidden="true"><span>KAYU’S</span><span>MENU</span></div>
+
+      <div class="gallery-hero__stack" aria-hidden="true">
+        <img class="gallery-hero__ghost gallery-hero__ghost--base" src="/images/characters/kayu-front-base.webp" width="1673" height="2800" alt="" />
+        <img class="gallery-hero__ghost gallery-hero__ghost--trousers" src="/images/characters/kayu-front-trousers.webp" width="1673" height="2800" alt="" />
+        <img class="gallery-hero__character" src="/images/characters/kayu-front-full.webp" width="1807" height="2800" alt="" />
+      </div>
+
+      <div class="liquid-glass gallery-hero__glass">
+        <p class="micro-label"><FishMark size={22} /> CHARACTER ART / 原稿展厅</p>
+        <h1 id="gallery-title">稿件<br />与立绘</h1>
+        <p>这里收录角色当前已经完成的版本。点击服装状态可以直接比较差异；侧面与视觉稿条放在后面，背面会在正式完成后补入。</p>
+        <a class="collage-cta collage-cta--dark" href="#outfit-viewer"><span>开始查看</span><strong aria-hidden="true">↓</strong></a>
+      </div>
+
+      <p class="gallery-hero__credit">ILLUSTRATION ARCHIVE / KAYU · 2026</p>
+    </section>
+
+    <section id="outfit-viewer" class="gallery-section gallery-outfits page-shell" aria-labelledby="outfit-title">
+      <header class="gallery-section__heading reveal">
+        <p class="micro-label">FRONT VIEW / OUTFIT LAYERS</p>
+        <h2 id="outfit-title">正面立绘</h2>
+        <p>同一套角色比例，按服装完成度拆成三个可比较状态。</p>
+      </header>
+
+      <div class="outfit-viewer reveal" data-outfit="full">
+        <figure class="outfit-viewer__stage">
+          <div class="outfit-viewer__shadow" aria-hidden="true"></div>
+          <img id="outfit-image" src="/images/characters/kayu-front-full.webp" width="1807" height="2800" alt="卡鱼角色正面全装立绘" />
+          <figcaption id="outfit-caption"><span>当前显示</span><strong>全装 / FULL</strong></figcaption>
+        </figure>
+
+        <div class="outfit-viewer__controls" aria-label="选择服装状态">
+          <button type="button" aria-pressed="true" data-outfit-button data-src="/images/characters/kayu-front-full.webp" data-alt="卡鱼角色正面全装立绘" data-label="全装 / FULL">
+            <span>FULL</span><strong>全装</strong><small>完整服装与披肩</small>
+          </button>
+          <button type="button" aria-pressed="false" data-outfit-button data-src="/images/characters/kayu-front-trousers.webp" data-alt="卡鱼角色正面外裤立绘" data-label="外裤 / TROUSERS">
+            <span>TROUSERS</span><strong>外裤</strong><small>保留外裤结构</small>
+          </button>
+          <button type="button" aria-pressed="false" data-outfit-button data-src="/images/characters/kayu-front-base.webp" data-alt="卡鱼角色正面基础体立绘" data-label="基础体 / BASE">
+            <span>BASE</span><strong>基础体</strong><small>用于检查身体比例</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section gallery-side" aria-labelledby="side-title">
+      <div class="gallery-side__blueprint" aria-hidden="true"></div>
+      <div class="gallery-side__art reveal">
+        <img src="/images/characters/kayu-side.webp" width="1679" height="2800" alt="卡鱼角色侧面全装设定" loading="lazy" />
+      </div>
+      <div class="liquid-glass gallery-side__glass reveal">
+        <p class="micro-label">SIDE VIEW / BLUEPRINT TREATMENT</p>
+        <h2 id="side-title">侧面设定</h2>
+        <p>侧面保留原始线稿，同时用蓝色网点和重复残影把它变成舞台背景；角色本身仍然可以完整查看。</p>
+        <span class="gallery-side__status">背面设定 · 绘制中</span>
+      </div>
+    </section>
+
+    <section class="gallery-section gallery-commission page-shell" aria-labelledby="commission-title">
+      <header class="gallery-section__heading reveal">
+        <p class="micro-label">DESIGN STRIP / COMMISSION MENU</p>
+        <h2 id="commission-title">稿件与视觉稿条</h2>
+        <p>一张完整稿条也可以被当成作品查看，而不是缩成看不清的附件。</p>
+      </header>
+      <figure class="commission-sheet reveal">
+        <img src="/images/characters/kayu-commission-menu.webp" width="1341" height="2100" alt="卡鱼委托类型与样例组成的橙蓝色视觉稿条" loading="lazy" />
+        <figcaption><span>ORIGINAL LAYOUT</span><strong>变态辣酱稿条</strong></figcaption>
+      </figure>
+      <a class="collage-cta gallery-back" href="/#about-kayu"><span>返回关于卡鱼</span><strong aria-hidden="true">↖</strong></a>
+    </section>
+  </div>
+
+  <script>
+    const viewer = document.querySelector<HTMLElement>('.outfit-viewer');
+    const image = document.querySelector<HTMLImageElement>('#outfit-image');
+    const caption = document.querySelector<HTMLElement>('#outfit-caption strong');
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-outfit-button]');
+
+    buttons.forEach((button) => {
+      const src = button.dataset.src;
+      if (src) { const preload = new Image(); preload.src = src; }
+      button.addEventListener('click', () => {
+        buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        if (image && src) {
+          image.classList.add('is-changing');
+          window.setTimeout(() => {
+            image.src = src;
+            image.alt = button.dataset.alt ?? '';
+            image.classList.remove('is-changing');
+          }, 160);
+        }
+        if (caption) caption.textContent = button.dataset.label ?? '';
+        if (viewer) viewer.dataset.outfit = button.dataset.label?.split(' / ')[1]?.toLowerCase() ?? 'full';
+      });
+    });
+  </script>
+</BaseLayout>

@@ -142,7 +142,7 @@ try {
   })()`);
   await cdp.screenshot('home-1440-scrolled.png');
 
-  await cdp.evaluate(`localStorage.setItem('kayu-theme','light'); document.documentElement.dataset.theme='light'; document.querySelector('.bio-section')?.scrollIntoView();`);
+  await cdp.evaluate(`(() => { try { localStorage.setItem('kayu-theme','light'); } catch {} document.documentElement.dataset.theme='light'; document.querySelector('.bio-section')?.scrollIntoView(); })()`);
   await pause(850);
   results.bioVisual = await cdp.evaluate(`(() => { const el = document.querySelector('.turnaround-stage'); const section = document.querySelector('.bio-section'); return { scrollY, sectionTop: Math.round(section.getBoundingClientRect().top), stageTop: Math.round(el.getBoundingClientRect().top), visible: el.dataset.visible, opacity: getComputedStyle(el).opacity, frontLoaded: document.querySelector('.turnaround-view--front img')?.complete, sideLoaded: document.querySelector('.turnaround-view--side img')?.complete }; })()`);
   await cdp.screenshot('home-bio-1440.png');
@@ -173,7 +173,7 @@ try {
     return { closedAfterBack: !document.querySelector('#post-lightbox')?.open, homePath: location.pathname };
   })()`);
 
-  await cdp.evaluate(`localStorage.setItem('kayu-theme','light'); document.documentElement.dataset.theme='light'`);
+  await cdp.evaluate(`(() => { try { localStorage.setItem('kayu-theme','light'); } catch {} document.documentElement.dataset.theme='light'; })()`);
   await cdp.viewport(768, 1024);
   results.tablet = await cdp.evaluate(`(() => ({ width: innerWidth, overflow: document.documentElement.scrollWidth > innerWidth, navVisible: getComputedStyle(document.querySelector('#site-nav')).transform === 'none' || document.querySelector('#site-nav').getBoundingClientRect().left === 0 }))()`);
   await cdp.screenshot('home-768.png');
@@ -188,6 +188,43 @@ try {
   await cdp.evaluate(`(() => { const stage = document.querySelector('.turnaround-stage'); scrollTo(0, Math.round(stage.offsetTop + innerHeight * .62)); })()`);
   await pause(550);
   await cdp.screenshot('home-turnaround-375.png');
+
+  await cdp.viewport(1440, 1000);
+  const galleryLoaded = cdp.wait('Page.loadEventFired');
+  await cdp.send('Page.navigate', { url: `${BASE}character/` });
+  await galleryLoaded;
+  await pause(700);
+  results.galleryDesktop = await cdp.evaluate(`(() => ({
+    width: innerWidth,
+    overflow: document.documentElement.scrollWidth > innerWidth,
+    depth: document.documentElement.dataset.arkDepth,
+    heroLoaded: document.querySelector('.gallery-hero__character')?.complete,
+    activeOutfit: document.querySelector('[data-outfit-button][aria-pressed="true"] strong')?.textContent
+  }))()`);
+  await cdp.screenshot('character-1440.png');
+  results.galleryInteraction = await cdp.evaluate(`(async () => {
+    document.querySelector('#outfit-viewer')?.scrollIntoView();
+    await new Promise(r => setTimeout(r, 650));
+    const buttons = [...document.querySelectorAll('[data-outfit-button]')];
+    buttons[1]?.click();
+    await new Promise(r => setTimeout(r, 420));
+    return {
+      active: buttons.find(button => button.getAttribute('aria-pressed') === 'true')?.querySelector('strong')?.textContent,
+      image: document.querySelector('#outfit-image')?.getAttribute('src'),
+      alt: document.querySelector('#outfit-image')?.getAttribute('alt')
+    };
+  })()`);
+  await cdp.screenshot('character-outfits-1440.png');
+  await cdp.evaluate(`document.querySelector('.gallery-side')?.scrollIntoView()`);
+  await pause(650);
+  await cdp.screenshot('character-side-1440.png');
+
+  await cdp.viewport(375, 812);
+  results.galleryMobile = await cdp.evaluate(`(() => ({ width: innerWidth, scrollWidth: document.documentElement.scrollWidth, overflow: document.documentElement.scrollWidth > innerWidth }))()`);
+  await cdp.screenshot('character-375.png');
+  await cdp.evaluate(`document.querySelector('#outfit-viewer')?.scrollIntoView()`);
+  await pause(550);
+  await cdp.screenshot('character-outfits-375.png');
 
   console.log(JSON.stringify(results, null, 2));
 } finally {

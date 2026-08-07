@@ -9,6 +9,7 @@ interface Props {
   description: string;
   pageKey?: 'home' | 'project' | 'blog' | 'about' | 'article';
   image?: string;
+  depth?: 'complex' | 'maximal';
 }
 
 const {
@@ -16,12 +17,13 @@ const {
   description,
   pageKey = 'article',
   image = '/images/kayu-character.png',
+  depth = 'complex',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="zh-CN" data-ark-theme="ark" data-ark-depth="complex">
+<html lang="zh-CN" data-ark-theme="ark" data-ark-depth={depth}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />

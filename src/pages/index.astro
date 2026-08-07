@@ -13,7 +13,7 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', { year: 'num
 const primaryProject = projects[0];
 ---
 
-<BaseLayout title="卡鱼 / Kayu — 山上之海的个人网站" description="卡鱼的个人主页、项目档案与博客记录。" pageKey="home">
+<BaseLayout title="卡鱼 / Kayu — 山上之海的个人网站" description="卡鱼的个人主页、项目档案与博客记录。" pageKey="home" depth="maximal">
   <section class="hero" aria-labelledby="hero-title">
     <svg class="hero__line-art" viewBox="0 0 1600 430" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 335C164 170 304 332 451 204c140-122 232-139 372-21 140 119 260 91 389-25 117-106 241-122 388-37" fill="none" stroke="currentColor" stroke-width="3"/>
@@ -42,43 +42,55 @@ const primaryProject = projects[0];
     <div class="page-shell bio-intro">
       <SectionHeader title="关于卡鱼" english="IDENTITY ARCHIVE" note="从正面开始，认识住在山上之海的卡鱼。" />
       <div class="bio-intro__copy reveal">
-        <p class="bio-intro__index" aria-hidden="true">01—03</p>
-        <div>
+        <p class="bio-intro__index" aria-hidden="true">K—03</p>
+        <div class="liquid-glass bio-intro__glass">
           <p class="micro-label">CHARACTER TURNAROUND / WORK IN PROGRESS</p>
-          <h2 id="about-kayu-title">先看见角色，<br />再慢慢认识我。</h2>
+          <h2 id="about-kayu-title">三种穿法，<br />同一条卡鱼。</h2>
+          <p>全装、外裤与基础体已经归档。侧面被压成蓝图残影，背面仍然留白——没画完的部分就诚实地继续等。</p>
+          <a class="collage-cta" href="/character/">
+            <span>进入稿件与立绘展厅</span>
+            <strong aria-hidden="true">↘</strong>
+          </a>
         </div>
-        <p>正面与侧面设定已经归档；背面仍在绘制，因此这里保留它应有的位置，不用临时内容假装完成。</p>
+        <p class="bio-intro__aside">这次不把角色塞进资料卡里。向下滚动，人物会像分色印刷一样叠进同一个橙色舞台。</p>
       </div>
     </div>
 
-    <div class="turnaround-stage reveal" aria-label="卡鱼角色正面、侧面与背面设定展示">
+    <div class="turnaround-stage collage-stage reveal" aria-label="卡鱼角色全装、外裤、基础体、侧面与背面设定展示">
       <div class="turnaround-stage__sticky">
         <svg class="turnaround-stage__geometry" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <circle cx="710" cy="492" r="344" />
-          <circle cx="710" cy="492" r="278" stroke-dasharray="7 13" />
-          <path d="M366 492h688M710 148v688M467 249l486 486M953 249 467 735" />
-          <path class="turnaround-stage__arc" d="M118 742c286-118 504-91 729 19 196 96 385 90 635-28" />
-          <path class="turnaround-stage__measure" d="M190 205h218m-218 0v26m218-26v26M1210 178h196m-196 0v26m196-26v26" />
+          <circle cx="548" cy="492" r="344" />
+          <circle cx="548" cy="492" r="278" stroke-dasharray="7 13" />
+          <path d="M204 492h688M548 148v688M305 249l486 486M791 249 305 735" />
+          <path class="turnaround-stage__arc" d="M72 742c286-118 504-91 729 19 196 96 385 90 735-28" />
+          <path class="turnaround-stage__measure" d="M110 205h218m-218 0v26m218-26v26M1200 178h238m-238 0v26m238-26v26" />
         </svg>
 
         <div class="turnaround-stage__title" aria-hidden="true">
-          <span>KAYU</span>
-          <span>卡鱼</span>
+          <span>VECTOR</span>
+          <span>BREAKTHROUGH</span>
         </div>
 
-        <figure class="turnaround-view turnaround-view--side">
-          <figcaption><span>VIEW / 02</span><strong>侧面 · SIDE</strong></figcaption>
-          <img src="/images/characters/kayu-side.webp" width="1559" height="2600" alt="卡鱼角色侧面设定" loading="lazy" />
+        <figure class="turnaround-view turnaround-view--side" aria-hidden="true">
+          <img src="/images/characters/kayu-side.webp" width="1679" height="2800" alt="" loading="lazy" />
           <span class="turnaround-view__halftone" aria-hidden="true"></span>
         </figure>
 
+        <figure class="turnaround-view turnaround-view--echo turnaround-view--base" aria-hidden="true">
+          <img src="/images/characters/kayu-front-base.webp" width="1673" height="2800" alt="" loading="lazy" />
+        </figure>
+
+        <figure class="turnaround-view turnaround-view--echo turnaround-view--trousers" aria-hidden="true">
+          <img src="/images/characters/kayu-front-trousers.webp" width="1673" height="2800" alt="" loading="lazy" />
+        </figure>
+
         <figure class="turnaround-view turnaround-view--front">
-          <figcaption><span>VIEW / 01</span><strong>正面 · FRONT</strong></figcaption>
-          <img src="/images/characters/kayu-front.webp" width="1678" height="2600" alt="卡鱼角色正面设定" loading="lazy" />
+          <figcaption><span>PRIMARY / FULL</span><strong>全装 · FRONT</strong></figcaption>
+          <img src="/images/characters/kayu-front-full.webp" width="1807" height="2800" alt="卡鱼角色正面全装设定" loading="lazy" />
         </figure>
 
         <figure class="turnaround-view turnaround-view--rear" aria-label="卡鱼角色背面设定尚在绘制">
-          <figcaption><span>VIEW / 03</span><strong>背面 · REAR</strong></figcaption>
+          <figcaption><span>NEXT VIEW</span><strong>背面 · REAR</strong></figcaption>
           <div class="rear-placeholder" aria-hidden="true">
             <svg viewBox="0 0 320 760">
               <path d="M160 45v650M82 181c35-33 121-33 156 0M104 205c-17 89-16 188 3 282M216 205c17 89 16 188-3 282M107 487l-33 197M213 487l33 197" />
@@ -89,10 +101,24 @@ const primaryProject = projects[0];
           </div>
         </figure>
 
+        <aside class="liquid-glass collage-dossier">
+          <p class="micro-label">OUTFIT LAYERS / 服装层级</p>
+          <h3>把设定稿<br />叠成一张海报。</h3>
+          <ol>
+            <li><span>FULL</span>全装</li>
+            <li><span>TROUSERS</span>外裤</li>
+            <li><span>BASE</span>基础体</li>
+          </ol>
+          <a class="collage-cta collage-cta--dark" href="/character/">
+            <span>查看全部稿件</span>
+            <strong aria-hidden="true">↗</strong>
+          </a>
+        </aside>
+
         <div class="turnaround-stage__legend" aria-hidden="true">
-          <span>正面保留原始色彩</span>
-          <span>侧面作为勘探底图</span>
-          <span>背面等待正式设定</span>
+          <span>原色立绘</span>
+          <span>蓝图残影</span>
+          <span>橙色半调</span>
         </div>
       </div>
     </div>
