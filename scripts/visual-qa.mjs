@@ -298,25 +298,61 @@ try {
     document.querySelector('#outfit-viewer')?.scrollIntoView();
     await new Promise(r => setTimeout(r, 650));
     const buttons = [...document.querySelectorAll('[data-outfit-button]')];
-    buttons[1]?.click();
-    await new Promise(r => setTimeout(r, 420));
+    const states = [];
+    for (const button of buttons) {
+      button.click();
+      await new Promise(r => setTimeout(r, 320));
+      const image = document.querySelector('#outfit-image');
+      states.push({
+        active: button.querySelector('strong')?.textContent,
+        src: image?.getAttribute('src'),
+        naturalWidth: image?.naturalWidth,
+        naturalHeight: image?.naturalHeight
+      });
+    }
     return {
       active: buttons.find(button => button.getAttribute('aria-pressed') === 'true')?.querySelector('strong')?.textContent,
       image: document.querySelector('#outfit-image')?.getAttribute('src'),
-      alt: document.querySelector('#outfit-image')?.getAttribute('alt')
+      alt: document.querySelector('#outfit-image')?.getAttribute('alt'),
+      states
     };
   })()`);
   await cdp.screenshot('character-outfits-1440.png');
-  await cdp.evaluate(`document.querySelector('.gallery-side')?.scrollIntoView()`);
+  results.gallerySide = await cdp.evaluate(`(() => {
+    const section = document.querySelector('.gallery-side:not(.gallery-rear)');
+    section?.scrollIntoView();
+    const image = section?.querySelector('.gallery-side__art img');
+    const titleLines = [...(section?.querySelectorAll('h2 span') ?? [])].map(node => node.textContent);
+    return { naturalWidth: image?.naturalWidth, naturalHeight: image?.naturalHeight, titleLines };
+  })()`);
   await pause(650);
   await cdp.screenshot('character-side-1440.png');
+  results.galleryRear = await cdp.evaluate(`(() => {
+    const section = document.querySelector('.gallery-rear');
+    section?.scrollIntoView();
+    const image = section?.querySelector('.gallery-side__art img');
+    const titleLines = [...(section?.querySelectorAll('h2 span') ?? [])].map(node => node.textContent);
+    return { naturalWidth: image?.naturalWidth, naturalHeight: image?.naturalHeight, titleLines };
+  })()`);
+  await pause(650);
+  await cdp.screenshot('character-rear-1440.png');
 
   await cdp.viewport(375, 812);
+  const galleryMobileLoaded = cdp.wait('Page.loadEventFired');
+  await cdp.send('Page.navigate', { url: `${BASE}character/` });
+  await galleryMobileLoaded;
+  await pause(600);
   results.galleryMobile = await cdp.evaluate(`(() => ({ width: innerWidth, scrollWidth: document.documentElement.scrollWidth, overflow: document.documentElement.scrollWidth > innerWidth }))()`);
   await cdp.screenshot('character-375.png');
   await cdp.evaluate(`document.querySelector('#outfit-viewer')?.scrollIntoView()`);
   await pause(550);
   await cdp.screenshot('character-outfits-375.png');
+  await cdp.evaluate(`document.querySelector('.gallery-side:not(.gallery-rear)')?.scrollIntoView()`);
+  await pause(550);
+  await cdp.screenshot('character-side-375.png');
+  await cdp.evaluate(`document.querySelector('.gallery-rear')?.scrollIntoView()`);
+  await pause(550);
+  await cdp.screenshot('character-rear-375.png');
 
   console.log(JSON.stringify(results, null, 2));
 } finally {
