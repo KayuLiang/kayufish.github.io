@@ -14,7 +14,7 @@ const primaryProject = projects[0];
 ---
 
 <BaseLayout title="卡鱼 / Kayu — 山上之海的个人网站" description="卡鱼的个人主页、项目档案与博客记录。" pageKey="home" depth="complex">
-  <section class="hero" aria-labelledby="hero-title">
+  <section id="home" class="hero home-scene" data-home-scene data-scene-index="0" aria-labelledby="hero-title">
     <svg class="hero__line-art" viewBox="0 0 1600 430" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 335C164 170 304 332 451 204c140-122 232-139 372-21 140 119 260 91 389-25 117-106 241-122 388-37" fill="none" stroke="currentColor" stroke-width="3"/>
       <path d="M0 381c185-92 298 36 470-18 168-53 253-160 449-66 183 88 395-34 681-82" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="9 14"/>
@@ -32,13 +32,13 @@ const primaryProject = projects[0];
         <img class="hero__character" src="/images/kayu-character.png" width="1668" height="2388" alt="白色毛发、橙色纹样与蓝色衣料的卡鱼坐姿立绘" fetchpriority="high" />
       </div>
     </div>
-    <a class="hero__scroll" href="#about-kayu">
+    <a class="hero__scroll" href="#about-kayu" data-scene-target="1">
       <span>向下滑动以了解更多</span>
       <svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true"><path d="M12 0v25m-8-8 8 8 8-8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
     </a>
   </section>
 
-  <section id="about-kayu" class="bio-section" aria-labelledby="about-kayu-title">
+  <section id="about-kayu" class="bio-section home-scene" data-home-scene data-scene-index="1" aria-labelledby="about-kayu-title">
     <div class="about-composite page-shell">
       <header class="about-composite__header">
         <SectionHeader title="关于卡鱼" english="IDENTITY ARCHIVE" note="设定、创作与关注的事，都放在同一张展开的角色档案里。" />
@@ -209,7 +209,7 @@ const primaryProject = projects[0];
   </section>
 
   {primaryProject && (
-    <section class="home-section" id="project">
+    <section class="home-section home-scene" id="project" data-home-scene data-scene-index="2">
       <div class="page-shell"><SectionHeader title="项目" english="PROJECT" note="每一项创作都拥有完整的展示空间。" /></div>
       <article class="project-feature reveal">
         <figure class="project-poster">
@@ -227,7 +227,7 @@ const primaryProject = projects[0];
     </section>
   )}
 
-  <section class="home-section blog-section" id="blog">
+  <section class="home-section blog-section home-scene" id="blog" data-home-scene data-scene-index="3">
     <div class="page-shell">
       <SectionHeader title="卡鱼的一切世界" english="BLOG / THE WORLD OF EVERYTHING ABOUT KAYU" note="创作存档、开发日志与偶尔的碎碎念。" />
       <div class="blog-board reveal">
@@ -260,7 +260,7 @@ const primaryProject = projects[0];
     </div>
   </section>
 
-  <section class="home-section" id="contact">
+  <section class="home-section home-scene" id="contact" data-home-scene data-scene-index="4">
     <div class="page-shell">
       <SectionHeader title="找到卡鱼" english="ABOUT / CONTACT" note="如果想聊天、交流创作，欢迎从这里出发。" />
       <div class="contact-strip reveal">
@@ -273,6 +273,12 @@ const primaryProject = projects[0];
       </div>
     </div>
   </section>
+
+  <div id="scene-transition" class="scene-transition" aria-hidden="true">
+    <div class="scene-transition__surface" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </div>
 
   <dialog id="post-lightbox" class="lightbox" aria-labelledby="lightbox-title">
     <div class="lightbox__media"><img id="lightbox-image" alt="" /></div>

@@ -124,11 +124,30 @@ try {
   }))()`);
   await cdp.screenshot('home-1440-initial.png');
 
+  results.sceneStructure = await cdp.evaluate(`(() => {
+    const main = document.querySelector('#main-content');
+    const scenes = [...document.querySelectorAll('#main-content > [data-home-scene]')];
+    return {
+      count: scenes.length,
+      scenes: scenes.map(scene => ({ tag: scene.tagName, id: scene.id, classes: scene.className, index: scene.dataset.sceneIndex })),
+      mainHeight: Math.round(main.getBoundingClientRect().height),
+      sceneHeights: scenes.map(scene => Math.round(scene.getBoundingClientRect().height)),
+      snapType: getComputedStyle(main).scrollSnapType,
+      active: document.documentElement.dataset.homeScene
+    };
+  })()`);
+  await cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 720, y: 720, deltaX: 0, deltaY: 180 });
+  await pause(360);
+  results.juiceMidpoint = await cdp.evaluate(`(() => ({ running: document.querySelector('#scene-transition')?.classList.contains('is-running'), variant: document.querySelector('#scene-transition')?.dataset.variant, active: document.documentElement.dataset.homeScene }))()`);
+  await cdp.screenshot('home-juice-transition-1440.png');
+  await pause(920);
+
   results.desktopInteractions = await cdp.evaluate(`(async () => {
-    scrollTo(0, 220);
-    await new Promise(r => setTimeout(r, 250));
     const nav = document.querySelector('#site-nav');
     const shownAfterScroll = nav?.dataset.visibility;
+    const sceneAfterWheel = document.documentElement.dataset.homeScene;
+    const scrollTopAfterWheel = Math.round(document.querySelector('#main-content')?.scrollTop ?? -1);
+    const activeNav = document.querySelector('[data-scene-target].is-active')?.dataset.sceneTarget;
     document.querySelector('#collapse-nav')?.click();
     const hiddenAfterCollapse = nav?.dataset.visibility;
     document.querySelector('#nav-reveal-sensor')?.click();
@@ -138,7 +157,7 @@ try {
     document.querySelector('input[name="theme"][value="dark"]')?.click();
     const theme = document.documentElement.dataset.theme;
     document.querySelector('#close-options')?.click();
-    return { shownAfterScroll, hiddenAfterCollapse, shownAfterReveal, optionsOpen, theme };
+    return { shownAfterScroll, sceneAfterWheel, scrollTopAfterWheel, activeNav, hiddenAfterCollapse, shownAfterReveal, optionsOpen, theme };
   })()`);
   await cdp.screenshot('home-1440-scrolled.png');
 
@@ -173,6 +192,19 @@ try {
     return { closedAfterBack: !document.querySelector('#post-lightbox')?.open, homePath: location.pathname };
   })()`);
 
+  await cdp.evaluate(`document.querySelector('#contact')?.scrollIntoView()`);
+  await pause(550);
+  results.contactVisual = await cdp.evaluate(`(() => { const scene = document.querySelector('#contact'); return { active: document.documentElement.dataset.homeScene, top: Math.round(scene.getBoundingClientRect().top), height: Math.round(scene.getBoundingClientRect().height), overflow: scene.scrollHeight > scene.clientHeight }; })()`);
+  await cdp.screenshot('home-contact-1440.png');
+  await cdp.evaluate(`document.querySelector('[data-scene-target="0"]')?.click()`);
+  await pause(850);
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'PageDown', code: 'PageDown', windowsVirtualKeyCode: 34 });
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'PageDown', code: 'PageDown', windowsVirtualKeyCode: 34 });
+  await pause(850);
+  results.keyboardNavigation = await cdp.evaluate(`(() => ({ active: document.documentElement.dataset.homeScene, activeNav: document.querySelector('[data-scene-target].is-active')?.dataset.sceneTarget, scrollTop: Math.round(document.querySelector('#main-content')?.scrollTop ?? -1) }))()`);
+  await cdp.evaluate(`document.querySelector('[data-scene-target="0"]')?.click()`);
+  await pause(850);
+
   await cdp.evaluate(`(() => { try { localStorage.setItem('kayu-theme','light'); } catch {} document.documentElement.dataset.theme='light'; })()`);
   await cdp.viewport(768, 1024);
   results.tablet = await cdp.evaluate(`(() => ({ width: innerWidth, overflow: document.documentElement.scrollWidth > innerWidth, navVisible: getComputedStyle(document.querySelector('#site-nav')).transform === 'none' || document.querySelector('#site-nav').getBoundingClientRect().left === 0 }))()`);
@@ -188,6 +220,9 @@ try {
   await cdp.evaluate(`document.querySelector('.about-art')?.scrollIntoView({ block: 'start' })`);
   await pause(550);
   await cdp.screenshot('home-turnaround-375.png');
+  await cdp.evaluate(`document.querySelector('#contact')?.scrollIntoView({ block: 'start' })`);
+  await pause(450);
+  await cdp.screenshot('home-contact-375.png');
 
   await cdp.viewport(1440, 1000);
   const galleryLoaded = cdp.wait('Page.loadEventFired');

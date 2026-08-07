@@ -1,11 +1,22 @@
 ---
 const pathname = Astro.url.pathname;
-const items = [
+const siteItems = [
   { href: '/', label: 'Home', key: 'home' },
   { href: '/project/', label: 'Project', key: 'project' },
   { href: '/blog/', label: 'Blog', key: 'blog' },
   { href: '/about/', label: 'About', key: 'about' },
 ];
+
+const homeItems = [
+  { href: '#home', label: 'Home', key: 'home', small: '首页', scene: 0 },
+  { href: '#about-kayu', label: 'Kayu', key: 'about-kayu', small: '关于卡鱼', scene: 1 },
+  { href: '#project', label: 'Project', key: 'project', small: '项目', scene: 2 },
+  { href: '#blog', label: 'Blog', key: 'blog', small: '记录', scene: 3 },
+  { href: '#contact', label: 'Contact', key: 'contact', small: '联系', scene: 4 },
+];
+
+const onHome = pathname === '/';
+const items = onHome ? homeItems : siteItems;
 
 const isActive = (href: string) => href === '/' ? pathname === '/' : pathname.startsWith(href);
 ---
@@ -17,11 +28,12 @@ const isActive = (href: string) => href === '/' ? pathname === '/' : pathname.st
       <a
         class:list={['ticket-tab', { 'is-active': isActive(item.href) }]}
         href={item.href}
-        aria-current={isActive(item.href) ? 'page' : undefined}
+        aria-current={onHome ? ('scene' in item && item.scene === 0 ? 'location' : undefined) : (isActive(item.href) ? 'page' : undefined)}
         data-section={item.key}
+        data-scene-target={onHome && 'scene' in item ? item.scene : undefined}
       >
         <span>{item.label}</span>
-        <small>{item.key === 'home' ? '主页' : item.key === 'project' ? '项目' : item.key === 'blog' ? '记录' : '联系'}</small>
+        <small>{'small' in item ? item.small : item.key === 'home' ? '主页' : item.key === 'project' ? '项目' : item.key === 'blog' ? '记录' : '联系'}</small>
       </a>
     ))}
     <button class="ticket-tab ticket-tab--settings" id="open-options" type="button" aria-label="设置" aria-controls="options-panel">
