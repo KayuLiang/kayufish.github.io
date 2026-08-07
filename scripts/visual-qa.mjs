@@ -150,8 +150,8 @@ try {
   })()`);
   await cdp.screenshot('home-juice-partial-1440.png');
 
-  await cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 720, y: 720, deltaX: 0, deltaY: -150 });
-  await pause(640);
+  await cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 720, y: 720, deltaX: 0, deltaY: -180 });
+  await pause(840);
   results.wheelReversal = await cdp.evaluate(`(() => {
     const layer = document.querySelector('#scene-transition');
     return {
@@ -160,6 +160,21 @@ try {
       scrollTop: Math.round(document.querySelector('#main-content')?.scrollTop ?? -1)
     };
   })()`);
+
+  await cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 720, y: 720, deltaX: 0, deltaY: 180 });
+  await pause(300);
+  await cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 720, y: 720, deltaX: 0, deltaY: 90 });
+  await pause(100);
+  results.wheelSlowAccumulation = await cdp.evaluate(`(() => {
+    const layer = document.querySelector('#scene-transition');
+    return {
+      interactive: layer?.classList.contains('is-interactive'),
+      progress: Number(layer?.dataset.dragProgress ?? 0),
+      active: document.documentElement.dataset.homeScene
+    };
+  })()`);
+  await cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 720, y: 720, deltaX: 0, deltaY: -270 });
+  await pause(840);
 
   for (let notch = 0; notch < 3; notch += 1) {
     await cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 720, y: 720, deltaX: 0, deltaY: 180 });

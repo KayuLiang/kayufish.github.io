@@ -85,6 +85,7 @@ if (homeMain && homeScenes.length) {
   body.classList.add('home-scenes-ready');
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const wheelInputWindow = 380;
   let activeScene = 0;
   let transitionLocked = false;
   let wheelSettleTimer = 0;
@@ -318,7 +319,7 @@ if (homeMain && homeScenes.length) {
     if (gesture.targetProgress >= 0.5) {
       void settleWheelGesture(true);
     } else {
-      wheelSettleTimer = window.setTimeout(() => { void settleWheelGesture(false); }, 190);
+      wheelSettleTimer = window.setTimeout(() => { void settleWheelGesture(false); }, wheelInputWindow);
     }
   }, { passive: false });
 
