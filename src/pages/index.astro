@@ -13,7 +13,7 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', { year: 'num
 const primaryProject = projects[0];
 ---
 
-<BaseLayout title="卡鱼 / Kayu — 山上之海的个人网站" description="卡鱼的个人主页、项目档案与博客记录。" pageKey="home" depth="maximal">
+<BaseLayout title="卡鱼 / Kayu — 山上之海的个人网站" description="卡鱼的个人主页、项目档案与博客记录。" pageKey="home" depth="complex">
   <section class="hero" aria-labelledby="hero-title">
     <svg class="hero__line-art" viewBox="0 0 1600 430" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 335C164 170 304 332 451 204c140-122 232-139 372-21 140 119 260 91 389-25 117-106 241-122 388-37" fill="none" stroke="currentColor" stroke-width="3"/>
@@ -39,6 +39,70 @@ const primaryProject = projects[0];
   </section>
 
   <section id="about-kayu" class="bio-section" aria-labelledby="about-kayu-title">
+    <div class="about-composite page-shell">
+      <header class="about-composite__header">
+        <SectionHeader title="关于卡鱼" english="IDENTITY ARCHIVE" note="设定、创作与关注的事，都放在同一张展开的角色档案里。" />
+        <div class="kayu-stickers" aria-label="KAYUs Menu 视觉贴纸">
+          <span class="kayu-sticker kayu-sticker--red"><b>KAYU<small>s</small></b><b>MENU</b></span>
+          <span class="kayu-sticker kayu-sticker--black"><b>KAYU<small>s</small></b><b>MENU</b></span>
+        </div>
+      </header>
+
+      <div class="about-composite__stage reveal">
+        <div class="about-art" aria-label="卡鱼角色正面全装与侧面素描设定">
+          <span class="about-art__orange" aria-hidden="true"></span>
+          <span class="about-art__paper" aria-hidden="true"></span>
+          <span class="about-art__halftone" aria-hidden="true"></span>
+          <img class="about-art__symbol about-art__symbol--star" src="/assets/icons/ignoredone/vol-08/star-geometric-shards-solid.png" alt="" aria-hidden="true" />
+          <img class="about-art__symbol about-art__symbol--frame" src="/assets/icons/ignoredone/vol-08/frame-four-shards-solid.png" alt="" aria-hidden="true" />
+          <figure class="about-art__sketch" aria-hidden="true">
+            <img src="/images/characters/kayu-side.webp" width="1679" height="2800" alt="" loading="lazy" />
+          </figure>
+          <figure class="about-art__front">
+            <img src="/images/characters/kayu-front-full.webp" width="1807" height="2800" alt="卡鱼角色正面全装设定" loading="lazy" />
+          </figure>
+        </div>
+
+        <div class="liquid-glass about-dossier">
+          <article class="about-dossier__lead">
+            <div class="about-dossier__icon" aria-hidden="true">
+              <img src="/assets/icons/ignoredone/vol-04/circle-fold-abstract-solid.png" alt="" />
+            </div>
+            <div>
+              <p class="micro-label">WHO IS KAYU / 山上之海</p>
+              <h2 id="about-kayu-title">鲨鱼与白熊，<br />在云端相遇。</h2>
+              <p>卡鱼诞生于海与极地想象之间，住在“山上之海”。关于时间、梦境与情绪的能力仍会继续生长；比起写死的神谱，我更愿意把他留成一段可以不断续写的设定。</p>
+            </div>
+          </article>
+
+          <div class="about-dossier__topics">
+            <article class="about-topic">
+              <div class="about-topic__icon" aria-hidden="true"><img src="/assets/icons/ignoredone/vol-08/layers-slanted-three-solid.png" alt="" /></div>
+              <p class="micro-label">01 / MAKING</p>
+              <h3>我在创作</h3>
+              <p>画画、写歌，也做游戏。这个网站负责把散落在互联网各处的作品重新收回来。</p>
+            </article>
+            <article class="about-topic">
+              <div class="about-topic__icon" aria-hidden="true"><img src="/assets/icons/ignoredone/vol-08/molecule-ring-hex-solid.png" alt="" /></div>
+              <p class="micro-label">02 / RESEARCH</p>
+              <h3>我在关注</h3>
+              <p>教育情境中的社会情感学习与性别少数实践，以及人与 AI 等非人主体如何建立情感关系。</p>
+              <small>欢迎交流；这里不提供心理咨询。</small>
+            </article>
+          </div>
+
+          <footer class="about-dossier__footer">
+            <p class="about-dossier__pending"><span aria-hidden="true">03</span><b>背面设定绘制中</b><small>REAR VIEW / PENDING</small></p>
+            <a class="collage-cta collage-cta--dark" href="/character/">
+              <span>查看稿件与立绘</span>
+              <img src="/assets/icons/ignoredone/vol-02/arrow-down-right-square-solid.png" alt="" aria-hidden="true" />
+            </a>
+          </footer>
+        </div>
+      </div>
+    </div>
+
+    {false && <>
     <div class="page-shell bio-intro">
       <SectionHeader title="关于卡鱼" english="IDENTITY ARCHIVE" note="从正面开始，认识住在山上之海的卡鱼。" />
       <div class="bio-intro__copy reveal">
@@ -141,6 +205,7 @@ const primaryProject = projects[0];
         <small>欢迎交流；这里不提供心理咨询。</small>
       </article>
     </div>
+    </>}
   </section>
 
   {primaryProject && (
