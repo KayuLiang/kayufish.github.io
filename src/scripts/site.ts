@@ -154,7 +154,7 @@ if (homeMain && homeScenes.length) {
     resetTransitionLayer();
     homeMain.removeAttribute('data-transitioning');
     transitionLocked = false;
-    wheelBlockedUntil = performance.now() + 260;
+    wheelBlockedUntil = performance.now() + 250;
     window.dispatchEvent(new CustomEvent('kayu:scenechange', { detail: { from, to } }));
   };
 
@@ -173,7 +173,7 @@ if (homeMain && homeScenes.length) {
     wheelFrame = 0;
     const gesture = wheelGesture;
     if (!gesture || gesture.settling) return;
-    gesture.renderedProgress += (gesture.targetProgress - gesture.renderedProgress) * 0.24;
+    gesture.renderedProgress += (gesture.targetProgress - gesture.renderedProgress) * 0.15;
     if (Math.abs(gesture.targetProgress - gesture.renderedProgress) < 0.001) {
       gesture.renderedProgress = gesture.targetProgress;
     }
@@ -197,9 +197,9 @@ if (homeMain && homeScenes.length) {
 
     if (!commit) {
       if (transitionLayer && !reducedMotion.matches) {
-        transitionLayer.style.transition = 'transform 360ms cubic-bezier(.22,.78,.18,1)';
+        transitionLayer.style.transition = 'transform 500ms cubic-bezier(.22,.78,.18,1)';
         applyWheelProgress(gesture, 0);
-        await wait(360);
+        await wait(500);
       }
       homeScenes[gesture.from]?.classList.remove('is-scene-leaving');
       homeScenes[gesture.to]?.classList.remove('is-scene-entering');
@@ -207,14 +207,14 @@ if (homeMain && homeScenes.length) {
       homeMain.removeAttribute('data-transitioning');
       wheelGesture = null;
       transitionLocked = false;
-      wheelBlockedUntil = performance.now() + 90;
+      wheelBlockedUntil = performance.now() + 100;
       return;
     }
 
     if (transitionLayer && !reducedMotion.matches) {
-      transitionLayer.style.transition = 'transform 260ms cubic-bezier(.16,.84,.24,1)';
+      transitionLayer.style.transition = 'transform 250ms cubic-bezier(.16,.84,.24,1)';
       applyWheelProgress(gesture, 1);
-      await wait(260);
+      await wait(250);
     }
 
     jumpToScene(gesture.to);
