@@ -1,6 +1,4 @@
 ---
-import FishMark from './FishMark.astro';
-
 interface Props {
   title: string;
   english: string;
@@ -11,7 +9,6 @@ const { title, english, note } = Astro.props;
 ---
 
 <header class="section-heading">
-  <div class="section-heading__mark"><FishMark size={30} /></div>
   <div>
     <p class="section-heading__english">{english}</p>
     <h2>{title}</h2>

@@ -1,7 +1,6 @@
 ---
 import TicketNav from '../components/TicketNav.astro';
 import OptionsPanel from '../components/OptionsPanel.astro';
-import FishMark from '../components/FishMark.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -52,7 +51,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <OptionsPanel />
     <main id="main-content"><slot /></main>
     <footer class="site-footer">
-      <FishMark size={34} />
       <p><strong>卡鱼 / Kayu</strong><span>山上之海，仍在更新。</span></p>
       <p class="site-footer__domain">KAYUFISH.LINK · 2026</p>
     </footer>

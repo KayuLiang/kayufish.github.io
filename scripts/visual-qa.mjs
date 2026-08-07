@@ -291,8 +291,13 @@ try {
     overflow: document.documentElement.scrollWidth > innerWidth,
     depth: document.documentElement.dataset.arkDepth,
     heroLoaded: document.querySelector('.gallery-hero__character')?.complete,
-    activeOutfit: document.querySelector('[data-outfit-button][aria-pressed="true"] strong')?.textContent
+    activeOutfit: document.querySelector('[data-outfit-button][aria-pressed="true"] strong')?.textContent,
+    titleLinesOverlap: (() => {
+      const lines = [...document.querySelectorAll('#gallery-title span')].map(node => node.getBoundingClientRect());
+      return lines.length === 2 ? lines[0].bottom > lines[1].top : null;
+    })()
   }))()`);
+  if (results.galleryDesktop.titleLinesOverlap) throw new Error('Character gallery title lines overlap.');
   await cdp.screenshot('character-1440.png');
   results.galleryInteraction = await cdp.evaluate(`(async () => {
     document.querySelector('#outfit-viewer')?.scrollIntoView();

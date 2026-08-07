@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import FishMark from '../components/FishMark.astro';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const projects = (await getCollection('projects')).sort((a, b) => b.data.year - a.data.year);
@@ -23,7 +22,7 @@ const primaryProject = projects[0];
     </svg>
     <div class="hero__grid">
       <div class="hero__copy">
-        <p class="hero__eyebrow"><FishMark size={30} /> KAYUFISH.LINK / WELCOME</p>
+        <p class="hero__eyebrow">KAYUFISH.LINK / WELCOME</p>
         <h1 id="hero-title"><span class="hero__hello">你好 / HELLO</span>不知道是初次见面<br />还是老友重逢，<br />总之，我叫卡鱼。</h1>
         <p class="hero__body">今后的日子，也请你多多关照啦~</p>
         <p class="hero__signature">卡鱼 · KAYU / 山上之海</p>
