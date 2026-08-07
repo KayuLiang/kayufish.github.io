@@ -281,7 +281,7 @@ img, svg { display: block; max-width: 100%; }
 .gallery-hero__glass { position: absolute; z-index: 10; top: 25svh; right: 7vw; width: min(35vw,520px); padding: clamp(30px,4vw,58px); }
 .gallery-hero__glass .micro-label { display: flex; align-items: center; gap: 9px; }
 .gallery-hero__glass h1 { margin: 18px 0; font-size: clamp(4.4rem,9vw,10rem); letter-spacing: -.1em; line-height: .72; }
-.gallery-hero__glass > p:not(.micro-label) { margin: 0 0 30px; color: rgb(24 55 95 / .78); }
+.gallery-hero__glass h1 span { display: block; width: max-content; max-width: 100%; white-space: nowrap; }
 .gallery-hero__credit { position: absolute; z-index: 10; right: 3vw; bottom: 2svh; margin: 0; color: #fff; font-size: .64rem; font-weight: 800; letter-spacing: .12em; }
 .gallery-section { position: relative; }
 .gallery-section__heading { display: grid; grid-template-columns: 1fr minmax(260px,.55fr); gap: 20px 50px; align-items: end; padding: clamp(90px,11vw,160px) 0 clamp(48px,6vw,80px); }
