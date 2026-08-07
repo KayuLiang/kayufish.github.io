@@ -151,7 +151,7 @@ try {
   await cdp.screenshot('home-juice-partial-1440.png');
 
   await cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 720, y: 720, deltaX: 0, deltaY: -180 });
-  await pause(840);
+  await pause(1000);
   results.wheelReversal = await cdp.evaluate(`(() => {
     const layer = document.querySelector('#scene-transition');
     return {
@@ -162,7 +162,7 @@ try {
   })()`);
 
   await cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 720, y: 720, deltaX: 0, deltaY: 180 });
-  await pause(300);
+  await pause(420);
   await cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 720, y: 720, deltaX: 0, deltaY: 90 });
   await pause(100);
   results.wheelSlowAccumulation = await cdp.evaluate(`(() => {
@@ -174,7 +174,7 @@ try {
     };
   })()`);
   await cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 720, y: 720, deltaX: 0, deltaY: -270 });
-  await pause(840);
+  await pause(1000);
 
   for (let notch = 0; notch < 3; notch += 1) {
     await cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 720, y: 720, deltaX: 0, deltaY: 180 });

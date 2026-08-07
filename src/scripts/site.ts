@@ -85,7 +85,7 @@ if (homeMain && homeScenes.length) {
   body.classList.add('home-scenes-ready');
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const wheelInputWindow = 380;
+  const wheelInputWindow = 500;
   let activeScene = 0;
   let transitionLocked = false;
   let wheelSettleTimer = 0;
