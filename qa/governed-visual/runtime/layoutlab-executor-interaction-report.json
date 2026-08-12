@@ -1,0 +1,474 @@
+{
+  "scenarios": {
+    "site1680": {
+      "viewport": {
+        "width": 1680,
+        "height": 900,
+        "orientation": "landscape"
+      },
+      "layoutMode": "edit",
+      "skin": "site",
+      "labHidden": false,
+      "labVisible": true,
+      "launcherHidden": false,
+      "launcherDisabled": false,
+      "launcherVisible": false,
+      "panels": {
+        "layers": {
+          "x": 16,
+          "y": 16,
+          "width": 264,
+          "height": 868,
+          "top": 16,
+          "right": 280,
+          "bottom": 884,
+          "left": 16
+        },
+        "properties": {
+          "x": 1304,
+          "y": 16,
+          "width": 360,
+          "height": 868,
+          "top": 16,
+          "right": 1664,
+          "bottom": 884,
+          "left": 1304
+        }
+      },
+      "headers": {
+        "left": {
+          "x": 17,
+          "y": 17,
+          "width": 262,
+          "height": 74,
+          "top": 17,
+          "right": 279,
+          "bottom": 91,
+          "left": 17
+        },
+        "right": {
+          "x": 1305,
+          "y": 17,
+          "width": 358,
+          "height": 74,
+          "top": 17,
+          "right": 1663,
+          "bottom": 91,
+          "left": 1305
+        }
+      },
+      "headerAlignmentDelta": {
+        "top": 0,
+        "height": 0
+      },
+      "computed": {
+        "panelBackground": "rgb(255, 250, 244)",
+        "headerBackground": "rgb(23, 57, 75)",
+        "headerTitlePx": 18,
+        "headerMetaPx": 11,
+        "sectionTitlePx": 16,
+        "controlPx": 13,
+        "controlRadiusPx": 6
+      },
+      "controlCount": 96,
+      "unnamedButtons": [],
+      "unlabeledInputs": [],
+      "selectedTitle": "hero / grid",
+      "statusText": "正在排版：home；布局数据会自动保存在此浏览器",
+      "statusTone": "attention",
+      "pressedSkin": "site",
+      "horizontalOverflow": false,
+      "screenshot": "C:\\Users\\19512\\.codex\\worktrees\\3d3f\\Website\\qa\\governed-visual\\runtime\\layoutlab-site-1680x900-cdp.png",
+      "manifest": "C:\\Users\\19512\\.codex\\worktrees\\3d3f\\Website\\qa\\governed-visual\\runtime\\layoutlab-site-1680x900.manifest.json"
+    },
+    "neutral1680": {
+      "viewport": {
+        "width": 1680,
+        "height": 900,
+        "orientation": "landscape"
+      },
+      "layoutMode": "edit",
+      "skin": "neutral",
+      "labHidden": false,
+      "labVisible": true,
+      "launcherHidden": false,
+      "launcherDisabled": false,
+      "launcherVisible": false,
+      "panels": {
+        "layers": {
+          "x": 16,
+          "y": 16,
+          "width": 264,
+          "height": 868,
+          "top": 16,
+          "right": 280,
+          "bottom": 884,
+          "left": 16
+        },
+        "properties": {
+          "x": 1304,
+          "y": 16,
+          "width": 360,
+          "height": 868,
+          "top": 16,
+          "right": 1664,
+          "bottom": 884,
+          "left": 1304
+        }
+      },
+      "headers": {
+        "left": {
+          "x": 17,
+          "y": 17,
+          "width": 262,
+          "height": 74,
+          "top": 17,
+          "right": 279,
+          "bottom": 91,
+          "left": 17
+        },
+        "right": {
+          "x": 1305,
+          "y": 17,
+          "width": 358,
+          "height": 74,
+          "top": 17,
+          "right": 1663,
+          "bottom": 91,
+          "left": 1305
+        }
+      },
+      "headerAlignmentDelta": {
+        "top": 0,
+        "height": 0
+      },
+      "computed": {
+        "panelBackground": "rgb(255, 255, 255)",
+        "headerBackground": "rgb(68, 73, 75)",
+        "headerTitlePx": 18,
+        "headerMetaPx": 11,
+        "sectionTitlePx": 16,
+        "controlPx": 13,
+        "controlRadiusPx": 6
+      },
+      "controlCount": 96,
+      "unnamedButtons": [],
+      "unlabeledInputs": [],
+      "selectedTitle": "hero / grid",
+      "statusText": "已切换至中性皮肤；布局功能与数据保持不变",
+      "statusTone": "attention",
+      "pressedSkin": "neutral",
+      "horizontalOverflow": false,
+      "screenshot": "C:\\Users\\19512\\.codex\\worktrees\\3d3f\\Website\\qa\\governed-visual\\runtime\\layoutlab-neutral-1680x900-cdp.png",
+      "manifest": "C:\\Users\\19512\\.codex\\worktrees\\3d3f\\Website\\qa\\governed-visual\\runtime\\layoutlab-neutral-1680x900.manifest.json"
+    },
+    "site1100": {
+      "viewport": {
+        "width": 1100,
+        "height": 700,
+        "orientation": "landscape"
+      },
+      "layoutMode": "edit",
+      "skin": "site",
+      "labHidden": false,
+      "labVisible": true,
+      "launcherHidden": false,
+      "launcherDisabled": false,
+      "launcherVisible": false,
+      "panels": {
+        "layers": {
+          "x": 11,
+          "y": 11,
+          "width": 220,
+          "height": 678,
+          "top": 11,
+          "right": 231,
+          "bottom": 689,
+          "left": 11
+        },
+        "properties": {
+          "x": 769,
+          "y": 11,
+          "width": 320,
+          "height": 678,
+          "top": 11,
+          "right": 1089,
+          "bottom": 689,
+          "left": 769
+        }
+      },
+      "headers": {
+        "left": {
+          "x": 12,
+          "y": 12,
+          "width": 218,
+          "height": 74,
+          "top": 12,
+          "right": 230,
+          "bottom": 86,
+          "left": 12
+        },
+        "right": {
+          "x": 770,
+          "y": 12,
+          "width": 318,
+          "height": 74,
+          "top": 12,
+          "right": 1088,
+          "bottom": 86,
+          "left": 770
+        }
+      },
+      "headerAlignmentDelta": {
+        "top": 0,
+        "height": 0
+      },
+      "computed": {
+        "panelBackground": "rgb(255, 250, 244)",
+        "headerBackground": "rgb(23, 57, 75)",
+        "headerTitlePx": 18,
+        "headerMetaPx": 11,
+        "sectionTitlePx": 16,
+        "controlPx": 13,
+        "controlRadiusPx": 6
+      },
+      "controlCount": 96,
+      "unnamedButtons": [],
+      "unlabeledInputs": [],
+      "selectedTitle": "hero / grid",
+      "statusText": "正在排版：home；布局数据会自动保存在此浏览器",
+      "statusTone": "attention",
+      "pressedSkin": "site",
+      "horizontalOverflow": false,
+      "screenshot": "C:\\Users\\19512\\.codex\\worktrees\\3d3f\\Website\\qa\\governed-visual\\runtime\\layoutlab-site-1100x700-cdp.png",
+      "manifest": "C:\\Users\\19512\\.codex\\worktrees\\3d3f\\Website\\qa\\governed-visual\\runtime\\layoutlab-site-1100x700.manifest.json"
+    },
+    "disabled900": {
+      "viewport": {
+        "width": 900,
+        "height": 700,
+        "orientation": "landscape"
+      },
+      "layoutMode": null,
+      "skin": null,
+      "labHidden": true,
+      "labVisible": false,
+      "launcherHidden": true,
+      "launcherDisabled": true,
+      "launcherVisible": false,
+      "panels": {
+        "layers": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "properties": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "headers": {
+        "left": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "right": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "headerAlignmentDelta": {
+        "top": 0,
+        "height": 0
+      },
+      "computed": {
+        "panelBackground": "rgba(0, 0, 0, 0)",
+        "headerBackground": "rgba(0, 0, 0, 0)",
+        "headerTitlePx": 18,
+        "headerMetaPx": 11,
+        "sectionTitlePx": 16,
+        "controlPx": 13,
+        "controlRadiusPx": 0
+      },
+      "controlCount": 92,
+      "unnamedButtons": [],
+      "unlabeledInputs": [],
+      "selectedTitle": "属性检查器",
+      "statusText": "等待选择图层",
+      "statusTone": null,
+      "pressedSkin": "site",
+      "horizontalOverflow": false,
+      "screenshot": "C:\\Users\\19512\\.codex\\worktrees\\3d3f\\Website\\qa\\governed-visual\\runtime\\layoutlab-disabled-900x700-cdp.png",
+      "manifest": "C:\\Users\\19512\\.codex\\worktrees\\3d3f\\Website\\qa\\governed-visual\\runtime\\layoutlab-disabled-900x700.manifest.json"
+    },
+    "disabledPortrait": {
+      "viewport": {
+        "width": 1200,
+        "height": 1400,
+        "orientation": "portrait"
+      },
+      "layoutMode": null,
+      "skin": null,
+      "labHidden": true,
+      "labVisible": false,
+      "launcherHidden": true,
+      "launcherDisabled": true,
+      "launcherVisible": false,
+      "panels": {
+        "layers": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "properties": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "headers": {
+        "left": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "right": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "headerAlignmentDelta": {
+        "top": 0,
+        "height": 0
+      },
+      "computed": {
+        "panelBackground": "rgba(0, 0, 0, 0)",
+        "headerBackground": "rgba(0, 0, 0, 0)",
+        "headerTitlePx": 18,
+        "headerMetaPx": 11,
+        "sectionTitlePx": 16,
+        "controlPx": 13,
+        "controlRadiusPx": 0
+      },
+      "controlCount": 92,
+      "unnamedButtons": [],
+      "unlabeledInputs": [],
+      "selectedTitle": "属性检查器",
+      "statusText": "等待选择图层",
+      "statusTone": null,
+      "pressedSkin": "site",
+      "horizontalOverflow": false
+    }
+  },
+  "interactions": {
+    "themeSwitch": {
+      "beforeGeometry": [
+        {
+          "x": 16,
+          "y": 16,
+          "width": 264,
+          "height": 868
+        },
+        {
+          "x": 1304,
+          "y": 16,
+          "width": 360,
+          "height": 868
+        }
+      ],
+      "afterGeometry": [
+        {
+          "x": 16,
+          "y": 16,
+          "width": 264,
+          "height": 868
+        },
+        {
+          "x": 1304,
+          "y": 16,
+          "width": 360,
+          "height": 868
+        }
+      ],
+      "geometryEqual": true,
+      "skin": "neutral",
+      "neutralPressed": "true",
+      "status": "已切换至中性皮肤；布局功能与数据保持不变"
+    },
+    "keyboardFocusOrder": [
+      "layout-lab-skin-site",
+      "layout-lab-skin-neutral",
+      "layout-lab-add-text",
+      "layout-lab-add-image",
+      "layout-lab-new-shape",
+      "layout-lab-add-shape"
+    ],
+    "controlSemantics": {
+      "buttons": 51,
+      "namedButtons": 51,
+      "fields": 45,
+      "labeledFields": 45,
+      "landmarks": 17
+    },
+    "propertyEdit": {
+      "before": "0",
+      "changed": "1",
+      "restored": "0",
+      "changedStatus": "X 坐标已保存",
+      "restoredStatus": "X 坐标已保存"
+    },
+    "reducedMotion": {
+      "matches": true,
+      "buttonTransition": "0s",
+      "panelTransition": "0s"
+    }
+  },
+  "limitations": [
+    "The in-app Browser runtime could not initialize because its kernel asset path was unavailable; evidence was captured with local Chrome 151 via the Chrome DevTools Protocol instead.",
+    "Automated semantics checks cover labels, roles, focus order, visible focus CSS, and reduced motion; they do not replace a screen-reader session."
+  ]
+}

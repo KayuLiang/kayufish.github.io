@@ -1,0 +1,1275 @@
+{
+  "id": "layoutlab-dual-skin-editor",
+  "version": "1.2.0",
+  "name": "LayoutLab Dual-Skin Desktop Editor — Light Panel Site Identity",
+  "status": "confirmed",
+  "derived_from_intent_version": "1.2.0",
+  "source_ids": [
+    "source-user-reference-brief-02",
+    "source-user-decision-04",
+    "source-ref-figma",
+    "source-ref-ark-map",
+    "source-ref-ark-home",
+    "source-ref-ark-tasks",
+    "source-measure-current",
+    "source-measure-figma",
+    "source-measure-ark-map",
+    "source-user-confirmation-05",
+    "source-user-site-skin-correction-06",
+    "source-user-reference-change-light-panels-07",
+    "source-user-execute-correction-08"
+  ],
+  "evidence_basis": {
+    "usable_sample_count": 5,
+    "direct_measurement_count": 5,
+    "confidence": 0.9,
+    "limitations": [
+      "References are screenshots from different products, so only user-selected abstractions are reusable.",
+      "background_like_share is not semantic negative space.",
+      "No OCR or typography recognition was used.",
+      "Numeric UI targets are future-output mandates, not claims that the reference family shares exact values.",
+      "Site-skin palette and identity traits are explicit future-output mandates grounded in the current project rather than cross-reference frequency.",
+      "Large-panel lightness is an explicit user comfort mandate; it does not imply removing navy from bounded structural and semantic roles."
+    ]
+  },
+  "fixed_rules": [
+    {
+      "id": "SM-FIX-THREE-PANE",
+      "statement": "Desktop shell keeps a persistent left layer tree, center canvas, and right inspector.",
+      "priority": "p3",
+      "strength": "default",
+      "effect": "prefer",
+      "waiver": "recorded_deviation",
+      "scope": [
+        "layoutlab",
+        "desktop"
+      ],
+      "source_ids": [
+        "source-ref-figma",
+        "source-project-layoutlab-component"
+      ],
+      "test_method": "visual",
+      "rule_revision": 1,
+      "authority_source_id": null,
+      "approved_in_contract_version": null,
+      "supersedes_rule_id": null,
+      "promoted_from_rule_id": null,
+      "evidence_kind": "direct_observation",
+      "confidence": 0.95,
+      "exceptions": []
+    },
+    {
+      "id": "SM-FIX-FLAT-ZONES",
+      "statement": "Functional groups use flat surfaces, one-pixel separators, and repeated row rhythms.",
+      "priority": "p3",
+      "strength": "default",
+      "effect": "prefer",
+      "waiver": "recorded_deviation",
+      "scope": [
+        "layoutlab",
+        "composition"
+      ],
+      "source_ids": [
+        "source-ref-ark-map",
+        "source-ref-ark-tasks"
+      ],
+      "test_method": "visual",
+      "rule_revision": 1,
+      "authority_source_id": null,
+      "approved_in_contract_version": null,
+      "supersedes_rule_id": null,
+      "promoted_from_rule_id": null,
+      "evidence_kind": "direct_observation",
+      "confidence": 0.88,
+      "exceptions": []
+    },
+    {
+      "id": "SM-FIX-SMALL-RADIUS",
+      "statement": "Ordinary controls use small rounded rectangles; full pills are reserved for compact status or segmented selections.",
+      "priority": "p3",
+      "strength": "default",
+      "effect": "prefer",
+      "waiver": "recorded_deviation",
+      "scope": [
+        "layoutlab",
+        "interaction"
+      ],
+      "source_ids": [
+        "source-ref-ark-home",
+        "source-ref-ark-tasks",
+        "source-user-reference-brief-02"
+      ],
+      "test_method": "visual",
+      "rule_revision": 1,
+      "authority_source_id": null,
+      "approved_in_contract_version": null,
+      "supersedes_rule_id": null,
+      "promoted_from_rule_id": null,
+      "evidence_kind": "direct_observation",
+      "confidence": 0.9,
+      "exceptions": []
+    },
+    {
+      "id": "SM-FIX-THEME-PARITY",
+      "statement": "Both skins share semantic tokens, layout, interaction anatomy, and state contrast.",
+      "priority": "p3",
+      "strength": "default",
+      "effect": "prefer",
+      "waiver": "recorded_deviation",
+      "scope": [
+        "layoutlab",
+        "themes"
+      ],
+      "source_ids": [
+        "source-user-reference-brief-02",
+        "source-user-decision-04"
+      ],
+      "test_method": "semantic",
+      "rule_revision": 1,
+      "authority_source_id": null,
+      "approved_in_contract_version": null,
+      "supersedes_rule_id": null,
+      "promoted_from_rule_id": null,
+      "evidence_kind": "direct_observation",
+      "confidence": 0.95,
+      "exceptions": []
+    },
+    {
+      "id": "SM-FIX-SITE-IDENTITY",
+      "statement": "The site skin uses light cream or cool-gray bodies for large persistent panels, including the left layer panel. Deep navy is confined to bounded rails, rulers, compact headers, text, and selected structure; cream work surfaces, orange focal blocks, labeled yellow/red states, asymmetric guides, and forceful title rhythm remain.",
+      "priority": "p2",
+      "strength": "hard",
+      "effect": "require_reapproval",
+      "waiver": "contract_revision",
+      "scope": [
+        "layoutlab",
+        "site-skin",
+        "composition",
+        "typography",
+        "color"
+      ],
+      "source_ids": [
+        "source-user-reference-change-light-panels-07",
+        "source-user-execute-correction-08",
+        "source-project-layoutlab-style"
+      ],
+      "test_method": "visual",
+      "rule_revision": 2,
+      "authority_source_id": "source-user-reference-change-light-panels-07",
+      "approved_in_contract_version": "1.2.0",
+      "supersedes_rule_id": "SM-FIX-SITE-IDENTITY@1.1.0",
+      "promoted_from_rule_id": null,
+      "evidence_kind": "direct_observation",
+      "confidence": 1,
+      "exceptions": []
+    }
+  ],
+  "variable_rules": [
+    {
+      "id": "SM-VAR-SKIN",
+      "statement": "Accent hue roles and surface warmth vary between site and neutral skins without changing behavior.",
+      "priority": "p3",
+      "strength": "default",
+      "effect": "prefer",
+      "waiver": "recorded_deviation",
+      "scope": [
+        "layoutlab",
+        "themes"
+      ],
+      "source_ids": [
+        "source-user-reference-brief-02"
+      ],
+      "test_method": "visual",
+      "rule_revision": 1,
+      "authority_source_id": null,
+      "approved_in_contract_version": null,
+      "supersedes_rule_id": null,
+      "promoted_from_rule_id": null,
+      "evidence_kind": "direct_observation",
+      "confidence": 0.95,
+      "exceptions": []
+    },
+    {
+      "id": "SM-VAR-PANEL-WIDTH",
+      "statement": "Panel widths may vary within bounded desktop ranges to protect canvas and dense inspector content.",
+      "priority": "p3",
+      "strength": "default",
+      "effect": "prefer",
+      "waiver": "recorded_deviation",
+      "scope": [
+        "layoutlab",
+        "desktop"
+      ],
+      "source_ids": [
+        "source-ref-figma",
+        "source-project-layoutlab-style"
+      ],
+      "test_method": "visual",
+      "rule_revision": 1,
+      "authority_source_id": null,
+      "approved_in_contract_version": null,
+      "supersedes_rule_id": null,
+      "promoted_from_rule_id": null,
+      "evidence_kind": "direct_observation",
+      "confidence": 0.8,
+      "exceptions": []
+    }
+  ],
+  "anti_rules": [
+    {
+      "id": "SM-ANTI-BRAND-COPY",
+      "statement": "Do not reproduce Figma, Arknights, Apple, or Ark UI branded assets, motifs, fonts, naming, or full component anatomy.",
+      "priority": "p3",
+      "strength": "default",
+      "effect": "prefer",
+      "waiver": "recorded_deviation",
+      "scope": [
+        "layoutlab",
+        "provenance"
+      ],
+      "source_ids": [
+        "source-user-p4-clarification-03",
+        "source-ref-figma",
+        "source-ref-ark-map"
+      ],
+      "test_method": "provenance",
+      "rule_revision": 1,
+      "authority_source_id": null,
+      "approved_in_contract_version": null,
+      "supersedes_rule_id": null,
+      "promoted_from_rule_id": null,
+      "evidence_kind": "direct_observation",
+      "confidence": 1,
+      "exceptions": []
+    },
+    {
+      "id": "SM-ANTI-CHROME-NOISE",
+      "statement": "Avoid pervasive hard borders, oversized headers, neon glows, glass blur, decorative telemetry, and all-pill control systems.",
+      "priority": "p3",
+      "strength": "default",
+      "effect": "prefer",
+      "waiver": "recorded_deviation",
+      "scope": [
+        "layoutlab",
+        "material"
+      ],
+      "source_ids": [
+        "source-measure-current",
+        "source-user-reference-brief-02"
+      ],
+      "test_method": "visual",
+      "rule_revision": 1,
+      "authority_source_id": null,
+      "approved_in_contract_version": null,
+      "supersedes_rule_id": null,
+      "promoted_from_rule_id": null,
+      "evidence_kind": "direct_observation",
+      "confidence": 0.9,
+      "exceptions": []
+    },
+    {
+      "id": "SM-ANTI-FUNCTION-LOSS",
+      "statement": "Do not remove, hide, merge beyond recognition, or make desktop functions unreachable to achieve simplicity.",
+      "priority": "p3",
+      "strength": "default",
+      "effect": "prefer",
+      "waiver": "recorded_deviation",
+      "scope": [
+        "layoutlab",
+        "function"
+      ],
+      "source_ids": [
+        "source-user-reference-brief-02",
+        "source-project-readme"
+      ],
+      "test_method": "interaction",
+      "rule_revision": 1,
+      "authority_source_id": null,
+      "approved_in_contract_version": null,
+      "supersedes_rule_id": null,
+      "promoted_from_rule_id": null,
+      "evidence_kind": "direct_observation",
+      "confidence": 1,
+      "exceptions": []
+    },
+    {
+      "id": "SM-ANTI-LARGE-DARK-PANELS",
+      "statement": "Do not use full-height or otherwise large persistent deep-navy panel bodies in the site skin; especially avoid a full-height dark left layer rail.",
+      "priority": "p2",
+      "strength": "hard",
+      "effect": "require_reapproval",
+      "waiver": "contract_revision",
+      "scope": [
+        "layoutlab",
+        "site-skin",
+        "color",
+        "material"
+      ],
+      "source_ids": [
+        "source-user-reference-change-light-panels-07"
+      ],
+      "test_method": "visual",
+      "rule_revision": 1,
+      "authority_source_id": "source-user-reference-change-light-panels-07",
+      "approved_in_contract_version": "1.2.0",
+      "supersedes_rule_id": null,
+      "promoted_from_rule_id": null,
+      "evidence_kind": "direct_observation",
+      "confidence": 1,
+      "exceptions": []
+    }
+  ],
+  "sample_residue": [
+    "Figma account/project names and Share button",
+    "KAYU menu artwork visible on the Figma canvas",
+    "Arknights Interactive Exhibition marks, characters, maps, task copy, key prompts, and neon edge accents",
+    "Exact compositions and photography in references"
+  ],
+  "unsupported_claims": [],
+  "quantitative_metrics": [
+    {
+      "id": "SM-METRIC-DESKTOP-MIN",
+      "domain": "responsive",
+      "label": "Desktop editor minimum width",
+      "unit": "pixels",
+      "target": {
+        "minimum": 1100,
+        "maximum": null,
+        "nominal": 1100
+      },
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0
+      },
+      "classification": "fixed",
+      "basis": "verified_project_rule",
+      "precision_class": "exact",
+      "generality": "output_mandate",
+      "measurement_method": "Verified matchMedia breakpoint in layout-lab.ts plus user mandate",
+      "evidence_ids": [
+        "source-project-layoutlab-script",
+        "source-user-decision-04"
+      ],
+      "support_count": 2,
+      "confidence": 1,
+      "applicability": [
+        "desktop entry",
+        "editor shell"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-METRIC-LEFT-WIDTH",
+      "domain": "composition",
+      "label": "Layer rail width",
+      "unit": "pixels",
+      "target": {
+        "minimum": 232,
+        "maximum": 280,
+        "nominal": 248
+      },
+      "tolerance": {
+        "kind": "range_only",
+        "value": 0
+      },
+      "classification": "fixed",
+      "basis": "system_delegated_target",
+      "precision_class": "bounded",
+      "generality": "output_mandate",
+      "measurement_method": "Bounded output target informed by current CSS and Figma three-pane proportions",
+      "evidence_ids": [
+        "source-project-layoutlab-style",
+        "source-ref-figma"
+      ],
+      "support_count": 2,
+      "confidence": 0.78,
+      "applicability": [
+        "desktop >=1100px"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-METRIC-RIGHT-WIDTH",
+      "domain": "composition",
+      "label": "Inspector width",
+      "unit": "pixels",
+      "target": {
+        "minimum": 320,
+        "maximum": 384,
+        "nominal": 344
+      },
+      "tolerance": {
+        "kind": "range_only",
+        "value": 0
+      },
+      "classification": "fixed",
+      "basis": "system_delegated_target",
+      "precision_class": "bounded",
+      "generality": "output_mandate",
+      "measurement_method": "Bounded output target preserving current inspector content density",
+      "evidence_ids": [
+        "source-project-layoutlab-style",
+        "source-project-layoutlab-component",
+        "source-ref-figma"
+      ],
+      "support_count": 3,
+      "confidence": 0.82,
+      "applicability": [
+        "desktop >=1100px"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-METRIC-CANVAS-SHARE",
+      "domain": "composition",
+      "label": "Center canvas available width share",
+      "unit": "proportion",
+      "target": {
+        "minimum": 0.5,
+        "maximum": 0.68,
+        "nominal": 0.57
+      },
+      "tolerance": {
+        "kind": "range_only",
+        "value": 0
+      },
+      "classification": "fixed",
+      "basis": "system_delegated_target",
+      "precision_class": "bounded",
+      "generality": "output_mandate",
+      "measurement_method": "Derived output target after bounded panel widths and outer clearances",
+      "evidence_ids": [
+        "source-ref-figma",
+        "source-measure-current",
+        "source-project-layoutlab-style"
+      ],
+      "support_count": 3,
+      "confidence": 0.74,
+      "applicability": [
+        "representative desktop viewport"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-METRIC-CONTROL-HEIGHT",
+      "domain": "density",
+      "label": "Standard control height",
+      "unit": "pixels",
+      "target": {
+        "minimum": 32,
+        "maximum": 38,
+        "nominal": 34
+      },
+      "tolerance": {
+        "kind": "range_only",
+        "value": 0
+      },
+      "classification": "fixed",
+      "basis": "system_delegated_target",
+      "precision_class": "bounded",
+      "generality": "output_mandate",
+      "measurement_method": "Visual inspection of supplied editor/button references and existing control inventory",
+      "evidence_ids": [
+        "source-ref-figma",
+        "source-ref-ark-tasks",
+        "source-project-layoutlab-component"
+      ],
+      "support_count": 3,
+      "confidence": 0.8,
+      "applicability": [
+        "buttons",
+        "inputs",
+        "selects"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-METRIC-CONTROL-RADIUS",
+      "domain": "material",
+      "label": "Standard control corner radius",
+      "unit": "pixels",
+      "target": {
+        "minimum": 5,
+        "maximum": 8,
+        "nominal": 6
+      },
+      "tolerance": {
+        "kind": "range_only",
+        "value": 0
+      },
+      "classification": "fixed",
+      "basis": "system_delegated_target",
+      "precision_class": "bounded",
+      "generality": "output_mandate",
+      "measurement_method": "User-mandated smaller-than-reference rounded rectangle target",
+      "evidence_ids": [
+        "source-user-reference-brief-02",
+        "source-ref-ark-home",
+        "source-ref-ark-tasks"
+      ],
+      "support_count": 3,
+      "confidence": 0.9,
+      "applicability": [
+        "buttons",
+        "inputs",
+        "selects",
+        "compact rows"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-METRIC-GROUP-RADIUS",
+      "domain": "material",
+      "label": "Functional group corner radius",
+      "unit": "pixels",
+      "target": {
+        "minimum": 8,
+        "maximum": 12,
+        "nominal": 10
+      },
+      "tolerance": {
+        "kind": "range_only",
+        "value": 0
+      },
+      "classification": "fixed",
+      "basis": "system_delegated_target",
+      "precision_class": "bounded",
+      "generality": "output_mandate",
+      "measurement_method": "System-delegated bounded target separating groups without pill geometry",
+      "evidence_ids": [
+        "source-ref-ark-tasks",
+        "source-user-reference-brief-02"
+      ],
+      "support_count": 2,
+      "confidence": 0.76,
+      "applicability": [
+        "group surfaces",
+        "floating panels"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-METRIC-SEPARATOR",
+      "domain": "decoration",
+      "label": "Separator stroke width",
+      "unit": "pixels",
+      "target": {
+        "minimum": 1,
+        "maximum": 1,
+        "nominal": 1
+      },
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0
+      },
+      "classification": "fixed",
+      "basis": "system_delegated_target",
+      "precision_class": "exact",
+      "generality": "output_mandate",
+      "measurement_method": "Flat-zone output mandate",
+      "evidence_ids": [
+        "source-ref-figma",
+        "source-ref-ark-map"
+      ],
+      "support_count": 2,
+      "confidence": 0.85,
+      "applicability": [
+        "panel sections",
+        "rows"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-METRIC-BASE-TEXT",
+      "domain": "typography",
+      "label": "Primary control text size",
+      "unit": "pixels",
+      "target": {
+        "minimum": 13,
+        "maximum": 14,
+        "nominal": 13.5
+      },
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "classification": "fixed",
+      "basis": "system_delegated_target",
+      "precision_class": "bounded",
+      "generality": "output_mandate",
+      "measurement_method": "Compact desktop-tool output target with accessibility safeguard",
+      "evidence_ids": [
+        "source-ref-figma",
+        "source-project-layoutlab-component",
+        "p4-source-apple-typography"
+      ],
+      "support_count": 3,
+      "confidence": 0.8,
+      "applicability": [
+        "controls",
+        "layer rows",
+        "property labels"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-METRIC-META-TEXT",
+      "domain": "typography",
+      "label": "Metadata text size",
+      "unit": "pixels",
+      "target": {
+        "minimum": 11,
+        "maximum": 12,
+        "nominal": 12
+      },
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "classification": "fixed",
+      "basis": "system_delegated_target",
+      "precision_class": "bounded",
+      "generality": "output_mandate",
+      "measurement_method": "Bounded subordinate-text target; essential actions excluded",
+      "evidence_ids": [
+        "source-ref-figma",
+        "p4-source-apple-typography"
+      ],
+      "support_count": 2,
+      "confidence": 0.72,
+      "applicability": [
+        "short metadata",
+        "shortcut hints",
+        "units"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-METRIC-NEUTRAL-ACCENT",
+      "domain": "color",
+      "label": "Neutral skin yellow accent share",
+      "unit": "percent_of_visible_color",
+      "target": {
+        "minimum": 2,
+        "maximum": 6,
+        "nominal": 4
+      },
+      "tolerance": {
+        "kind": "range_only",
+        "value": 0
+      },
+      "classification": "fixed",
+      "basis": "system_delegated_target",
+      "precision_class": "bounded",
+      "generality": "output_mandate",
+      "measurement_method": "User-mandated sparse yellow accent output target on white/gray base",
+      "evidence_ids": [
+        "source-user-reference-brief-02",
+        "source-measure-figma",
+        "source-measure-ark-map"
+      ],
+      "support_count": 3,
+      "confidence": 0.75,
+      "applicability": [
+        "neutral skin representative frame"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-METRIC-SITE-ACCENTS",
+      "domain": "color",
+      "label": "Site skin combined chromatic accent share",
+      "unit": "percent_of_visible_color",
+      "target": {
+        "minimum": 8,
+        "maximum": 18,
+        "nominal": 12
+      },
+      "tolerance": {
+        "kind": "range_only",
+        "value": 0
+      },
+      "classification": "fixed",
+      "basis": "system_delegated_target",
+      "precision_class": "bounded",
+      "generality": "output_mandate",
+      "measurement_method": "Output target for orange/yellow/red/cyan roles after deep navy is treated as structure rather than accent",
+      "evidence_ids": [
+        "source-user-reference-brief-02",
+        "source-measure-current",
+        "source-project-layoutlab-style",
+        "source-user-site-skin-correction-06"
+      ],
+      "support_count": 3,
+      "confidence": 0.82,
+      "applicability": [
+        "site skin representative frame"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-METRIC-CONTRAST",
+      "domain": "accessibility",
+      "label": "Normal text minimum contrast",
+      "unit": "contrast_ratio",
+      "target": {
+        "minimum": 4.5,
+        "maximum": null,
+        "nominal": 4.5
+      },
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0
+      },
+      "classification": "fixed",
+      "basis": "verified_project_rule",
+      "precision_class": "exact",
+      "generality": "output_mandate",
+      "measurement_method": "WCAG AA safeguard from Apple accessibility guidance",
+      "evidence_ids": [
+        "source-apple-color",
+        "p4-source-apple-principles"
+      ],
+      "support_count": 2,
+      "confidence": 1,
+      "applicability": [
+        "normal text",
+        "essential icons"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-METRIC-MOTION",
+      "domain": "motion",
+      "label": "Theme and panel state transition duration",
+      "unit": "milliseconds",
+      "target": {
+        "minimum": 120,
+        "maximum": 180,
+        "nominal": 150
+      },
+      "tolerance": {
+        "kind": "range_only",
+        "value": 0
+      },
+      "classification": "fixed",
+      "basis": "system_delegated_target",
+      "precision_class": "bounded",
+      "generality": "output_mandate",
+      "measurement_method": "System-delegated direct-feedback timing target",
+      "evidence_ids": [
+        "source-apple-macos",
+        "p4-source-apple-principles"
+      ],
+      "support_count": 2,
+      "confidence": 0.65,
+      "applicability": [
+        "skin switch",
+        "section disclosure",
+        "hover/focus"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-METRIC-SITE-NAVY",
+      "domain": "color",
+      "label": "Site-skin deep navy structural share",
+      "unit": "percent_of_visible_color",
+      "target": {
+        "minimum": 8,
+        "maximum": 15,
+        "nominal": 11
+      },
+      "tolerance": {
+        "kind": "range_only",
+        "value": 0
+      },
+      "classification": "fixed",
+      "basis": "user_mandated_target",
+      "precision_class": "bounded",
+      "generality": "output_mandate",
+      "measurement_method": "User-corrected output target: bounded structural navy after large persistent panels move to light surfaces",
+      "evidence_ids": [
+        "source-user-reference-change-light-panels-07",
+        "source-project-layoutlab-style"
+      ],
+      "support_count": 2,
+      "confidence": 0.92,
+      "applicability": [
+        "site skin representative frame"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-METRIC-SITE-ORANGE",
+      "domain": "color",
+      "label": "Site-skin orange focal-block share",
+      "unit": "percent_of_visible_color",
+      "target": {
+        "minimum": 5,
+        "maximum": 12,
+        "nominal": 8
+      },
+      "tolerance": {
+        "kind": "range_only",
+        "value": 0
+      },
+      "classification": "fixed",
+      "basis": "user_mandated_target",
+      "precision_class": "bounded",
+      "generality": "output_mandate",
+      "measurement_method": "User-mandated block-accent target grounded in current LayoutLab orange selection",
+      "evidence_ids": [
+        "source-user-site-skin-correction-06",
+        "source-project-layoutlab-style"
+      ],
+      "support_count": 2,
+      "confidence": 0.9,
+      "applicability": [
+        "site skin representative frame"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-METRIC-STATUS-DOT",
+      "domain": "decoration",
+      "label": "Status dot diameter",
+      "unit": "pixels",
+      "target": {
+        "minimum": 6,
+        "maximum": 10,
+        "nominal": 8
+      },
+      "tolerance": {
+        "kind": "range_only",
+        "value": 0
+      },
+      "classification": "fixed",
+      "basis": "user_mandated_target",
+      "precision_class": "bounded",
+      "generality": "output_mandate",
+      "measurement_method": "Bounded user-mandated status-dot target with label or icon redundancy",
+      "evidence_ids": [
+        "source-user-site-skin-correction-06",
+        "source-project-layoutlab-style"
+      ],
+      "support_count": 2,
+      "confidence": 0.9,
+      "applicability": [
+        "status and save indicators"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-METRIC-GUIDE-STROKE",
+      "domain": "decoration",
+      "label": "Asymmetric guide stroke width",
+      "unit": "pixels",
+      "target": {
+        "minimum": 1,
+        "maximum": 2,
+        "nominal": 1
+      },
+      "tolerance": {
+        "kind": "range_only",
+        "value": 0
+      },
+      "classification": "fixed",
+      "basis": "user_mandated_target",
+      "precision_class": "bounded",
+      "generality": "output_mandate",
+      "measurement_method": "Bounded user-mandated directional guide target",
+      "evidence_ids": [
+        "source-user-site-skin-correction-06",
+        "source-project-layoutlab-style"
+      ],
+      "support_count": 2,
+      "confidence": 0.9,
+      "applicability": [
+        "canvas guides",
+        "directional rules"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-METRIC-SHELL-TITLE",
+      "domain": "typography",
+      "label": "Shell and major section title size",
+      "unit": "pixels",
+      "target": {
+        "minimum": 18,
+        "maximum": 24,
+        "nominal": 21
+      },
+      "tolerance": {
+        "kind": "range_only",
+        "value": 0
+      },
+      "classification": "fixed",
+      "basis": "user_mandated_target",
+      "precision_class": "bounded",
+      "generality": "output_mandate",
+      "measurement_method": "Bounded user-mandated stronger title-rhythm target",
+      "evidence_ids": [
+        "source-user-site-skin-correction-06",
+        "source-project-layoutlab-style"
+      ],
+      "support_count": 2,
+      "confidence": 0.9,
+      "applicability": [
+        "LayoutLab title",
+        "major inspector title"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-METRIC-LARGE-PANEL-LIGHT",
+      "domain": "color",
+      "label": "Large persistent panel minimum relative luminance",
+      "unit": "relative_luminance",
+      "target": {
+        "minimum": 0.82,
+        "maximum": 1,
+        "nominal": 0.94
+      },
+      "tolerance": {
+        "kind": "range_only",
+        "value": 0
+      },
+      "classification": "fixed",
+      "basis": "user_mandated_target",
+      "precision_class": "bounded",
+      "generality": "output_mandate",
+      "measurement_method": "User-mandated light-surface target for full-height and other large persistent panel bodies",
+      "evidence_ids": [
+        "source-user-reference-change-light-panels-07"
+      ],
+      "support_count": 1,
+      "confidence": 0.9,
+      "applicability": [
+        "site skin left layer panel",
+        "other large persistent panel bodies"
+      ],
+      "status": "confirmed"
+    }
+  ],
+  "semantic_traits": [
+    {
+      "id": "SM-TRAIT-CALM-PRECISION",
+      "label": "Structured precision",
+      "role": "identity",
+      "visible_proxies": [
+        "Canvas visually dominates",
+        "Consistent alignment",
+        "Compact readable control rhythm",
+        "Neutral skin stays calm while site skin carries stronger structural contrast"
+      ],
+      "anti_proxies": [
+        "Unowned accents",
+        "Oversized chrome that displaces the canvas",
+        "Decorative telemetry"
+      ],
+      "evidence_ids": [
+        "source-ref-figma",
+        "source-user-reference-brief-02",
+        "source-measure-current",
+        "source-user-site-skin-correction-06"
+      ],
+      "confidence": 0.92,
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-TRAIT-FLAT-ZONED",
+      "label": "Flat zoned organization",
+      "role": "rhythm",
+      "visible_proxies": [
+        "One-pixel separators",
+        "Repeated section rows",
+        "Clear region ownership",
+        "Small-radius containers"
+      ],
+      "anti_proxies": [
+        "Nested card stacks",
+        "Heavy bevels",
+        "Full-surface glass blur"
+      ],
+      "evidence_ids": [
+        "source-ref-ark-map",
+        "source-ref-ark-tasks",
+        "source-ref-figma"
+      ],
+      "confidence": 0.88,
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-TRAIT-PROJECT-NEUTRAL",
+      "label": "Project-neutral tooling",
+      "role": "voice",
+      "visible_proxies": [
+        "Semantic color roles",
+        "Conventional editor anatomy",
+        "No Kayu motifs in neutral skin",
+        "No third-party marks"
+      ],
+      "anti_proxies": [
+        "Brand-specific control shapes",
+        "Theme logic tied to one project"
+      ],
+      "evidence_ids": [
+        "source-user-reference-brief-02",
+        "source-user-decision-04"
+      ],
+      "confidence": 0.95,
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-TRAIT-THEME-PARITY",
+      "label": "Dual-skin parity",
+      "role": "interaction",
+      "visible_proxies": [
+        "Same control geometry",
+        "Same focus/disabled hierarchy",
+        "Only semantic tokens vary",
+        "Visible persisted switcher"
+      ],
+      "anti_proxies": [
+        "Different functions per skin",
+        "Color-only state changes"
+      ],
+      "evidence_ids": [
+        "source-user-reference-brief-02",
+        "source-user-decision-04",
+        "source-apple-color"
+      ],
+      "confidence": 0.96,
+      "status": "confirmed"
+    },
+    {
+      "id": "SM-TRAIT-SITE-IDENTITY",
+      "label": "Light-panel site-skin identity",
+      "role": "identity",
+      "visible_proxies": [
+        "Light cream or cool-gray full-height panel bodies, especially the left layer panel",
+        "Deep navy limited to top/bottom rails, rulers, compact headers, text, narrow rules, and selected structure",
+        "Cream paper-like canvas and inspector work surfaces",
+        "Orange block-level focal actions and selected accents",
+        "Yellow and red status dots paired with labels or icons",
+        "One-pixel or two-pixel asymmetric guide and measurement lines that direct workflow",
+        "Forceful title rhythm using 18–24px weight and deliberate offset or rule accents"
+      ],
+      "anti_proxies": [
+        "Full-height dark left layer rail or other large dark panel body",
+        "Site skin reduced to an all-white editor with no bounded navy structure",
+        "Evenly distributed rainbow accents",
+        "Neon glow, glass blur, or decorative telemetry",
+        "Copied Figma or Arknights component anatomy"
+      ],
+      "evidence_ids": [
+        "source-user-site-skin-correction-06",
+        "source-project-layoutlab-style",
+        "source-measure-current",
+        "source-user-reference-change-light-panels-07",
+        "source-user-execute-correction-08"
+      ],
+      "confidence": 0.99,
+      "status": "confirmed"
+    }
+  ],
+  "variation_engine": {
+    "axes": [
+      {
+        "id": "SM-AXIS-SKIN",
+        "label": "Skin",
+        "allowed_values": [
+          "site",
+          "neutral"
+        ],
+        "selection_policy": "user_selected",
+        "locked": false,
+        "evidence_ids": [
+          "source-user-reference-brief-02",
+          "source-user-decision-04"
+        ]
+      },
+      {
+        "id": "SM-AXIS-WINDOW",
+        "label": "Enabled desktop window width",
+        "allowed_values": [
+          "1100-1279 compact desktop",
+          "1280-1599 standard desktop",
+          "1600+ wide desktop"
+        ],
+        "selection_policy": "contextual",
+        "locked": false,
+        "evidence_ids": [
+          "source-project-layoutlab-script",
+          "source-project-layoutlab-style"
+        ]
+      }
+    ],
+    "combination_policy": "Every enabled desktop width supports either skin with identical functions. Compact desktop may tighten panel widths within metric bounds but may not collapse or remove functions. Large persistent panel bodies remain light in the site skin; deep navy stays bounded to rails, rulers, compact headers, text, and selected structure. The neutral skin does not inherit site-specific orange/red/navy distribution.",
+    "adjacent_output_difference_minimum": 2,
+    "family_invariants": [
+      "Three-pane desktop editing model",
+      "Desktop-only activation",
+      "Feature and state parity",
+      "Small-radius flat control system",
+      "Canvas-first hierarchy",
+      "No third-party brand payload",
+      "Site skin preserves light large panels with bounded navy structure and orange/cream/status/guide/title identity"
+    ]
+  },
+  "prompt_constraints": {
+    "required_numeric_metric_ids": [
+      "SM-METRIC-DESKTOP-MIN",
+      "SM-METRIC-LEFT-WIDTH",
+      "SM-METRIC-RIGHT-WIDTH",
+      "SM-METRIC-CANVAS-SHARE",
+      "SM-METRIC-CONTROL-HEIGHT",
+      "SM-METRIC-CONTROL-RADIUS",
+      "SM-METRIC-SEPARATOR",
+      "SM-METRIC-BASE-TEXT",
+      "SM-METRIC-NEUTRAL-ACCENT",
+      "SM-METRIC-SITE-ACCENTS",
+      "SM-METRIC-CONTRAST",
+      "SM-METRIC-SITE-NAVY",
+      "SM-METRIC-SITE-ORANGE",
+      "SM-METRIC-STATUS-DOT",
+      "SM-METRIC-GUIDE-STROKE",
+      "SM-METRIC-SHELL-TITLE",
+      "SM-METRIC-LARGE-PANEL-LIGHT"
+    ],
+    "required_semantic_trait_ids": [
+      "SM-TRAIT-CALM-PRECISION",
+      "SM-TRAIT-FLAT-ZONED",
+      "SM-TRAIT-PROJECT-NEUTRAL",
+      "SM-TRAIT-THEME-PARITY",
+      "SM-TRAIT-SITE-IDENTITY"
+    ],
+    "hard_avoids": [
+      "Function removal or unreachable desktop controls",
+      "Editing entry on tablet/mobile/portrait",
+      "Ark/Figma/Apple brand assets or typography",
+      "Ark UI house-style payload",
+      "All-pill control system",
+      "Pervasive neon glow or glass blur",
+      "Theme-dependent behavior divergence",
+      "Tiny low-contrast essential text",
+      "Site skin that reads as a neutral white editor with only small navy selections",
+      "Yellow or red state dots without an adjacent label or icon cue",
+      "Full-height dark left layer panel or other large persistent dark panel body"
+    ],
+    "allowed_inference": [
+      "Exact semantic token names",
+      "Icon selection from existing rights-safe assets",
+      "Micro-spacing within confirmed metric tolerances"
+    ]
+  },
+  "embedded_quality_gate": {
+    "checks": [
+      {
+        "id": "SM-QA-FUNCTION",
+        "statement": "Every existing LayoutLab control and state remains present and reachable on desktop.",
+        "method": "interaction",
+        "metric_ids": [],
+        "severity": "blocking",
+        "evidence_required": [
+          "DOM inventory diff",
+          "interaction checks"
+        ]
+      },
+      {
+        "id": "SM-QA-DESKTOP",
+        "statement": "Editor entry and shell are absent or disabled below the confirmed desktop breakpoint and in portrait.",
+        "method": "automated",
+        "metric_ids": [
+          "SM-METRIC-DESKTOP-MIN"
+        ],
+        "severity": "blocking",
+        "evidence_required": [
+          "viewport screenshots",
+          "DOM state"
+        ]
+      },
+      {
+        "id": "SM-QA-THEME",
+        "statement": "Site and neutral skins preserve identical geometry, functions, focus, and disabled states.",
+        "method": "interaction",
+        "metric_ids": [
+          "SM-METRIC-CONTRAST"
+        ],
+        "severity": "blocking",
+        "evidence_required": [
+          "matched screenshots",
+          "theme switch interaction log"
+        ]
+      },
+      {
+        "id": "SM-QA-COMPOSITION",
+        "statement": "The representative desktop frame satisfies bounded panel, canvas, radius, separator, and typography metrics.",
+        "method": "measurement",
+        "metric_ids": [
+          "SM-METRIC-LEFT-WIDTH",
+          "SM-METRIC-RIGHT-WIDTH",
+          "SM-METRIC-CANVAS-SHARE",
+          "SM-METRIC-CONTROL-HEIGHT",
+          "SM-METRIC-CONTROL-RADIUS",
+          "SM-METRIC-SEPARATOR",
+          "SM-METRIC-BASE-TEXT"
+        ],
+        "severity": "major",
+        "evidence_required": [
+          "actual viewport screenshot",
+          "frontend measurement manifest"
+        ]
+      },
+      {
+        "id": "SM-QA-PROVENANCE",
+        "statement": "No third-party brand assets, marks, fonts, or source-specific component anatomy appear in the output.",
+        "method": "provenance",
+        "metric_ids": [],
+        "severity": "blocking",
+        "evidence_required": [
+          "asset manifest",
+          "visual inspection"
+        ]
+      },
+      {
+        "id": "SM-QA-LIGHT-PANELS",
+        "statement": "The representative site-skin frame uses light bodies for the left layer panel and other large persistent panels, keeps navy within the corrected share, and preserves every other approved visual and functional invariant.",
+        "method": "visual",
+        "metric_ids": [
+          "SM-METRIC-LARGE-PANEL-LIGHT",
+          "SM-METRIC-SITE-NAVY",
+          "SM-METRIC-SITE-ORANGE",
+          "SM-METRIC-STATUS-DOT",
+          "SM-METRIC-GUIDE-STROKE",
+          "SM-METRIC-SHELL-TITLE"
+        ],
+        "severity": "major",
+        "evidence_required": [
+          "actual candidate pixels",
+          "measurement manifest",
+          "full-size and small-size inspection"
+        ]
+      }
+    ],
+    "max_regenerations": 2,
+    "pass_requires_all_blocking_checks": true,
+    "actual_artifact_inspection_required": true
+  },
+  "storage": {
+    "scope": "project",
+    "locator": "C:\\Users\\19512\\.codex\\worktrees\\3d3f\\Website\\.codex\\style-memory\\styles\\layoutlab-dual-skin-editor\\1.2.0\\style-memory.json",
+    "persisted": true,
+    "sync_status": "current"
+  },
+  "reuse": {
+    "use_count": 3,
+    "successful_use_count": 2,
+    "last_used_at": "2026-08-11T07:03:00Z",
+    "promotion_status": "not_offered",
+    "offer_after_successful_uses": 3,
+    "promoted_skill_name": null
+  }
+}

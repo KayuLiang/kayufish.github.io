@@ -19,6 +19,10 @@ const {
   depth = 'complex',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+let LayoutLab: typeof import('../components/LayoutLab.astro').default | null = null;
+if (import.meta.env.DEV) {
+  LayoutLab = (await import('../components/LayoutLab.astro')).default;
+}
 ---
 
 <!doctype html>
@@ -46,14 +50,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </script>
   </head>
   <body data-page={pageKey}>
-    <a class="skip-link" href="#main-content">跳到主要内容</a>
-    <TicketNav />
-    <OptionsPanel />
-    <main id="main-content"><slot /></main>
-    <footer class="site-footer">
-      <p><strong>卡鱼 / Kayu</strong><span>山上之海，仍在更新。</span></p>
-      <p class="site-footer__domain">KAYUFISH.LINK · 2026</p>
-    </footer>
+    <div id="site-canvas" class="site-canvas">
+      <a class="skip-link" href="#main-content">跳到主要内容</a>
+      <TicketNav />
+      <OptionsPanel />
+      <main id="main-content"><slot /></main>
+      <footer class="site-footer">
+        <p><strong>卡鱼 / Kayu</strong><span>山上之海，仍在更新。</span></p>
+        <p class="site-footer__domain">KAYUFISH.LINK · 2026</p>
+      </footer>
+    </div>
+    {LayoutLab && <LayoutLab />}
     <script>
       import '../scripts/site.ts';
     </script>

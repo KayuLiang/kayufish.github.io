@@ -4,3 +4,12 @@ dist/
 .DS_Store
 *.log
 qa/screenshots/
+.tmp/
+**/__pycache__/
+*.pyc
+
+# Local governed-visual provenance may contain workstation paths.
+qa/governed-visual/layoutlab.visual-product-contract.json
+qa/governed-visual/layoutlab.visual-product-contract.draft.json
+qa/governed-visual/reference-*.measurement.json
+qa/governed-visual/*.prompt.txt

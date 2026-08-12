@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Evidence Measurer"
+  short_description: "Measure compact image and frontend visual evidence"
+  default_prompt: "Use $visual-evidence-measurer to produce compact deterministic visual metrics for this image or captured frontend state."

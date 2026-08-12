@@ -1,0 +1,15 @@
+{
+  "captured_at": "2026-08-12T07:36:16+08:00",
+  "result": "PASS",
+  "scope": "LayoutLab frontend shell only",
+  "assets_added": [],
+  "external_runtime_dependencies_added": [],
+  "implementation_sources": [
+    "src/components/LayoutLab.astro",
+    "src/styles/layout-lab.css",
+    "src/scripts/layout-lab.ts"
+  ],
+  "reference_use": "User-supplied Figma and game-UI images informed abstract hierarchy, zoning, and control-shape evidence only. No protected logos, artwork, typography, or full component anatomy were copied.",
+  "ark_ui_status": "disabled; no Ark UI recipe, token set, asset, or skill invocation was used",
+  "p4_note": "The approved P4-COMP-03 alignment advisory was implemented as an exact shared 74px header anchor with 0px top and height delta."
+}

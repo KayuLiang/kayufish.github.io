@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.codex/visual-preference-tracker/preference-event.schema.json",
+  "title": "Visual Preference Journal Event",
+  "oneOf": [
+    {"$ref": "#/$defs/change"},
+    {"$ref": "#/$defs/resolution"},
+    {"$ref": "#/$defs/decision"}
+  ],
+  "$defs": {
+    "base": {
+      "type": "object",
+      "required": ["event_id", "kind", "recorded_at"],
+      "properties": {
+        "event_id": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["change_requested", "change_resolved", "suggestion_decided"]},
+        "recorded_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "change": {
+      "allOf": [
+        {"$ref": "#/$defs/base"},
+        {
+          "type": "object",
+          "required": ["contract_id", "contract_version", "style_id", "style_version", "project_key", "product_type", "delivery_route", "target_path", "direction", "source_id", "from_value", "to_value", "unit", "reason"],
+          "properties": {
+            "kind": {"const": "change_requested"},
+            "direction": {"enum": ["increase", "decrease", "set", "add", "remove", "replace", "preserve"]},
+            "target_path": {"type": "string", "pattern": "^/"}
+          }
+        }
+      ]
+    },
+    "resolution": {
+      "allOf": [
+        {"$ref": "#/$defs/base"},
+        {
+          "type": "object",
+          "required": ["change_event_id", "resolution", "source_id"],
+          "properties": {
+            "kind": {"const": "change_resolved"},
+            "resolution": {"enum": ["kept", "reverted", "superseded"]}
+          }
+        }
+      ]
+    },
+    "decision": {
+      "allOf": [
+        {"$ref": "#/$defs/base"},
+        {
+          "type": "object",
+          "required": ["suggestion_key", "suggestion_scope", "decision", "evidence_count", "authority_source_id"],
+          "properties": {
+            "kind": {"const": "suggestion_decided"},
+            "suggestion_scope": {"enum": ["current_contract", "new_style_version"]},
+            "decision": {"enum": ["accept_current_contract", "accept_new_style_version", "decline", "defer"]},
+            "evidence_count": {"type": "integer", "minimum": 1}
+          }
+        }
+      ]
+    }
+  }
+}

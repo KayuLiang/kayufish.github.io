@@ -1,0 +1,330 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.codex/reference-review-a-stage-contract.schema.json",
+  "x-semantic-validation": { "required": true, "validator": "visual-intent-compiler/scripts/validate_contract_integrity.py", "stage": "reference_review_a" },
+  "title": "Visual Reference Reviewer A Stage Contract",
+  "description": "Stage profile for an embedded or strict-audit visual-reference decision. It binds the Gate A result, review record, and candidate status while keeping user and implementation gates untouched.",
+  "allOf": [
+    {
+      "$ref": "https://local.codex/visual-product-contract.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "lifecycle": {
+          "properties": {
+            "stage": { "const": "reference_review" }
+          }
+        },
+        "intent_contract": {
+          "required": ["delivery", "governance_profile", "governance_minimum_profile", "governance_factors"],
+          "properties": {
+            "governance_profile": {
+              "properties": {
+                "value": { "enum": ["lite", "standard", "strict"] },
+                "status": { "const": "confirmed" },
+                "locked": { "const": true }
+              }
+            },
+            "delivery": {
+              "required": ["completion_route"],
+              "properties": {
+                "completion_route": {
+                  "properties": {
+                    "value": { "enum": ["static_artifact", "frontend_implementation", "other_implementation"] },
+                    "status": { "const": "confirmed" },
+                    "locked": { "const": true }
+                  }
+                }
+              }
+            },
+            "sufficiency_gate": {
+              "properties": {
+                "ready": { "const": true },
+                "blocking_decision_ids": { "maxItems": 0 }
+              }
+            }
+          }
+        },
+        "style_memory": {
+          "allOf": [
+            { "$ref": "https://local.codex/visual-product-contract.schema.json#/$defs/styleMemory" },
+            {
+              "properties": {
+                "status": { "const": "confirmed" },
+                "storage": {
+                  "properties": {
+                    "persisted": { "const": true },
+                    "sync_status": { "const": "current" }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "visual_contract": {
+          "allOf": [
+            { "$ref": "https://local.codex/visual-product-contract.schema.json#/$defs/visualContract" },
+            {
+              "required": ["generation_evidence"],
+              "properties": {
+                "generation_evidence": {
+                  "properties": {
+                    "candidate_images": {
+                      "items": {
+                        "properties": {
+                          "locator": { "minLength": 1 },
+                          "content_digest": { "pattern": "^sha256:[a-f0-9]{64}$" },
+                          "captured_at": { "type": "string" }
+                        },
+                        "required": ["locator", "content_digest", "captured_at"]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "implementation_contract": { "type": "null" },
+        "workflow_gates": {
+          "properties": {
+            "intent_sufficiency": {
+              "properties": {
+                "status": { "const": "PASS" },
+                "blocking_issue_ids": { "maxItems": 0 }
+              }
+            },
+            "reference_review_a": {
+              "properties": {
+                "status": { "enum": ["PASS", "PASS_WITH_NOTES", "FAIL"] },
+                "actor": { "enum": ["visual-reference-generator:embedded-gate-a", "visual-reference-reviewer-a:strict-audit"] }
+              }
+            },
+            "user_reference_approval": {
+              "properties": { "status": { "const": "PENDING" } }
+            },
+            "implementation_review_b": {
+              "properties": { "status": { "const": "PENDING" } }
+            },
+            "user_final_approval": {
+              "properties": { "status": { "const": "PENDING" } }
+            }
+          }
+        },
+        "review_history": {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "reviewer_kind": { "const": "reference_reviewer_a" },
+              "evidence_ids": { "minItems": 1 },
+              "subject_binding": {
+                "properties": {
+                  "subject_type": { "const": "visual_reference" },
+                  "subject_version": { "minLength": 1 },
+                  "artifacts": { "minItems": 1 }
+                }
+              }
+            },
+            "required": ["reviewer_kind", "evidence_ids", "subject_binding"]
+          },
+          "minContains": 1
+        }
+      },
+      "required": ["lifecycle", "intent_contract", "style_memory", "visual_contract", "implementation_contract", "workflow_gates", "review_history"]
+    },
+    {
+      "if": {
+        "properties": {
+          "intent_contract": {
+            "properties": {
+              "governance_profile": {
+                "properties": { "value": { "const": "strict" } },
+                "required": ["value"]
+              }
+            },
+            "required": ["governance_profile"]
+          }
+        },
+        "required": ["intent_contract"]
+      },
+      "then": {
+        "properties": {
+          "workflow_gates": {
+            "properties": {
+              "reference_review_a": {
+                "properties": { "actor": { "const": "visual-reference-reviewer-a:strict-audit" } }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "workflow_gates": {
+            "properties": {
+              "reference_review_a": {
+                "properties": { "actor": { "const": "visual-reference-generator:embedded-gate-a" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "workflow_gates": {
+            "properties": {
+              "reference_review_a": {
+                "properties": { "status": { "const": "PASS" } },
+                "required": ["status"]
+              }
+            },
+            "required": ["reference_review_a"]
+          }
+        },
+        "required": ["workflow_gates"]
+      },
+      "then": {
+        "properties": {
+          "visual_contract": {
+            "properties": {
+              "generation_evidence": {
+                "properties": { "candidate_status": { "const": "REVIEWED_PASS" } }
+              }
+            }
+          },
+          "workflow_gates": {
+            "properties": {
+              "reference_review_a": {
+                "properties": { "blocking_issue_ids": { "maxItems": 0 } }
+              }
+            }
+          },
+          "review_history": {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "reviewer_kind": { "const": "reference_reviewer_a" },
+                "result": { "const": "PASS" },
+                "issues": { "maxItems": 0 }
+              },
+              "required": ["reviewer_kind", "result", "issues"]
+            },
+            "minContains": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "workflow_gates": {
+            "properties": {
+              "reference_review_a": {
+                "properties": { "status": { "const": "PASS_WITH_NOTES" } },
+                "required": ["status"]
+              }
+            },
+            "required": ["reference_review_a"]
+          }
+        },
+        "required": ["workflow_gates"]
+      },
+      "then": {
+        "properties": {
+          "visual_contract": {
+            "properties": {
+              "generation_evidence": {
+                "properties": { "candidate_status": { "const": "REVIEWED_WITH_NOTES" } }
+              }
+            }
+          },
+          "workflow_gates": {
+            "properties": {
+              "reference_review_a": {
+                "properties": { "blocking_issue_ids": { "maxItems": 0 } }
+              }
+            }
+          },
+          "review_history": {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "reviewer_kind": { "const": "reference_reviewer_a" },
+                "result": { "const": "PASS_WITH_NOTES" },
+                "issues": {
+                  "minItems": 1,
+                  "items": {
+                    "properties": {
+                      "severity": { "enum": ["minor", "advisory"] }
+                    }
+                  }
+                }
+              },
+              "required": ["reviewer_kind", "result", "issues"]
+            },
+            "minContains": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "workflow_gates": {
+            "properties": {
+              "reference_review_a": {
+                "properties": { "status": { "const": "FAIL" } },
+                "required": ["status"]
+              }
+            },
+            "required": ["reference_review_a"]
+          }
+        },
+        "required": ["workflow_gates"]
+      },
+      "then": {
+        "properties": {
+          "visual_contract": {
+            "properties": {
+              "generation_evidence": {
+                "properties": { "candidate_status": { "const": "REVIEWED_FAIL" } }
+              }
+            }
+          },
+          "workflow_gates": {
+            "properties": {
+              "reference_review_a": {
+                "properties": { "blocking_issue_ids": { "minItems": 1 } }
+              }
+            }
+          },
+          "review_history": {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "reviewer_kind": { "const": "reference_reviewer_a" },
+                "result": { "const": "FAIL" },
+                "issues": {
+                  "contains": {
+                    "type": "object",
+                    "properties": {
+                      "severity": { "enum": ["blocking", "major"] },
+                      "status": { "const": "open" }
+                    },
+                    "required": ["severity", "status"]
+                  },
+                  "minContains": 1
+                }
+              },
+              "required": ["reviewer_kind", "result", "issues"]
+            },
+            "minContains": 1
+          }
+        }
+      }
+    }
+  ]
+}

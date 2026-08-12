@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Reference Approval"
+  short_description: "Review and approve exact references with concise actions"
+  default_prompt: "Use $visual-reference-approval to show the reviewed reference concisely and let me approve, approve with notes, or request changes without copying a fixed token sentence."

@@ -1,0 +1,381 @@
+---
+import '../styles/layout-lab.css';
+---
+
+<button id="layout-lab-launch" class="layout-lab-launch" type="button" aria-label="进入排版调整界面">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v3h-6zM14 11h6v9h-6zM4 14h6v6H4z" /></svg>
+  <span>排版</span>
+</button>
+
+<div id="layout-lab" class="layout-lab" hidden aria-label="布局调整模式">
+  <aside class="layout-lab__panel layout-lab__panel--layers" aria-label="图层面板" data-protected data-visual-id="layoutlab-layer-panel">
+    <header class="layout-lab__header">
+      <div class="layout-lab__header-title">
+        <p>LAYOUT LAB / DEV ONLY</p>
+        <h2>布局调整模式</h2>
+      </div>
+    </header>
+
+    <div class="layout-lab__viewport">
+      <div class="layout-lab__viewport-meta">
+        <span id="layout-lab-breakpoint">DESKTOP</span>
+        <output id="layout-lab-viewport">0 × 0</output>
+      </div>
+      <div class="layout-lab__skin-switcher" role="group" aria-label="LayoutLab 界面皮肤" data-protected data-visual-id="layoutlab-skin-switcher">
+        <button id="layout-lab-skin-site" type="button" aria-pressed="true">站点</button>
+        <button id="layout-lab-skin-neutral" type="button" aria-pressed="false">中性</button>
+      </div>
+    </div>
+
+    <section class="layout-lab__section layout-lab__section--create" aria-labelledby="layout-lab-create-title">
+      <div class="layout-lab__section-title">
+        <h3 id="layout-lab-create-title">新建图层</h3>
+        <span>INSERT</span>
+      </div>
+      <div class="layout-lab__create-grid">
+        <button id="layout-lab-add-text" type="button">＋ 文字</button>
+        <button id="layout-lab-add-image" type="button">＋ 图片</button>
+        <label>图形
+          <select id="layout-lab-new-shape" aria-label="新建图形类型">
+            <option value="square">正方形</option>
+            <option value="rectangle">长方形</option>
+            <option value="triangle">三角形</option>
+          </select>
+        </label>
+        <button id="layout-lab-add-shape" type="button">＋ 图形</button>
+      </div>
+    </section>
+
+    <section class="layout-lab__section layout-lab__section--layers" aria-labelledby="layout-lab-layers-title">
+      <div class="layout-lab__section-title">
+        <h3 id="layout-lab-layers-title">图层</h3>
+        <span id="layout-lab-layer-count">00</span>
+      </div>
+      <div class="layout-lab__group-actions" role="group" aria-label="图层组合操作">
+        <button id="layout-lab-group" type="button" disabled>组合所选</button>
+        <button id="layout-lab-ungroup" type="button" disabled>取消组合</button>
+      </div>
+      <p class="layout-lab__layer-hint">Ctrl / ⌘ 点击图层可多选；点击组合标题可整体移动。</p>
+      <div id="layout-lab-layers" class="layout-lab__layers" role="listbox" aria-label="可调整图层" aria-multiselectable="true"></div>
+    </section>
+
+    <footer class="layout-lab__rail-footer">
+      <span>选择图层后在右侧修改属性</span>
+      <small>LAYER TREE</small>
+    </footer>
+  </aside>
+
+  <aside class="layout-lab__panel layout-lab__panel--properties" aria-label="属性面板" data-protected data-visual-id="layoutlab-properties-panel">
+    <header class="layout-lab__header layout-lab__header--properties">
+      <div class="layout-lab__header-title">
+        <p>SELECTED LAYER / PROPERTIES</p>
+        <h2 id="layout-lab-selected-title">属性检查器</h2>
+      </div>
+      <button id="layout-lab-exit" class="layout-lab__icon-button" type="button" aria-label="退出布局调整模式" data-protected>×</button>
+    </header>
+
+    <div class="layout-lab__body">
+      <section class="layout-lab__section" aria-labelledby="layout-lab-transform-title">
+        <div class="layout-lab__section-title">
+          <h3 id="layout-lab-transform-title">位置与大小</h3>
+          <span>TRANSFORM</span>
+        </div>
+        <div class="layout-lab__fields">
+          <label>X <input id="layout-lab-x" type="number" step="1" inputmode="decimal" /></label>
+          <label>Y <input id="layout-lab-y" type="number" step="1" inputmode="decimal" /></label>
+          <label>Z <input id="layout-lab-z" type="number" step="1" inputmode="numeric" /></label>
+          <label>旋转 / ° <input id="layout-lab-rotation" type="number" min="-360" max="360" step="1" inputmode="decimal" /></label>
+          <button id="layout-lab-flip-x" type="button" aria-pressed="false">水平翻转</button>
+          <button id="layout-lab-flip-y" type="button" aria-pressed="false">垂直翻转</button>
+          <div class="layout-lab__size-fields" role="group" aria-label="素材像素尺寸">
+            <label>W / px <input id="layout-lab-width" type="number" min="1" step="1" inputmode="decimal" /></label>
+            <button id="layout-lab-link-size" class="layout-lab__link-size" type="button" aria-pressed="true" aria-label="解除宽高比例联锁">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9.5 14.5l5-5M7.2 17.8l-1 1a3.5 3.5 0 0 1-5-5l3-3a3.5 3.5 0 0 1 5 0M16.8 6.2l1-1a3.5 3.5 0 0 1 5 5l-3 3a3.5 3.5 0 0 1-5 0" />
+              </svg>
+              <span>比例联锁</span>
+            </button>
+            <label>H / px <input id="layout-lab-height" type="number" min="1" step="1" inputmode="decimal" /></label>
+          </div>
+          <label class="layout-lab__field--wide">缩放锚点
+            <select id="layout-lab-origin">
+              <option value="">沿用原设置</option>
+              <option value="center center">中心</option>
+              <option value="center bottom">底部中心</option>
+              <option value="center top">顶部中心</option>
+              <option value="left center">左侧中心</option>
+              <option value="right center">右侧中心</option>
+            </select>
+          </label>
+        </div>
+        <p class="layout-lab__hint">拖动画布移动；方向键 1px，Shift + 方向键 10px。</p>
+      </section>
+
+      <section class="layout-lab__section" aria-labelledby="layout-lab-align-title">
+        <div class="layout-lab__section-title">
+          <h3 id="layout-lab-align-title">对齐与分布</h3>
+          <span>ALIGN / DISTRIBUTE</span>
+        </div>
+        <div class="layout-lab__button-grid layout-lab__button-grid--three">
+          <button id="layout-lab-align-left" type="button">左对齐</button>
+          <button id="layout-lab-align-h-center" type="button">水平居中</button>
+          <button id="layout-lab-align-right" type="button">右对齐</button>
+          <button id="layout-lab-align-top" type="button">顶对齐</button>
+          <button id="layout-lab-align-v-center" type="button">垂直居中</button>
+          <button id="layout-lab-align-bottom" type="button">底对齐</button>
+          <button id="layout-lab-distribute-h" type="button">水平等距</button>
+          <button id="layout-lab-distribute-v" type="button">垂直等距</button>
+        </div>
+      </section>
+
+      <section class="layout-lab__section" aria-labelledby="layout-lab-state-title">
+        <div class="layout-lab__section-title">
+          <h3 id="layout-lab-state-title">图层状态</h3>
+          <span>STATE</span>
+        </div>
+        <div class="layout-lab__button-grid">
+          <button id="layout-lab-lock" type="button" aria-pressed="false">锁定</button>
+          <button id="layout-lab-hide" type="button" aria-pressed="false">隐藏</button>
+          <button id="layout-lab-front" type="button">上移一层</button>
+          <button id="layout-lab-back" type="button">下移一层</button>
+          <button id="layout-lab-copy-layer" type="button">复制图层</button>
+          <button id="layout-lab-paste-layer" type="button" disabled>粘贴图层</button>
+          <button id="layout-lab-duplicate-layer" type="button">创建副本</button>
+          <button id="layout-lab-delete" class="layout-lab__danger-button" type="button">删除自建图层</button>
+        </div>
+      </section>
+
+      <section id="layout-lab-text-section" class="layout-lab__section" aria-labelledby="layout-lab-text-title" hidden>
+        <div class="layout-lab__section-title">
+          <h3 id="layout-lab-text-title">文字</h3>
+          <span>TYPOGRAPHY</span>
+        </div>
+        <label class="layout-lab__stacked-field">内容<textarea id="layout-lab-text-content" rows="3"></textarea></label>
+        <div class="layout-lab__fields layout-lab__fields--two">
+          <label>字体
+            <select id="layout-lab-font-family">
+              <option value="var(--font-sans, sans-serif)">网站无衬线</option>
+              <option value="'Noto Sans SC', 'Source Han Sans SC', sans-serif">思源黑体</option>
+              <option value="'Noto Serif SC', 'Source Han Serif SC', serif">思源宋体</option>
+              <option value="'Arial Narrow', 'Roboto Condensed', sans-serif">窄体英文</option>
+              <option value="var(--font-typewriter, Consolas, monospace)">等宽字体</option>
+            </select>
+          </label>
+          <label>字号 / px <input id="layout-lab-font-size" type="number" min="6" max="600" step="1" /></label>
+          <label>字重
+            <select id="layout-lab-font-weight">
+              <option value="300">细体 300</option>
+              <option value="400">常规 400</option>
+              <option value="500">中等 500</option>
+              <option value="600">半粗 600</option>
+              <option value="700">粗体 700</option>
+              <option value="800">特粗 800</option>
+              <option value="900">黑体 900</option>
+            </select>
+          </label>
+          <label>颜色 <input id="layout-lab-text-color" type="color" value="#102939" /></label>
+        </div>
+      </section>
+
+      <section id="layout-lab-shape-section" class="layout-lab__section" aria-labelledby="layout-lab-shape-title" hidden>
+        <div class="layout-lab__section-title">
+          <h3 id="layout-lab-shape-title">图形</h3>
+          <span>SHAPE</span>
+        </div>
+        <div class="layout-lab__fields layout-lab__fields--two">
+          <label>类型
+            <select id="layout-lab-shape-type">
+              <option value="square">正方形</option>
+              <option value="rectangle">长方形</option>
+              <option value="triangle">三角形</option>
+            </select>
+          </label>
+          <label>填充色 <input id="layout-lab-shape-color" type="color" value="#102939" /></label>
+        </div>
+      </section>
+
+      <section class="layout-lab__section" aria-labelledby="layout-lab-appearance-title">
+        <div class="layout-lab__section-title">
+          <h3 id="layout-lab-appearance-title">合成与特效</h3>
+          <span>COMPOSITE</span>
+        </div>
+        <label class="layout-lab__stacked-field">图层混合模式
+          <select id="layout-lab-blend-mode">
+            <option value="normal">正常</option>
+            <option value="multiply">正片叠底</option>
+            <option value="screen">滤色</option>
+            <option value="overlay">叠加</option>
+            <option value="soft-light">柔光</option>
+            <option value="hard-light">强光</option>
+            <option value="difference">差值</option>
+            <option value="exclusion">排除</option>
+            <option value="luminosity">明度</option>
+          </select>
+        </label>
+        <div class="layout-lab__effect-group">
+          <div class="layout-lab__effect-group-title"><strong>基础</strong><span>BASE</span></div>
+          <div class="layout-lab__range-list">
+          <label><span>不透明度 <output id="layout-lab-opacity-output">100%</output></span><input id="layout-lab-opacity" type="range" min="0" max="100" step="1" value="100" /></label>
+          <label><span>模糊 <output id="layout-lab-blur-output">0px</output></span><input id="layout-lab-blur" type="range" min="0" max="40" step="0.5" value="0" /></label>
+          <label><span>半色调 <output id="layout-lab-halftone-output">0%</output></span><input id="layout-lab-halftone" type="range" min="0" max="100" step="1" value="0" /></label>
+          <label><span>饱和度 <output id="layout-lab-saturation-output">100%</output></span><input id="layout-lab-saturation" type="range" min="0" max="200" step="1" value="100" /></label>
+          </div>
+        </div>
+
+        <details class="layout-lab__effect-group" open>
+          <summary><span>色彩调整</span><small>COLOR</small></summary>
+          <div class="layout-lab__range-list">
+            <label><span>亮度 <output id="layout-lab-brightness-output">100%</output></span><input id="layout-lab-brightness" type="range" min="0" max="200" step="1" value="100" /></label>
+            <label><span>对比度 <output id="layout-lab-contrast-output">100%</output></span><input id="layout-lab-contrast" type="range" min="0" max="250" step="1" value="100" /></label>
+            <label><span>灰度 <output id="layout-lab-grayscale-output">0%</output></span><input id="layout-lab-grayscale" type="range" min="0" max="100" step="1" value="0" /></label>
+            <label><span>反相 <output id="layout-lab-invert-output">0%</output></span><input id="layout-lab-invert" type="range" min="0" max="100" step="1" value="0" /></label>
+            <label><span>褐色 <output id="layout-lab-sepia-output">0%</output></span><input id="layout-lab-sepia" type="range" min="0" max="100" step="1" value="0" /></label>
+            <label><span>色相旋转 <output id="layout-lab-hue-output">0°</output></span><input id="layout-lab-hue" type="range" min="-180" max="180" step="1" value="0" /></label>
+            <label><span>色调分离 <output id="layout-lab-posterize-output">0%</output></span><input id="layout-lab-posterize" type="range" min="0" max="100" step="1" value="0" /></label>
+          </div>
+          <div class="layout-lab__fields">
+            <label>双色调方案
+              <select id="layout-lab-duotone">
+                <option value="none">关闭</option>
+                <option value="navy-orange">深蓝 / 橙</option>
+                <option value="cyan-navy">青 / 深蓝</option>
+                <option value="mono">黑 / 米白</option>
+              </select>
+            </label>
+          </div>
+        </details>
+
+        <details class="layout-lab__effect-group">
+          <summary><span>质感与边缘</span><small>TEXTURE</small></summary>
+          <div class="layout-lab__range-list">
+            <label><span>噪点 <output id="layout-lab-noise-output">0%</output></span><input id="layout-lab-noise" type="range" min="0" max="100" step="1" value="0" /></label>
+            <label><span>扫描线 <output id="layout-lab-scanline-output">0%</output></span><input id="layout-lab-scanline" type="range" min="0" max="100" step="1" value="0" /></label>
+          </div>
+          <div class="layout-lab__range-list">
+            <label><span>边缘处理 <output id="layout-lab-edge-output">0%</output></span><input id="layout-lab-edge" type="range" min="0" max="100" step="1" value="0" /></label>
+            <label><span>波浪扭曲 <output id="layout-lab-distortion-output">0%</output></span><input id="layout-lab-distortion" type="range" min="0" max="100" step="1" value="0" /></label>
+          </div>
+        </details>
+
+        <details class="layout-lab__effect-group">
+          <summary><span>轮廓、阴影与蒙版</span><small>DEPTH / MASK</small></summary>
+          <div class="layout-lab__range-list">
+            <label><span>描边 <output id="layout-lab-outline-output">0px</output></span><input id="layout-lab-outline" type="range" min="0" max="12" step="1" value="0" /></label>
+            <label><span>阴影 X <output id="layout-lab-shadow-x-output">0px</output></span><input id="layout-lab-shadow-x" type="range" min="-60" max="60" step="1" value="0" /></label>
+            <label><span>阴影 Y <output id="layout-lab-shadow-y-output">0px</output></span><input id="layout-lab-shadow-y" type="range" min="-60" max="60" step="1" value="0" /></label>
+            <label><span>阴影模糊 <output id="layout-lab-shadow-blur-output">0px</output></span><input id="layout-lab-shadow-blur" type="range" min="0" max="40" step="1" value="0" /></label>
+          </div>
+          <div class="layout-lab__fields layout-lab__fields--two">
+            <label>描边颜色 <input id="layout-lab-outline-color" type="color" value="#102939" /></label>
+            <label>阴影颜色 <input id="layout-lab-shadow-color" type="color" value="#102939" /></label>
+          </div>
+          <div class="layout-lab__mask-editor" aria-label="渐隐蒙版">
+            <div class="layout-lab__range-list layout-lab__range-list--single">
+              <label><span>渐隐角度 <output id="layout-lab-mask-angle-output">0°</output></span><input id="layout-lab-mask-angle" type="range" min="0" max="360" step="1" value="0" /></label>
+              <label><span>渐隐强度 <output id="layout-lab-mask-strength-output">0%</output></span><input id="layout-lab-mask-strength" type="range" min="0" max="100" step="1" value="0" /></label>
+            </div>
+            <p>0° 向上、90° 向右、180° 向下、270° 向左；强度为 0% 时关闭蒙版。</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="layout-lab__section" aria-labelledby="layout-lab-effect-tools-title">
+        <div class="layout-lab__section-title">
+          <h3 id="layout-lab-effect-tools-title">特效工作流</h3>
+          <span>FX WORKFLOW</span>
+        </div>
+        <div class="layout-lab__preset-save">
+          <label for="layout-lab-preset-name">预设名称</label>
+          <div>
+            <input id="layout-lab-preset-name" type="text" maxlength="40" placeholder="例如：浅色网点" autocomplete="off" />
+            <button id="layout-lab-save-preset" type="button">保存当前</button>
+          </div>
+        </div>
+        <label class="layout-lab__stacked-field">已保存预设
+          <select id="layout-lab-effect-preset">
+            <option value="">尚未保存预设</option>
+          </select>
+        </label>
+        <div class="layout-lab__button-grid layout-lab__button-grid--three layout-lab__effect-actions">
+          <button id="layout-lab-apply-preset" type="button" disabled>应用预设</button>
+          <button id="layout-lab-delete-preset" type="button" disabled>删除预设</button>
+          <button id="layout-lab-copy-effects" type="button">复制特效</button>
+          <button id="layout-lab-paste-effects" type="button" disabled>粘贴特效</button>
+          <button id="layout-lab-format-brush" type="button" aria-pressed="false">格式刷</button>
+          <button id="layout-lab-clear-effects" class="layout-lab__danger-button" type="button">清除全部特效</button>
+        </div>
+        <p id="layout-lab-effect-clipboard" class="layout-lab__hint" aria-live="polite">尚未复制特效</p>
+      </section>
+
+      <section class="layout-lab__section" aria-labelledby="layout-lab-asset-title">
+        <div class="layout-lab__section-title">
+          <h3 id="layout-lab-asset-title">本地素材</h3>
+          <span>ASSET</span>
+        </div>
+        <p id="layout-lab-asset-name" class="layout-lab__asset-name">当前图层没有可替换图片</p>
+        <div class="layout-lab__button-grid">
+          <button id="layout-lab-replace" type="button">选择本地图片</button>
+          <button id="layout-lab-restore-asset" type="button">恢复原素材</button>
+        </div>
+      </section>
+
+      <section class="layout-lab__section layout-lab__section--utilities" aria-labelledby="layout-lab-tools-title">
+        <div class="layout-lab__section-title">
+          <h3 id="layout-lab-tools-title">编辑工具</h3>
+          <span class="layout-lab__snap-options">
+            <label class="layout-lab__snap"><input id="layout-lab-snap" type="checkbox" /> 8px</label>
+            <label class="layout-lab__snap"><input id="layout-lab-smart-guides" type="checkbox" checked /> 对象</label>
+            <label class="layout-lab__snap"><input id="layout-lab-show-rulers" type="checkbox" checked /> 标尺</label>
+          </span>
+        </div>
+        <div class="layout-lab__button-grid layout-lab__button-grid--three">
+          <button id="layout-lab-undo" type="button">撤销</button>
+          <button id="layout-lab-redo" type="button">重做</button>
+          <button id="layout-lab-reset" type="button">复位当前</button>
+          <button id="layout-lab-add-guide-x" type="button">＋ 竖参考线</button>
+          <button id="layout-lab-add-guide-y" type="button">＋ 横参考线</button>
+          <button id="layout-lab-clear-guides" type="button">清除参考线</button>
+          <button id="layout-lab-copy-css" type="button">复制 CSS</button>
+          <button id="layout-lab-export-png" type="button">导出 PNG</button>
+          <button id="layout-lab-export" type="button">导出 JSON</button>
+          <button id="layout-lab-import" type="button">导入 JSON</button>
+          <button id="layout-lab-reset-all" type="button">全部复位</button>
+        </div>
+        <p class="layout-lab__hint">从画布上方或左侧标尺拖出参考线；拖回标尺区域可删除。</p>
+      </section>
+    </div>
+
+    <footer class="layout-lab__footer" data-protected data-visual-id="layoutlab-status-bar">
+      <span class="layout-lab__status-dot" aria-hidden="true"></span>
+      <output id="layout-lab-status" aria-live="polite">等待选择图层</output>
+    </footer>
+  </aside>
+
+  <div class="layout-lab__canvas-meta" aria-hidden="true">
+    <span>CANVAS</span>
+    <output id="layout-lab-canvas-scale">100%</output>
+  </div>
+</div>
+
+<input id="layout-lab-asset-input" type="file" accept="image/*" hidden />
+<input id="layout-lab-new-image-input" type="file" accept="image/*" hidden />
+<input id="layout-lab-import-input" type="file" accept="application/json,.json" hidden />
+<div id="layout-lab-selection" class="layout-lab-selection" hidden aria-hidden="true"><span></span></div>
+<div id="layout-lab-guide-x" class="layout-lab-guide layout-lab-guide--x" hidden aria-hidden="true"></div>
+<div id="layout-lab-guide-y" class="layout-lab-guide layout-lab-guide--y" hidden aria-hidden="true"></div>
+<div id="layout-lab-rulers" class="layout-lab-rulers" aria-label="画布标尺">
+  <div id="layout-lab-ruler-corner" class="layout-lab-ruler-corner" aria-hidden="true"></div>
+  <canvas id="layout-lab-ruler-x" class="layout-lab-ruler layout-lab-ruler--x" aria-label="水平标尺；拖动创建垂直参考线"></canvas>
+  <canvas id="layout-lab-ruler-y" class="layout-lab-ruler layout-lab-ruler--y" aria-label="垂直标尺；拖动创建水平参考线"></canvas>
+</div>
+<div id="layout-lab-manual-guides" class="layout-lab-manual-guides" aria-label="手动参考线"></div>
+
+<svg id="layout-lab-filters" class="layout-lab-filters" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <filter id="layout-lab-duotone-navy-orange" x="-25%" y="-25%" width="150%" height="150%"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".063 1"/><feFuncG type="table" tableValues=".161 .353"/><feFuncB type="table" tableValues=".224 .122"/></feComponentTransfer></filter>
+  <filter id="layout-lab-duotone-cyan-navy" x="-25%" y="-25%" width="150%" height="150%"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".063 .557"/><feFuncG type="table" tableValues=".161 .847"/><feFuncB type="table" tableValues=".224 .875"/></feComponentTransfer></filter>
+  <filter id="layout-lab-duotone-mono" x="-25%" y="-25%" width="150%" height="150%"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".02 1"/><feFuncG type="table" tableValues=".02 .98"/><feFuncB type="table" tableValues=".02 .95"/></feComponentTransfer></filter>
+</svg>
+
+<script>
+  import '../scripts/layout-lab.ts';
+</script>

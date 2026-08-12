@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Frontend Reviewer B - Strict"
+  short_description: "Audit Strict builds at locked fidelity depth"
+  default_prompt: "Use $visual-frontend-reviewer-b to independently audit this frozen Strict frontend at its locked Compact, Standard, or Forensic transfer-fidelity depth."

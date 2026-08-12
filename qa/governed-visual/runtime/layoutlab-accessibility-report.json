@@ -1,0 +1,25 @@
+{
+  "captured_at": "2026-08-12T07:34:12+08:00",
+  "result": "PASS",
+  "checks": {
+    "named_buttons": "51/51",
+    "labeled_fields": "45/45",
+    "keyboard_focus_order": [
+      "layout-lab-skin-site",
+      "layout-lab-skin-neutral",
+      "layout-lab-add-text",
+      "layout-lab-add-image",
+      "layout-lab-new-shape",
+      "layout-lab-add-shape"
+    ],
+    "visible_focus_css": true,
+    "reduced_motion_matches": true,
+    "reduced_motion_transition_duration": "0s",
+    "status_not_color_only": true,
+    "desktop_only_editor": true
+  },
+  "limitations": [
+    "Automated semantics and keyboard checks do not replace a dedicated screen-reader session.",
+    "The in-app Browser runtime was unavailable because its kernel asset path could not initialize; local Chrome 151 through CDP supplied the browser-level evidence."
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Workflow Orchestrator"
+  short_description: "Route first, then run only the needed visual workflow"
+  default_prompt: "Use $visual-workflow-orchestrator to choose the smallest sufficient route for this visual request, or resolve the one legal next action when a Visual Product Contract already exists."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Style Registry"
+  short_description: "Store, find, and version reusable visual styles"
+  default_prompt: "Use $visual-style-registry to register or retrieve a quantified visual style memory without silently merging versions."

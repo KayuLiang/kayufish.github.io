@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Reference Reviewer A — Strict"
+  short_description: "Independently audit Strict visual references"
+  default_prompt: "Use $visual-reference-reviewer-a to perform the Strict independent Gate A audit required by this frozen visual candidate."

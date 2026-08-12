@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Reference Generator + Gate A"
+  short_description: "Generate and review governed visual references"
+  default_prompt: "Use $visual-reference-generator to generate my governed visual and run the profile-appropriate Gate A before delivery or implementation approval."

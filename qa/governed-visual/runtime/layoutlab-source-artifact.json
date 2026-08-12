@@ -1,0 +1,18 @@
+{
+  "implementation_version": "1.0.0",
+  "frozen_at": "2026-08-12T07:33:00+08:00",
+  "files": [
+    {
+      "locator": "src/components/LayoutLab.astro",
+      "content_digest": "sha256:8c114e8fbb1e84108ad9b4555df56a65b51952fd5846f671b81726875cc71d04"
+    },
+    {
+      "locator": "src/styles/layout-lab.css",
+      "content_digest": "sha256:2d9167645b57d035a1746f9804dd4a1db578c162fabbdbf56192053a9571cef8"
+    },
+    {
+      "locator": "src/scripts/layout-lab.ts",
+      "content_digest": "sha256:1362109bacad85f49e7f2daca26a19c9460e86520bce0452bfb590b6e93cd339"
+    }
+  ]
+}

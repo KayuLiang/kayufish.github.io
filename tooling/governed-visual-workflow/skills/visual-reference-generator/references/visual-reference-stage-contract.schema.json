@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.codex/visual-reference-stage-contract.schema.json",
+  "x-semantic-validation": { "required": true, "validator": "visual-intent-compiler/scripts/validate_contract_integrity.py", "stage": "reference_review_a" },
+  "title": "Visual Reference Generation Stage Contract",
+  "description": "Stage profile for visual-reference-generator. It requires an approved intent handoff, a proposed visual contract, generation evidence, and untouched downstream review gates.",
+  "allOf": [
+    {
+      "$ref": "https://local.codex/visual-product-contract.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "lifecycle": {
+          "properties": {
+            "stage": {
+              "enum": ["visualizing", "reference_review", "superseded"]
+            }
+          }
+        },
+        "intent_contract": {
+          "required": ["delivery", "governance_profile", "governance_minimum_profile", "governance_factors"],
+          "properties": {
+            "governance_profile": {
+              "properties": {
+                "value": { "enum": ["lite", "standard", "strict"] },
+                "status": { "const": "confirmed" },
+                "locked": { "const": true }
+              }
+            },
+            "delivery": {
+              "required": ["completion_route"],
+              "properties": {
+                "completion_route": {
+                  "properties": {
+                    "value": { "enum": ["static_artifact", "frontend_implementation", "other_implementation"] },
+                    "status": { "const": "confirmed" },
+                    "locked": { "const": true }
+                  }
+                }
+              }
+            },
+            "sufficiency_gate": {
+              "properties": {
+                "ready": { "const": true },
+                "blocking_decision_ids": { "maxItems": 0 }
+              }
+            }
+          }
+        },
+        "style_memory": {
+          "allOf": [
+            { "$ref": "https://local.codex/visual-product-contract.schema.json#/$defs/styleMemory" },
+            {
+              "properties": {
+                "status": { "const": "confirmed" },
+                "storage": {
+                  "properties": {
+                    "persisted": { "const": true },
+                    "sync_status": { "const": "current" }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "visual_contract": {
+          "allOf": [
+            { "$ref": "https://local.codex/visual-product-contract.schema.json#/$defs/visualContract" },
+            {
+              "required": ["generation_evidence"],
+              "properties": {
+                "generation_evidence": {
+                  "properties": {
+                    "candidate_status": { "const": "UNREVIEWED_REFERENCE" }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "implementation_contract": { "type": "null" },
+        "workflow_gates": {
+          "properties": {
+            "intent_sufficiency": {
+              "properties": {
+                "status": { "const": "PASS" }
+              }
+            },
+            "reference_review_a": {
+              "properties": {
+                "status": { "const": "PENDING" }
+              }
+            },
+            "user_reference_approval": {
+              "properties": {
+                "status": { "const": "PENDING" }
+              }
+            },
+            "implementation_review_b": {
+              "properties": {
+                "status": { "const": "PENDING" }
+              }
+            },
+            "user_final_approval": {
+              "properties": {
+                "status": { "const": "PENDING" }
+              }
+            }
+          }
+        }
+      },
+      "required": ["style_memory", "visual_contract"]
+    },
+    {
+      "if": {
+        "properties": {
+          "lifecycle": {
+            "properties": {
+              "stage": { "const": "reference_review" }
+            },
+            "required": ["stage"]
+          }
+        },
+        "required": ["lifecycle"]
+      },
+      "then": {
+        "properties": {
+          "visual_contract": {
+            "properties": {
+              "generation_evidence": {
+                "properties": {
+                  "self_check": {
+                    "properties": {
+                      "contract_fidelity": { "const": "PASS" },
+                      "typography_integrity": { "const": "PASS" },
+                      "color_hierarchy": { "const": "PASS" },
+                      "provenance_integrity": { "const": "PASS" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

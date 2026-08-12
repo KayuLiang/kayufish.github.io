@@ -41,9 +41,11 @@ const isActive = (href: string) => href === '/' ? pathname === '/' : pathname.st
       <small>设置</small>
     </button>
   </div>
-  <button class="ticket-nav__collapse" id="collapse-nav" type="button">收起导航 ↑</button>
+  <button class="ticket-nav__collapse" id="collapse-nav" type="button" aria-label="收起导航">
+    <span aria-hidden="true"></span>
+  </button>
 </nav>
 
 <button id="nav-reveal-sensor" class="nav-reveal-sensor" type="button" aria-label="展开导航">
-  <span>展开导航 ↓</span>
+  <span aria-hidden="true"></span>
 </button>

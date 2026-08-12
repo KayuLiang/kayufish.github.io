@@ -1,0 +1,22 @@
+{
+  "release": "0.2.0",
+  "released_at": "2026-08-12",
+  "contract_id": "vpc-layoutlab-dual-skin-2026-08-11",
+  "contract_schema": "4.0.0",
+  "completion_route": "frontend_implementation",
+  "governance_profile": "standard",
+  "lifecycle_stage": "accepted",
+  "implementation_version": "1.0.0",
+  "style_memory": {
+    "id": "layoutlab-dual-skin-editor",
+    "version": "1.2.0"
+  },
+  "verification": {
+    "contract_integrity": "passed",
+    "reference_gate_a": "passed_with_notes",
+    "user_reference_approval": "passed_with_notes",
+    "implementation_gate_b": "passed_with_notes",
+    "user_final_approval": "passed"
+  },
+  "privacy_note": "The immutable local contract and raw reference measurements are intentionally excluded because their provenance locators contain workstation paths. Runtime evidence and this non-sensitive release projection are versioned."
+}

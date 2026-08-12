@@ -1,0 +1,6750 @@
+{
+  "schema_version": "frontend-capture-1.0.0",
+  "captured_at": "2026-08-11T23:34:06.922Z",
+  "url": "http://127.0.0.1:4322/#home",
+  "viewport": {
+    "id": "viewport-minimum-1100x700",
+    "state_id": "state-site-selected-layer-unsaved",
+    "width": 1100,
+    "height": 700,
+    "device_pixel_ratio": 1
+  },
+  "document": {
+    "client_width": 1100,
+    "client_height": 700,
+    "scroll_width": 1100,
+    "scroll_height": 700
+  },
+  "elements": [
+    {
+      "id": "layoutlab-center-canvas",
+      "stable_id": true,
+      "tag": "div",
+      "protected": true,
+      "text_length": 1279,
+      "rect": {
+        "x": 263,
+        "y": 203.5454559326172,
+        "width": 498,
+        "height": 316.9090576171875
+      },
+      "client_width": 1096,
+      "client_height": 696,
+      "scroll_width": 1112,
+      "scroll_height": 1448,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "a:2",
+      "stable_id": false,
+      "tag": "a",
+      "protected": false,
+      "text_length": 6,
+      "rect": {
+        "x": 269.33819580078125,
+        "y": 177.2872772216797,
+        "width": 57.949066162109375,
+        "height": 21.730911254882812
+      },
+      "client_width": 128,
+      "client_height": 48,
+      "scroll_width": 128,
+      "scroll_height": 48,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "site-nav",
+      "stable_id": true,
+      "tag": "nav",
+      "protected": false,
+      "text_length": 50,
+      "rect": {
+        "x": 263.90545654296875,
+        "y": 162.34727478027344,
+        "width": 496.1890869140625,
+        "height": 32.14363098144531
+      },
+      "client_width": 1096,
+      "client_height": 71,
+      "scroll_width": 1096,
+      "scroll_height": 112,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "a:4",
+      "stable_id": false,
+      "tag": "a",
+      "protected": false,
+      "text_length": 7,
+      "rect": {
+        "x": 321.4018249511719,
+        "y": 162.34727478027344,
+        "width": 69.72000122070312,
+        "height": 29.8800048828125
+      },
+      "client_width": 153,
+      "client_height": 66,
+      "scroll_width": 153,
+      "scroll_height": 66,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "left",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "a:5",
+      "stable_id": false,
+      "tag": "a",
+      "protected": false,
+      "text_length": 9,
+      "rect": {
+        "x": 391.121826171875,
+        "y": 162.34727478027344,
+        "width": 69.719970703125,
+        "height": 29.8800048828125
+      },
+      "client_width": 153,
+      "client_height": 66,
+      "scroll_width": 153,
+      "scroll_height": 66,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "left",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "a:6",
+      "stable_id": false,
+      "tag": "a",
+      "protected": false,
+      "text_length": 10,
+      "rect": {
+        "x": 460.841796875,
+        "y": 162.34727478027344,
+        "width": 69.719970703125,
+        "height": 29.8800048828125
+      },
+      "client_width": 153,
+      "client_height": 66,
+      "scroll_width": 153,
+      "scroll_height": 66,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "left",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "a:7",
+      "stable_id": false,
+      "tag": "a",
+      "protected": false,
+      "text_length": 7,
+      "rect": {
+        "x": 530.561767578125,
+        "y": 162.34727478027344,
+        "width": 69.72003173828125,
+        "height": 29.8800048828125
+      },
+      "client_width": 153,
+      "client_height": 66,
+      "scroll_width": 153,
+      "scroll_height": 66,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "left",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "a:8",
+      "stable_id": false,
+      "tag": "a",
+      "protected": false,
+      "text_length": 10,
+      "rect": {
+        "x": 600.2817993164062,
+        "y": 162.34727478027344,
+        "width": 69.72003173828125,
+        "height": 29.8800048828125
+      },
+      "client_width": 153,
+      "client_height": 66,
+      "scroll_width": 153,
+      "scroll_height": 66,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "left",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "open-options",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 2,
+      "rect": {
+        "x": 670.0018310546875,
+        "y": 162.34727478027344,
+        "width": 32.5963134765625,
+        "height": 29.8800048828125
+      },
+      "client_width": 72,
+      "client_height": 66,
+      "scroll_width": 72,
+      "scroll_height": 66,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "left",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "collapse-nav",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 0,
+      "rect": {
+        "x": 498.87091064453125,
+        "y": 174.11817932128906,
+        "width": 26.2581787109375,
+        "height": 18.109100341796875
+      },
+      "client_width": 58,
+      "client_height": 40,
+      "scroll_width": 58,
+      "scroll_height": 75,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "nav-reveal-sensor",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 0,
+      "rect": {
+        "x": 263.90545654296875,
+        "y": 204.45091247558594,
+        "width": 496.1890869140625,
+        "height": 18.109085083007812
+      },
+      "client_width": 1096,
+      "client_height": 40,
+      "scroll_width": 1096,
+      "scroll_height": 40,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "main-content",
+      "stable_id": true,
+      "tag": "main",
+      "protected": false,
+      "text_length": 1220,
+      "rect": {
+        "x": 263.90545654296875,
+        "y": 204.45091247558594,
+        "width": 496.1890869140625,
+        "height": 316.9090576171875
+      },
+      "client_width": 1096,
+      "client_height": 700,
+      "scroll_width": 1096,
+      "scroll_height": 3500,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "home",
+      "stable_id": true,
+      "tag": "section",
+      "protected": false,
+      "text_length": 107,
+      "rect": {
+        "x": 263.90545654296875,
+        "y": 204.45091247558594,
+        "width": 496.1890869140625,
+        "height": 316.9090576171875
+      },
+      "client_width": 1096,
+      "client_height": 696,
+      "scroll_width": 1096,
+      "scroll_height": 700,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:14",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 23,
+      "rect": {
+        "x": 288.8054504394531,
+        "y": 268.4906005859375,
+        "width": 241.57247924804688,
+        "height": 9.50726318359375
+      },
+      "client_width": 534,
+      "client_height": 21,
+      "scroll_width": 534,
+      "scroll_height": 21,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 12,
+        "line_height_px": 21,
+        "font_weight": "800",
+        "letter_spacing_px": 1.2,
+        "text_align": "start",
+        "display": "flex",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "hero-title",
+      "stable_id": true,
+      "tag": "h1",
+      "protected": false,
+      "text_length": 36,
+      "rect": {
+        "x": 288.8054504394531,
+        "y": 291.5796813964844,
+        "width": 241.57247924804688,
+        "height": 97.88812255859375
+      },
+      "client_width": 534,
+      "client_height": 216,
+      "scroll_width": 534,
+      "scroll_height": 222,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 55,
+        "line_height_px": 61.6,
+        "font_weight": "800",
+        "letter_spacing_px": -1.925,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:16",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 15,
+      "rect": {
+        "x": 288.8054504394531,
+        "y": 402.1441650390625,
+        "width": 241.57247924804688,
+        "height": 14.50140380859375
+      },
+      "client_width": 534,
+      "client_height": 32,
+      "scroll_width": 534,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 18,
+        "line_height_px": 32.04,
+        "font_weight": "500",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:17",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 16,
+      "rect": {
+        "x": 288.8054504394531,
+        "y": 433.8492431640625,
+        "width": 241.57247924804688,
+        "height": 9.889251708984375
+      },
+      "client_width": 534,
+      "client_height": 22,
+      "scroll_width": 534,
+      "scroll_height": 22,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 12.48,
+        "line_height_px": 21.84,
+        "font_weight": "700",
+        "letter_spacing_px": 1.1232,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "a:18",
+      "stable_id": false,
+      "tag": "a",
+      "protected": false,
+      "text_length": 9,
+      "rect": {
+        "x": 487.552734375,
+        "y": 481.52001953125,
+        "width": 48.89453125,
+        "height": 25.35272216796875
+      },
+      "client_width": 108,
+      "client_height": 56,
+      "scroll_width": 108,
+      "scroll_height": 56,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 12,
+        "line_height_px": 21,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "about-kayu",
+      "stable_id": true,
+      "tag": "section",
+      "protected": false,
+      "text_length": 598,
+      "rect": {
+        "x": 263.90545654296875,
+        "y": 521.3599853515625,
+        "width": 496.1890869140625,
+        "height": 316.90911865234375
+      },
+      "client_width": 1096,
+      "client_height": 700,
+      "scroll_width": 1096,
+      "scroll_height": 1410,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "header:20",
+      "stable_id": false,
+      "tag": "header",
+      "protected": false,
+      "text_length": 108,
+      "rect": {
+        "x": 254.94287109375,
+        "y": 516.6063842773438,
+        "width": 456.49053955078125,
+        "height": 114.08721923828125
+      },
+      "client_width": 1008,
+      "client_height": 252,
+      "scroll_width": 1010,
+      "scroll_height": 252,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:21",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 7,
+      "rect": {
+        "x": 254.94287109375,
+        "y": 518.197998046875,
+        "width": 318.3663330078125,
+        "height": 55.77032470703125
+      },
+      "client_width": 703,
+      "client_height": 123,
+      "scroll_width": 705,
+      "scroll_height": 169,
+      "styles": {
+        "font_family": "\"Bodoni 72\", \"Bodoni MT\", Didot, Georgia, \"Times New Roman\", \"Songti SC\", \"Noto Serif CJK SC\", serif",
+        "font_size_px": 176,
+        "line_height_px": 123.2,
+        "font_weight": "400",
+        "letter_spacing_px": -13.2,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "about-kayu-title",
+      "stable_id": true,
+      "tag": "h2",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 294.05426025390625,
+        "y": 548.47412109375,
+        "width": 149.46365356445312,
+        "height": 33.4805908203125
+      },
+      "client_width": 330,
+      "client_height": 74,
+      "scroll_width": 330,
+      "scroll_height": 96,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 90.2,
+        "line_height_px": 73.964,
+        "font_weight": "950",
+        "letter_spacing_px": -7.667,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:23",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 45,
+      "rect": {
+        "x": 458.00518798828125,
+        "y": 571.6777954101562,
+        "width": 0.452728271484375,
+        "height": 0.45269775390625
+      },
+      "client_width": 1,
+      "client_height": 1,
+      "scroll_width": 450,
+      "scroll_height": 28,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:24",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 25,
+      "rect": {
+        "x": 458.4579162597656,
+        "y": 572.1304931640625,
+        "width": 253.91635131835938,
+        "height": 7.9227294921875
+      },
+      "client_width": 561,
+      "client_height": 18,
+      "scroll_width": 561,
+      "scroll_height": 18,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 18.4,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "flex",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:25",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 19,
+      "rect": {
+        "x": 458.4579162597656,
+        "y": 581.6378173828125,
+        "width": 253.91635131835938,
+        "height": 7.9227294921875
+      },
+      "client_width": 561,
+      "client_height": 18,
+      "scroll_width": 561,
+      "scroll_height": 18,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 18.4,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "flex",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "article:26",
+      "stable_id": false,
+      "tag": "article",
+      "protected": false,
+      "text_length": 41,
+      "rect": {
+        "x": 408.70037841796875,
+        "y": 710.8263549804688,
+        "width": 92.01678466796875,
+        "height": 105.93817138671875
+      },
+      "client_width": 203,
+      "client_height": 234,
+      "scroll_width": 203,
+      "scroll_height": 234,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:27",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 9,
+      "rect": {
+        "x": 418.6603698730469,
+        "y": 721.6918334960938,
+        "width": 72.09683227539062,
+        "height": 5.9420166015625
+      },
+      "client_width": 159,
+      "client_height": 13,
+      "scroll_width": 159,
+      "scroll_height": 15,
+      "styles": {
+        "font_family": "\"Arial Narrow\", \"Roboto Condensed\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13.12,
+        "line_height_px": 13.12,
+        "font_weight": "850",
+        "letter_spacing_px": 1.0496,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "h3:28",
+      "stable_id": false,
+      "tag": "h3",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 418.6603698730469,
+        "y": 737.5938720703125,
+        "width": 72.09683227539062,
+        "height": 20.8466796875
+      },
+      "client_width": 159,
+      "client_height": 44,
+      "scroll_width": 159,
+      "scroll_height": 44,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 28.05,
+        "line_height_px": 28.05,
+        "font_weight": "700",
+        "letter_spacing_px": -1.26225,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:29",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 24,
+      "rect": {
+        "x": 418.6603698730469,
+        "y": 764.7787475585938,
+        "width": 72.09683227539062,
+        "height": 17.0479736328125
+      },
+      "client_width": 159,
+      "client_height": 38,
+      "scroll_width": 159,
+      "scroll_height": 38,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 12.16,
+        "line_height_px": 18.848,
+        "font_weight": "650",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "article:30",
+      "stable_id": false,
+      "tag": "article",
+      "protected": false,
+      "text_length": 41,
+      "rect": {
+        "x": 500.7171630859375,
+        "y": 710.8263549804688,
+        "width": 92.02392578125,
+        "height": 105.93817138671875
+      },
+      "client_width": 201,
+      "client_height": 234,
+      "scroll_width": 201,
+      "scroll_height": 234,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:31",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 8,
+      "rect": {
+        "x": 511.5826416015625,
+        "y": 721.6918334960938,
+        "width": 71.19842529296875,
+        "height": 5.9420166015625
+      },
+      "client_width": 157,
+      "client_height": 13,
+      "scroll_width": 157,
+      "scroll_height": 15,
+      "styles": {
+        "font_family": "\"Arial Narrow\", \"Roboto Condensed\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13.12,
+        "line_height_px": 13.12,
+        "font_weight": "850",
+        "letter_spacing_px": 1.0496,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "h3:32",
+      "stable_id": false,
+      "tag": "h3",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 511.5826416015625,
+        "y": 737.5938720703125,
+        "width": 71.19842529296875,
+        "height": 20.8466796875
+      },
+      "client_width": 157,
+      "client_height": 44,
+      "scroll_width": 157,
+      "scroll_height": 44,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 28.05,
+        "line_height_px": 28.05,
+        "font_weight": "700",
+        "letter_spacing_px": -1.26225,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:33",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 25,
+      "rect": {
+        "x": 511.5826416015625,
+        "y": 764.7787475585938,
+        "width": 71.19842529296875,
+        "height": 25.57196044921875
+      },
+      "client_width": 157,
+      "client_height": 56,
+      "scroll_width": 157,
+      "scroll_height": 56,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 12.16,
+        "line_height_px": 18.848,
+        "font_weight": "650",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "article:34",
+      "stable_id": false,
+      "tag": "article",
+      "protected": false,
+      "text_length": 43,
+      "rect": {
+        "x": 592.7410888671875,
+        "y": 710.8263549804688,
+        "width": 92.02386474609375,
+        "height": 105.93817138671875
+      },
+      "client_width": 201,
+      "client_height": 234,
+      "scroll_width": 201,
+      "scroll_height": 234,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:35",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 5,
+      "rect": {
+        "x": 603.6065673828125,
+        "y": 721.6918334960938,
+        "width": 71.1983642578125,
+        "height": 5.9420166015625
+      },
+      "client_width": 157,
+      "client_height": 13,
+      "scroll_width": 157,
+      "scroll_height": 15,
+      "styles": {
+        "font_family": "\"Arial Narrow\", \"Roboto Condensed\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13.12,
+        "line_height_px": 13.12,
+        "font_weight": "850",
+        "letter_spacing_px": 1.0496,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "h3:36",
+      "stable_id": false,
+      "tag": "h3",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 603.6065673828125,
+        "y": 737.5938720703125,
+        "width": 71.1983642578125,
+        "height": 20.8466796875
+      },
+      "client_width": 157,
+      "client_height": 44,
+      "scroll_width": 157,
+      "scroll_height": 44,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 28.05,
+        "line_height_px": 28.05,
+        "font_weight": "700",
+        "letter_spacing_px": -1.26225,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:37",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 30,
+      "rect": {
+        "x": 603.6065673828125,
+        "y": 764.7787475585938,
+        "width": 71.1983642578125,
+        "height": 25.57196044921875
+      },
+      "client_width": 157,
+      "client_height": 56,
+      "scroll_width": 157,
+      "scroll_height": 56,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 12.16,
+        "line_height_px": 18.848,
+        "font_weight": "650",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "a:38",
+      "stable_id": false,
+      "tag": "a",
+      "protected": false,
+      "text_length": 9,
+      "rect": {
+        "x": 671.2963256835938,
+        "y": 784.8472900390625,
+        "width": 69.94635009765625,
+        "height": 34.4072265625
+      },
+      "client_width": 155,
+      "client_height": 76,
+      "scroll_width": 155,
+      "scroll_height": 76,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "flex",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "header:39",
+      "stable_id": false,
+      "tag": "header",
+      "protected": false,
+      "text_length": 44,
+      "rect": {
+        "x": 288.8054504394531,
+        "y": 872.6763305664062,
+        "width": 446.3890686035156,
+        "height": 22.9476318359375
+      },
+      "client_width": 986,
+      "client_height": 51,
+      "scroll_width": 987,
+      "scroll_height": 58,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "header:40",
+      "stable_id": false,
+      "tag": "header",
+      "protected": false,
+      "text_length": 22,
+      "rect": {
+        "x": 288.8054504394531,
+        "y": 873.1290893554688,
+        "width": 323.2472839355469,
+        "height": 22.494873046875
+      },
+      "client_width": 714,
+      "client_height": 50,
+      "scroll_width": 714,
+      "scroll_height": 52,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:41",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 16,
+      "rect": {
+        "x": 307.82000732421875,
+        "y": 873.1290893554688,
+        "width": 59.491180419921875,
+        "height": 6.2532958984375
+      },
+      "client_width": 131,
+      "client_height": 14,
+      "scroll_width": 131,
+      "scroll_height": 14,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 11.52,
+        "line_height_px": 13.824,
+        "font_weight": "800",
+        "letter_spacing_px": 1.3824,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "h2:42",
+      "stable_id": false,
+      "tag": "h2",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 307.82000732421875,
+        "y": 880.7405395507812,
+        "width": 59.491180419921875,
+        "height": 14.8834228515625
+      },
+      "client_width": 131,
+      "client_height": 33,
+      "scroll_width": 131,
+      "scroll_height": 35,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 28.6,
+        "line_height_px": 32.89,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "article:43",
+      "stable_id": false,
+      "tag": "article",
+      "protected": false,
+      "text_length": 106,
+      "rect": {
+        "x": 470.9786376953125,
+        "y": 927.3148803710938,
+        "width": 237.95770263671875,
+        "height": 100.37811279296875
+      },
+      "client_width": 526,
+      "client_height": 222,
+      "scroll_width": 526,
+      "scroll_height": 222,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:44",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 18,
+      "rect": {
+        "x": 502.6695556640625,
+        "y": 927.3148803710938,
+        "width": 206.26678466796875,
+        "height": 8.14910888671875
+      },
+      "client_width": 456,
+      "client_height": 18,
+      "scroll_width": 456,
+      "scroll_height": 18,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 12,
+        "line_height_px": 18,
+        "font_weight": "700",
+        "letter_spacing_px": 1.2,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "about-kayu-title",
+      "stable_id": true,
+      "tag": "h2",
+      "protected": false,
+      "text_length": 13,
+      "rect": {
+        "x": 502.6695556640625,
+        "y": 940.8966674804688,
+        "width": 206.26678466796875,
+        "height": 41.962158203125
+      },
+      "client_width": 456,
+      "client_height": 93,
+      "scroll_width": 456,
+      "scroll_height": 100,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 47.3,
+        "line_height_px": 46.354,
+        "font_weight": "700",
+        "letter_spacing_px": -2.6015,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:46",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 71,
+      "rect": {
+        "x": 502.6695556640625,
+        "y": 991.0079345703125,
+        "width": 206.26678466796875,
+        "height": 27.6304931640625
+      },
+      "client_width": 456,
+      "client_height": 61,
+      "scroll_width": 456,
+      "scroll_height": 61,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13.12,
+        "line_height_px": 20.336,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "article:47",
+      "stable_id": false,
+      "tag": "article",
+      "protected": false,
+      "text_length": 54,
+      "rect": {
+        "x": 470.9786376953125,
+        "y": 1028.145751953125,
+        "width": 118.975341796875,
+        "height": 92.419921875
+      },
+      "client_width": 263,
+      "client_height": 204,
+      "scroll_width": 263,
+      "scroll_height": 204,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:48",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 11,
+      "rect": {
+        "x": 470.9786376953125,
+        "y": 1034.48388671875,
+        "width": 107.20440673828125,
+        "height": 8.1490478515625
+      },
+      "client_width": 237,
+      "client_height": 18,
+      "scroll_width": 237,
+      "scroll_height": 18,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 12,
+        "line_height_px": 18,
+        "font_weight": "700",
+        "letter_spacing_px": 1.2,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "h3:49",
+      "stable_id": false,
+      "tag": "h3",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 470.9786376953125,
+        "y": 1046.70751953125,
+        "width": 107.20440673828125,
+        "height": 20.040283203125
+      },
+      "client_width": 237,
+      "client_height": 44,
+      "scroll_width": 237,
+      "scroll_height": 44,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 25.3,
+        "line_height_px": 44.275,
+        "font_weight": "700",
+        "letter_spacing_px": -1.012,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:50",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 35,
+      "rect": {
+        "x": 470.9786376953125,
+        "y": 1072.1805419921875,
+        "width": 107.20440673828125,
+        "height": 17.3734130859375
+      },
+      "client_width": 237,
+      "client_height": 38,
+      "scroll_width": 237,
+      "scroll_height": 38,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 12.8,
+        "line_height_px": 19.2,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "article:51",
+      "stable_id": false,
+      "tag": "article",
+      "protected": false,
+      "text_length": 80,
+      "rect": {
+        "x": 589.9539794921875,
+        "y": 1028.145751953125,
+        "width": 118.98236083984375,
+        "height": 92.419921875
+      },
+      "client_width": 262,
+      "client_height": 204,
+      "scroll_width": 262,
+      "scroll_height": 204,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:52",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 13,
+      "rect": {
+        "x": 604.8939208984375,
+        "y": 1034.48388671875,
+        "width": 92.271484375,
+        "height": 8.1490478515625
+      },
+      "client_width": 204,
+      "client_height": 18,
+      "scroll_width": 204,
+      "scroll_height": 18,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 12,
+        "line_height_px": 18,
+        "font_weight": "700",
+        "letter_spacing_px": 1.2,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "h3:53",
+      "stable_id": false,
+      "tag": "h3",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 604.8939208984375,
+        "y": 1046.70751953125,
+        "width": 92.271484375,
+        "height": 20.040283203125
+      },
+      "client_width": 204,
+      "client_height": 44,
+      "scroll_width": 204,
+      "scroll_height": 44,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 25.3,
+        "line_height_px": 44.275,
+        "font_weight": "700",
+        "letter_spacing_px": -1.012,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:54",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 42,
+      "rect": {
+        "x": 604.8939208984375,
+        "y": 1072.1805419921875,
+        "width": 92.271484375,
+        "height": 26.06005859375
+      },
+      "client_width": 204,
+      "client_height": 58,
+      "scroll_width": 204,
+      "scroll_height": 58,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 12.8,
+        "line_height_px": 19.2,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "footer:55",
+      "stable_id": false,
+      "tag": "footer",
+      "protected": false,
+      "text_length": 39,
+      "rect": {
+        "x": 470.9786376953125,
+        "y": 1121.0184326171875,
+        "width": 237.95770263671875,
+        "height": 31.69091796875
+      },
+      "client_width": 526,
+      "client_height": 70,
+      "scroll_width": 526,
+      "scroll_height": 74,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "flex",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:56",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 30,
+      "rect": {
+        "x": 470.9786376953125,
+        "y": 1131.1552734375,
+        "width": 78.923095703125,
+        "height": 19.5592041015625
+      },
+      "client_width": 174,
+      "client_height": 43,
+      "scroll_width": 174,
+      "scroll_height": 52,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "a:57",
+      "stable_id": false,
+      "tag": "a",
+      "protected": false,
+      "text_length": 7,
+      "rect": {
+        "x": 616.212158203125,
+        "y": 1129.1676025390625,
+        "width": 92.72418212890625,
+        "height": 23.541748046875
+      },
+      "client_width": 203,
+      "client_height": 50,
+      "scroll_width": 203,
+      "scroll_height": 50,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 14.4,
+        "line_height_px": 25.2,
+        "font_weight": "900",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "flex",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "project",
+      "stable_id": true,
+      "tag": "section",
+      "protected": false,
+      "text_length": 119,
+      "rect": {
+        "x": 263.90545654296875,
+        "y": 838.2691040039062,
+        "width": 496.1890869140625,
+        "height": 316.90899658203125
+      },
+      "client_width": 1096,
+      "client_height": 700,
+      "scroll_width": 1096,
+      "scroll_height": 710,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "header:59",
+      "stable_id": false,
+      "tag": "header",
+      "protected": false,
+      "text_length": 11,
+      "rect": {
+        "x": 288.8054504394531,
+        "y": 872.6763305664062,
+        "width": 446.3890686035156,
+        "height": 22.49493408203125
+      },
+      "client_width": 986,
+      "client_height": 50,
+      "scroll_width": 986,
+      "scroll_height": 52,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:60",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 7,
+      "rect": {
+        "x": 307.82000732421875,
+        "y": 872.6763305664062,
+        "width": 27.503173828125,
+        "height": 6.2532958984375
+      },
+      "client_width": 61,
+      "client_height": 14,
+      "scroll_width": 61,
+      "scroll_height": 14,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 11.52,
+        "line_height_px": 13.824,
+        "font_weight": "800",
+        "letter_spacing_px": 1.3824,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "h2:61",
+      "stable_id": false,
+      "tag": "h2",
+      "protected": false,
+      "text_length": 2,
+      "rect": {
+        "x": 307.82000732421875,
+        "y": 880.287841796875,
+        "width": 27.503173828125,
+        "height": 14.8834228515625
+      },
+      "client_width": 61,
+      "client_height": 33,
+      "scroll_width": 61,
+      "scroll_height": 35,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 28.6,
+        "line_height_px": 32.89,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "h3:62",
+      "stable_id": false,
+      "tag": "h3",
+      "protected": false,
+      "text_length": 22,
+      "rect": {
+        "x": 287.8999938964844,
+        "y": 1115.5079345703125,
+        "width": 354.9806213378906,
+        "height": 29.710205078125
+      },
+      "client_width": 784,
+      "client_height": 66,
+      "scroll_width": 784,
+      "scroll_height": 66,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 33,
+        "line_height_px": 38.94,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:63",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 38,
+      "rect": {
+        "x": 287.8999938964844,
+        "y": 1148.8399658203125,
+        "width": 344.0727233886719,
+        "height": 10.865478515625
+      },
+      "client_width": 760,
+      "client_height": 24,
+      "scroll_width": 760,
+      "scroll_height": 24,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 24,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "a:64",
+      "stable_id": false,
+      "tag": "a",
+      "protected": false,
+      "text_length": 12,
+      "rect": {
+        "x": 656.46240234375,
+        "y": 1137.9744873046875,
+        "width": 79.6375732421875,
+        "height": 21.73095703125
+      },
+      "client_width": 172,
+      "client_height": 44,
+      "scroll_width": 172,
+      "scroll_height": 44,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 16,
+        "font_weight": "800",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "flex",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "blog",
+      "stable_id": true,
+      "tag": "section",
+      "protected": false,
+      "text_length": 270,
+      "rect": {
+        "x": 263.90545654296875,
+        "y": 1155.1781005859375,
+        "width": 496.1890869140625,
+        "height": 316.9090576171875
+      },
+      "client_width": 1096,
+      "client_height": 700,
+      "scroll_width": 1096,
+      "scroll_height": 700,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "header:66",
+      "stable_id": false,
+      "tag": "header",
+      "protected": false,
+      "text_length": 50,
+      "rect": {
+        "x": 288.8054504394531,
+        "y": 1189.58544921875,
+        "width": 446.3890686035156,
+        "height": 22.494873046875
+      },
+      "client_width": 986,
+      "client_height": 50,
+      "scroll_width": 986,
+      "scroll_height": 52,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:67",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 41,
+      "rect": {
+        "x": 307.82000732421875,
+        "y": 1189.58544921875,
+        "width": 156.69314575195312,
+        "height": 6.2532958984375
+      },
+      "client_width": 346,
+      "client_height": 14,
+      "scroll_width": 346,
+      "scroll_height": 14,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 11.52,
+        "line_height_px": 13.824,
+        "font_weight": "800",
+        "letter_spacing_px": 1.3824,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "h2:68",
+      "stable_id": false,
+      "tag": "h2",
+      "protected": false,
+      "text_length": 7,
+      "rect": {
+        "x": 307.82000732421875,
+        "y": 1197.1968994140625,
+        "width": 156.69314575195312,
+        "height": 14.8834228515625
+      },
+      "client_width": 346,
+      "client_height": 33,
+      "scroll_width": 346,
+      "scroll_height": 35,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 28.6,
+        "line_height_px": 32.89,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "a:69",
+      "stable_id": false,
+      "tag": "a",
+      "protected": false,
+      "text_length": 76,
+      "rect": {
+        "x": 290.6163635253906,
+        "y": 1232.6793212890625,
+        "width": 212.59786987304688,
+        "height": 192.2393798828125
+      },
+      "client_width": 470,
+      "client_height": 425,
+      "scroll_width": 470,
+      "scroll_height": 425,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "h3:70",
+      "stable_id": false,
+      "tag": "h3",
+      "protected": false,
+      "text_length": 16,
+      "rect": {
+        "x": 300.57635498046875,
+        "y": 1354.364013671875,
+        "width": 192.67791748046875,
+        "height": 33.614990234375
+      },
+      "client_width": 426,
+      "client_height": 74,
+      "scroll_width": 426,
+      "scroll_height": 74,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 27.5,
+        "line_height_px": 37.125,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:71",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 29,
+      "rect": {
+        "x": 300.57635498046875,
+        "y": 1393.41162109375,
+        "width": 185.55450439453125,
+        "height": 10.8302001953125
+      },
+      "client_width": 410,
+      "client_height": 24,
+      "scroll_width": 410,
+      "scroll_height": 24,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 14.08,
+        "line_height_px": 23.936,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "flow-root",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "a:72",
+      "stable_id": false,
+      "tag": "a",
+      "protected": false,
+      "text_length": 63,
+      "rect": {
+        "x": 504.11968994140625,
+        "y": 1232.6793212890625,
+        "width": 102.36590576171875,
+        "height": 153.3048095703125
+      },
+      "client_width": 226,
+      "client_height": 339,
+      "scroll_width": 226,
+      "scroll_height": 339,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "h3:73",
+      "stable_id": false,
+      "tag": "h3",
+      "protected": false,
+      "text_length": 21,
+      "rect": {
+        "x": 514.0797119140625,
+        "y": 1323.401611328125,
+        "width": 82.44586181640625,
+        "height": 24.192626953125
+      },
+      "client_width": 182,
+      "client_height": 53,
+      "scroll_width": 182,
+      "scroll_height": 53,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 19.8,
+        "line_height_px": 26.73,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:74",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 20,
+      "rect": {
+        "x": 514.0797119140625,
+        "y": 1353.0269775390625,
+        "width": 82.44586181640625,
+        "height": 21.66015625
+      },
+      "client_width": 182,
+      "client_height": 48,
+      "scroll_width": 182,
+      "scroll_height": 48,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 14.08,
+        "line_height_px": 23.936,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "flow-root",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "a:75",
+      "stable_id": false,
+      "tag": "a",
+      "protected": false,
+      "text_length": 62,
+      "rect": {
+        "x": 607.3910522460938,
+        "y": 1232.6793212890625,
+        "width": 125.99261474609375,
+        "height": 153.3048095703125
+      },
+      "client_width": 278,
+      "client_height": 339,
+      "scroll_width": 278,
+      "scroll_height": 339,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "h3:76",
+      "stable_id": false,
+      "tag": "h3",
+      "protected": false,
+      "text_length": 11,
+      "rect": {
+        "x": 617.35107421875,
+        "y": 1336.8349609375,
+        "width": 106.072509765625,
+        "height": 12.0963134765625
+      },
+      "client_width": 234,
+      "client_height": 27,
+      "scroll_width": 234,
+      "scroll_height": 27,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 19.8,
+        "line_height_px": 26.73,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:77",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 26,
+      "rect": {
+        "x": 617.35107421875,
+        "y": 1354.364013671875,
+        "width": 106.072509765625,
+        "height": 21.66015625
+      },
+      "client_width": 234,
+      "client_height": 48,
+      "scroll_width": 234,
+      "scroll_height": 48,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 14.08,
+        "line_height_px": 23.936,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "flow-root",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "a:78",
+      "stable_id": false,
+      "tag": "a",
+      "protected": false,
+      "text_length": 12,
+      "rect": {
+        "x": 645.5969848632812,
+        "y": 1395.0386962890625,
+        "width": 79.63751220703125,
+        "height": 21.7308349609375
+      },
+      "client_width": 172,
+      "client_height": 44,
+      "scroll_width": 172,
+      "scroll_height": 44,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 16,
+        "font_weight": "800",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "flex",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "contact",
+      "stable_id": true,
+      "tag": "section",
+      "protected": false,
+      "text_length": 119,
+      "rect": {
+        "x": 263.90545654296875,
+        "y": 1472.087158203125,
+        "width": 496.1890869140625,
+        "height": 316.9090576171875
+      },
+      "client_width": 1096,
+      "client_height": 700,
+      "scroll_width": 1096,
+      "scroll_height": 700,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "header:80",
+      "stable_id": false,
+      "tag": "header",
+      "protected": false,
+      "text_length": 21,
+      "rect": {
+        "x": 288.8054504394531,
+        "y": 1506.4945068359375,
+        "width": 446.3890686035156,
+        "height": 22.494873046875
+      },
+      "client_width": 986,
+      "client_height": 50,
+      "scroll_width": 986,
+      "scroll_height": 52,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:81",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 15,
+      "rect": {
+        "x": 307.82000732421875,
+        "y": 1506.4945068359375,
+        "width": 58.83331298828125,
+        "height": 6.2532958984375
+      },
+      "client_width": 130,
+      "client_height": 14,
+      "scroll_width": 130,
+      "scroll_height": 14,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 11.52,
+        "line_height_px": 13.824,
+        "font_weight": "800",
+        "letter_spacing_px": 1.3824,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "h2:82",
+      "stable_id": false,
+      "tag": "h2",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 307.82000732421875,
+        "y": 1514.10595703125,
+        "width": 58.83331298828125,
+        "height": 14.8834228515625
+      },
+      "client_width": 130,
+      "client_height": 33,
+      "scroll_width": 130,
+      "scroll_height": 35,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 28.6,
+        "line_height_px": 32.89,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "h3:83",
+      "stable_id": false,
+      "tag": "h3",
+      "protected": false,
+      "text_length": 11,
+      "rect": {
+        "x": 288.8054504394531,
+        "y": 1547.7774658203125,
+        "width": 162.61398315429688,
+        "height": 39.03369140625
+      },
+      "client_width": 359,
+      "client_height": 86,
+      "scroll_width": 359,
+      "scroll_height": 93,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 44,
+        "line_height_px": 43.12,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:84",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 27,
+      "rect": {
+        "x": 288.8054504394531,
+        "y": 1597.676513671875,
+        "width": 162.61398315429688,
+        "height": 25.352783203125
+      },
+      "client_width": 359,
+      "client_height": 56,
+      "scroll_width": 359,
+      "scroll_height": 56,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "a:85",
+      "stable_id": false,
+      "tag": "a",
+      "protected": false,
+      "text_length": 17,
+      "rect": {
+        "x": 491.2594299316406,
+        "y": 1549.58837890625,
+        "width": 243.93508911132812,
+        "height": 43.36279296875
+      },
+      "client_width": 539,
+      "client_height": 95,
+      "scroll_width": 539,
+      "scroll_height": 95,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "a:86",
+      "stable_id": false,
+      "tag": "a",
+      "protected": false,
+      "text_length": 19,
+      "rect": {
+        "x": 491.2594299316406,
+        "y": 1592.951171875,
+        "width": 243.93508911132812,
+        "height": 43.36279296875
+      },
+      "client_width": 539,
+      "client_height": 95,
+      "scroll_width": 539,
+      "scroll_height": 95,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "a:87",
+      "stable_id": false,
+      "tag": "a",
+      "protected": false,
+      "text_length": 17,
+      "rect": {
+        "x": 491.2594299316406,
+        "y": 1636.31396484375,
+        "width": 243.93508911132812,
+        "height": 43.36279296875
+      },
+      "client_width": 539,
+      "client_height": 95,
+      "scroll_width": 539,
+      "scroll_height": 95,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layoutlab-layer-panel",
+      "stable_id": true,
+      "tag": "aside",
+      "protected": true,
+      "text_length": 242,
+      "rect": {
+        "x": 11,
+        "y": 11,
+        "width": 220,
+        "height": 678
+      },
+      "client_width": 218,
+      "client_height": 676,
+      "scroll_width": 218,
+      "scroll_height": 676,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "flex",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "header:89",
+      "stable_id": false,
+      "tag": "header",
+      "protected": false,
+      "text_length": 29,
+      "rect": {
+        "x": 12,
+        "y": 12,
+        "width": 218,
+        "height": 74
+      },
+      "client_width": 218,
+      "client_height": 70,
+      "scroll_width": 218,
+      "scroll_height": 70,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "flex",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:90",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 21,
+      "rect": {
+        "x": 23,
+        "y": 26.921875,
+        "width": 157.109375,
+        "height": 19.25
+      },
+      "client_width": 157,
+      "client_height": 19,
+      "scroll_width": 157,
+      "scroll_height": 19,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 11,
+        "line_height_px": 19.25,
+        "font_weight": "750",
+        "letter_spacing_px": 0.88,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "h2:91",
+      "stable_id": false,
+      "tag": "h2",
+      "protected": false,
+      "text_length": 6,
+      "rect": {
+        "x": 23,
+        "y": 50.171875,
+        "width": 157.109375,
+        "height": 18.890625
+      },
+      "client_width": 157,
+      "client_height": 19,
+      "scroll_width": 157,
+      "scroll_height": 21,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 18,
+        "line_height_px": 18.9,
+        "font_weight": "850",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layoutlab-skin-switcher",
+      "stable_id": true,
+      "tag": "div",
+      "protected": true,
+      "text_length": 5,
+      "rect": {
+        "x": 26,
+        "y": 122.25,
+        "width": 190,
+        "height": 28
+      },
+      "client_width": 190,
+      "client_height": 28,
+      "scroll_width": 190,
+      "scroll_height": 28,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 11,
+        "line_height_px": 19.25,
+        "font_weight": "750",
+        "letter_spacing_px": 0.66,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-skin-site",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 2,
+      "rect": {
+        "x": 26,
+        "y": 122.25,
+        "width": 93.5,
+        "height": 28
+      },
+      "client_width": 92,
+      "client_height": 26,
+      "scroll_width": 92,
+      "scroll_height": 26,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-skin-neutral",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 2,
+      "rect": {
+        "x": 122.5,
+        "y": 122.25,
+        "width": 93.5,
+        "height": 28
+      },
+      "client_width": 92,
+      "client_height": 26,
+      "scroll_width": 92,
+      "scroll_height": 26,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "section:95",
+      "stable_id": false,
+      "tag": "section",
+      "protected": false,
+      "text_length": 41,
+      "rect": {
+        "x": 12,
+        "y": 161.25,
+        "width": 218,
+        "height": 152
+      },
+      "client_width": 218,
+      "client_height": 151,
+      "scroll_width": 218,
+      "scroll_height": 151,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-create-title",
+      "stable_id": true,
+      "tag": "h3",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 23,
+        "y": 173.078125,
+        "width": 64,
+        "height": 17.59375
+      },
+      "client_width": 64,
+      "client_height": 18,
+      "scroll_width": 64,
+      "scroll_height": 19,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 17.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-add-text",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 23,
+        "y": 200.5,
+        "width": 95,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-add-image",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 124,
+        "y": 200.5,
+        "width": 95,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:99",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 14,
+      "rect": {
+        "x": 23,
+        "y": 240.5,
+        "width": 95,
+        "height": 60.75
+      },
+      "client_width": 95,
+      "client_height": 61,
+      "scroll_width": 95,
+      "scroll_height": 61,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-new-shape",
+      "stable_id": true,
+      "tag": "select",
+      "protected": false,
+      "text_length": 11,
+      "rect": {
+        "x": 23,
+        "y": 267.25,
+        "width": 95,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": null,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-add-shape",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 124,
+        "y": 240.5,
+        "width": 95,
+        "height": 60.75
+      },
+      "client_width": 93,
+      "client_height": 59,
+      "scroll_width": 93,
+      "scroll_height": 59,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "section:102",
+      "stable_id": false,
+      "tag": "section",
+      "protected": false,
+      "text_length": 121,
+      "rect": {
+        "x": 12,
+        "y": 313.25,
+        "width": 218,
+        "height": 319.5625
+      },
+      "client_width": 218,
+      "client_height": 319,
+      "scroll_width": 218,
+      "scroll_height": 319,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "flex",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-layers-title",
+      "stable_id": true,
+      "tag": "h3",
+      "protected": false,
+      "text_length": 2,
+      "rect": {
+        "x": 23,
+        "y": 327.078125,
+        "width": 32,
+        "height": 17.59375
+      },
+      "client_width": 32,
+      "client_height": 18,
+      "scroll_width": 32,
+      "scroll_height": 19,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 17.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-group",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 23,
+        "y": 354.5,
+        "width": 95,
+        "height": 32
+      },
+      "client_width": 93,
+      "client_height": 30,
+      "scroll_width": 93,
+      "scroll_height": 30,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-ungroup",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 124,
+        "y": 354.5,
+        "width": 95,
+        "height": 32
+      },
+      "client_width": 93,
+      "client_height": 30,
+      "scroll_width": 93,
+      "scroll_height": 30,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:106",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 29,
+      "rect": {
+        "x": 23,
+        "y": 392.5,
+        "width": 196,
+        "height": 30.78125
+      },
+      "client_width": 196,
+      "client_height": 31,
+      "scroll_width": 196,
+      "scroll_height": 31,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 11,
+        "line_height_px": 15.4,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "button:107",
+      "stable_id": false,
+      "tag": "button",
+      "protected": false,
+      "text_length": 19,
+      "rect": {
+        "x": 24,
+        "y": 432.28125,
+        "width": 194,
+        "height": 34
+      },
+      "client_width": 194,
+      "client_height": 33,
+      "scroll_width": 194,
+      "scroll_height": 33,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "left",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "button:108",
+      "stable_id": false,
+      "tag": "button",
+      "protected": false,
+      "text_length": 17,
+      "rect": {
+        "x": 24,
+        "y": 466.28125,
+        "width": 194,
+        "height": 34
+      },
+      "client_width": 194,
+      "client_height": 33,
+      "scroll_width": 194,
+      "scroll_height": 33,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "left",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "button:109",
+      "stable_id": false,
+      "tag": "button",
+      "protected": false,
+      "text_length": 17,
+      "rect": {
+        "x": 24,
+        "y": 500.28125,
+        "width": 194,
+        "height": 34
+      },
+      "client_width": 194,
+      "client_height": 33,
+      "scroll_width": 194,
+      "scroll_height": 33,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "left",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "button:110",
+      "stable_id": false,
+      "tag": "button",
+      "protected": false,
+      "text_length": 12,
+      "rect": {
+        "x": 24,
+        "y": 534.28125,
+        "width": 194,
+        "height": 34
+      },
+      "client_width": 194,
+      "client_height": 34,
+      "scroll_width": 194,
+      "scroll_height": 34,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "left",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "footer:111",
+      "stable_id": false,
+      "tag": "footer",
+      "protected": false,
+      "text_length": 23,
+      "rect": {
+        "x": 12,
+        "y": 632.8125,
+        "width": 218,
+        "height": 55.1875
+      },
+      "client_width": 218,
+      "client_height": 54,
+      "scroll_width": 218,
+      "scroll_height": 54,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 16.9,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layoutlab-properties-panel",
+      "stable_id": true,
+      "tag": "aside",
+      "protected": true,
+      "text_length": 773,
+      "rect": {
+        "x": 769,
+        "y": 11,
+        "width": 320,
+        "height": 678
+      },
+      "client_width": 318,
+      "client_height": 676,
+      "scroll_width": 318,
+      "scroll_height": 676,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "flex",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "header:113",
+      "stable_id": false,
+      "tag": "header",
+      "protected": false,
+      "text_length": 42,
+      "rect": {
+        "x": 770,
+        "y": 12,
+        "width": 318,
+        "height": 74
+      },
+      "client_width": 318,
+      "client_height": 70,
+      "scroll_width": 318,
+      "scroll_height": 70,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "flex",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:114",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 27,
+      "rect": {
+        "x": 781,
+        "y": 26.921875,
+        "width": 202,
+        "height": 19.25
+      },
+      "client_width": 202,
+      "client_height": 19,
+      "scroll_width": 202,
+      "scroll_height": 19,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 11,
+        "line_height_px": 19.25,
+        "font_weight": "750",
+        "letter_spacing_px": 0.88,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-selected-title",
+      "stable_id": true,
+      "tag": "h2",
+      "protected": false,
+      "text_length": 11,
+      "rect": {
+        "x": 781,
+        "y": 50.171875,
+        "width": 186,
+        "height": 18.890625
+      },
+      "client_width": 186,
+      "client_height": 19,
+      "scroll_width": 186,
+      "scroll_height": 21,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 18,
+        "line_height_px": 18.9,
+        "font_weight": "850",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-exit",
+      "stable_id": true,
+      "tag": "button",
+      "protected": true,
+      "text_length": 1,
+      "rect": {
+        "x": 1037,
+        "y": 28,
+        "width": 40,
+        "height": 40
+      },
+      "client_width": 38,
+      "client_height": 38,
+      "scroll_width": 38,
+      "scroll_height": 38,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 21.6,
+        "line_height_px": 25.92,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "section:117",
+      "stable_id": false,
+      "tag": "section",
+      "protected": false,
+      "text_length": 125,
+      "rect": {
+        "x": 770,
+        "y": 86,
+        "width": 318,
+        "height": 344.4375
+      },
+      "client_width": 318,
+      "client_height": 343,
+      "scroll_width": 318,
+      "scroll_height": 343,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-transform-title",
+      "stable_id": true,
+      "tag": "h3",
+      "protected": false,
+      "text_length": 5,
+      "rect": {
+        "x": 781,
+        "y": 99.828125,
+        "width": 80,
+        "height": 17.59375
+      },
+      "client_width": 80,
+      "client_height": 18,
+      "scroll_width": 80,
+      "scroll_height": 19,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 17.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:119",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 781,
+        "y": 127.25,
+        "width": 94,
+        "height": 60.75
+      },
+      "client_width": 94,
+      "client_height": 61,
+      "scroll_width": 94,
+      "scroll_height": 61,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-x",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 781,
+        "y": 154,
+        "width": 94,
+        "height": 34
+      },
+      "client_width": 92,
+      "client_height": 32,
+      "scroll_width": 92,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:121",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 882,
+        "y": 127.25,
+        "width": 94,
+        "height": 60.75
+      },
+      "client_width": 94,
+      "client_height": 61,
+      "scroll_width": 94,
+      "scroll_height": 61,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-y",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 882,
+        "y": 154,
+        "width": 94,
+        "height": 34
+      },
+      "client_width": 92,
+      "client_height": 32,
+      "scroll_width": 92,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:123",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 983,
+        "y": 127.25,
+        "width": 94,
+        "height": 60.75
+      },
+      "client_width": 94,
+      "client_height": 61,
+      "scroll_width": 94,
+      "scroll_height": 61,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-z",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 983,
+        "y": 154,
+        "width": 94,
+        "height": 34
+      },
+      "client_width": 92,
+      "client_height": 32,
+      "scroll_width": 92,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:125",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 6,
+      "rect": {
+        "x": 781,
+        "y": 195,
+        "width": 94,
+        "height": 60.75
+      },
+      "client_width": 94,
+      "client_height": 61,
+      "scroll_width": 94,
+      "scroll_height": 61,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-rotation",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 781,
+        "y": 221.75,
+        "width": 94,
+        "height": 34
+      },
+      "client_width": 92,
+      "client_height": 32,
+      "scroll_width": 92,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-flip-x",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 882,
+        "y": 195,
+        "width": 94,
+        "height": 60.75
+      },
+      "client_width": 92,
+      "client_height": 59,
+      "scroll_width": 92,
+      "scroll_height": 59,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-flip-y",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 983,
+        "y": 195,
+        "width": 94,
+        "height": 60.75
+      },
+      "client_width": 92,
+      "client_height": 59,
+      "scroll_width": 92,
+      "scroll_height": 59,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:129",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 6,
+      "rect": {
+        "x": 781,
+        "y": 262.75,
+        "width": 98,
+        "height": 60.75
+      },
+      "client_width": 98,
+      "client_height": 61,
+      "scroll_width": 98,
+      "scroll_height": 61,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-width",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 3,
+      "rect": {
+        "x": 781,
+        "y": 289.5,
+        "width": 98,
+        "height": 34
+      },
+      "client_width": 96,
+      "client_height": 32,
+      "scroll_width": 96,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-link-size",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 886,
+        "y": 289.5,
+        "width": 86,
+        "height": 34
+      },
+      "client_width": 84,
+      "client_height": 32,
+      "scroll_width": 84,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 11,
+        "line_height_px": 11,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:132",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 6,
+      "rect": {
+        "x": 979,
+        "y": 262.75,
+        "width": 98,
+        "height": 60.75
+      },
+      "client_width": 98,
+      "client_height": 61,
+      "scroll_width": 98,
+      "scroll_height": 61,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-height",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 3,
+      "rect": {
+        "x": 979,
+        "y": 289.5,
+        "width": 98,
+        "height": 34
+      },
+      "client_width": 96,
+      "client_height": 32,
+      "scroll_width": 96,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:134",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 33,
+      "rect": {
+        "x": 781,
+        "y": 330.5,
+        "width": 296,
+        "height": 60.75
+      },
+      "client_width": 296,
+      "client_height": 61,
+      "scroll_width": 296,
+      "scroll_height": 61,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-origin",
+      "stable_id": true,
+      "tag": "select",
+      "protected": false,
+      "text_length": 28,
+      "rect": {
+        "x": 781,
+        "y": 357.25,
+        "width": 296,
+        "height": 34
+      },
+      "client_width": 294,
+      "client_height": 32,
+      "scroll_width": 294,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": null,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:136",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 32,
+      "rect": {
+        "x": 781,
+        "y": 398.25,
+        "width": 296,
+        "height": 18.1875
+      },
+      "client_width": 296,
+      "client_height": 18,
+      "scroll_width": 296,
+      "scroll_height": 18,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 18.2,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "section:137",
+      "stable_id": false,
+      "tag": "section",
+      "protected": false,
+      "text_length": 60,
+      "rect": {
+        "x": 770,
+        "y": 430.4375,
+        "width": 318,
+        "height": 169.25
+      },
+      "client_width": 318,
+      "client_height": 168,
+      "scroll_width": 318,
+      "scroll_height": 168,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-align-title",
+      "stable_id": true,
+      "tag": "h3",
+      "protected": false,
+      "text_length": 5,
+      "rect": {
+        "x": 781,
+        "y": 444.265625,
+        "width": 80,
+        "height": 17.59375
+      },
+      "client_width": 80,
+      "client_height": 18,
+      "scroll_width": 80,
+      "scroll_height": 19,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 17.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-align-left",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 3,
+      "rect": {
+        "x": 781,
+        "y": 471.6875,
+        "width": 94.65625,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-align-h-center",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 881.65625,
+        "y": 471.6875,
+        "width": 94.671875,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-align-right",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 3,
+      "rect": {
+        "x": 982.328125,
+        "y": 471.6875,
+        "width": 94.65625,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-align-top",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 3,
+      "rect": {
+        "x": 781,
+        "y": 511.6875,
+        "width": 94.65625,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-align-v-center",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 881.65625,
+        "y": 511.6875,
+        "width": 94.671875,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-align-bottom",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 3,
+      "rect": {
+        "x": 982.328125,
+        "y": 511.6875,
+        "width": 94.65625,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-distribute-h",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 781,
+        "y": 551.6875,
+        "width": 94.65625,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-distribute-v",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 881.65625,
+        "y": 551.6875,
+        "width": 94.671875,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "section:147",
+      "stable_id": false,
+      "tag": "section",
+      "protected": false,
+      "text_length": 48,
+      "rect": {
+        "x": 770,
+        "y": 599.6875,
+        "width": 318,
+        "height": 249.25
+      },
+      "client_width": 318,
+      "client_height": 248,
+      "scroll_width": 318,
+      "scroll_height": 248,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-state-title",
+      "stable_id": true,
+      "tag": "h3",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 781,
+        "y": 613.515625,
+        "width": 64,
+        "height": 17.59375
+      },
+      "client_width": 64,
+      "client_height": 18,
+      "scroll_width": 64,
+      "scroll_height": 19,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 17.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-lock",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 2,
+      "rect": {
+        "x": 781,
+        "y": 640.9375,
+        "width": 145,
+        "height": 34
+      },
+      "client_width": 143,
+      "client_height": 32,
+      "scroll_width": 143,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-hide",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 2,
+      "rect": {
+        "x": 932,
+        "y": 640.9375,
+        "width": 145,
+        "height": 34
+      },
+      "client_width": 143,
+      "client_height": 32,
+      "scroll_width": 143,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-front",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 781,
+        "y": 680.9375,
+        "width": 145,
+        "height": 34
+      },
+      "client_width": 143,
+      "client_height": 32,
+      "scroll_width": 143,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-back",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 932,
+        "y": 680.9375,
+        "width": 145,
+        "height": 34
+      },
+      "client_width": 143,
+      "client_height": 32,
+      "scroll_width": 143,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-copy-layer",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 781,
+        "y": 720.9375,
+        "width": 145,
+        "height": 34
+      },
+      "client_width": 143,
+      "client_height": 32,
+      "scroll_width": 143,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-paste-layer",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 932,
+        "y": 720.9375,
+        "width": 145,
+        "height": 34
+      },
+      "client_width": 143,
+      "client_height": 32,
+      "scroll_width": 143,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-duplicate-layer",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 781,
+        "y": 760.9375,
+        "width": 145,
+        "height": 34
+      },
+      "client_width": 143,
+      "client_height": 32,
+      "scroll_width": 143,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-delete",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 6,
+      "rect": {
+        "x": 781,
+        "y": 800.9375,
+        "width": 296,
+        "height": 34
+      },
+      "client_width": 294,
+      "client_height": 32,
+      "scroll_width": 294,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "section:157",
+      "stable_id": false,
+      "tag": "section",
+      "protected": false,
+      "text_length": 220,
+      "rect": {
+        "x": 770,
+        "y": 848.9375,
+        "width": 318,
+        "height": 1004
+      },
+      "client_width": 318,
+      "client_height": 1003,
+      "scroll_width": 318,
+      "scroll_height": 1003,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-appearance-title",
+      "stable_id": true,
+      "tag": "h3",
+      "protected": false,
+      "text_length": 5,
+      "rect": {
+        "x": 781,
+        "y": 862.765625,
+        "width": 80,
+        "height": 17.59375
+      },
+      "client_width": 80,
+      "client_height": 18,
+      "scroll_width": 80,
+      "scroll_height": 19,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 17.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:159",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 35,
+      "rect": {
+        "x": 781,
+        "y": 890.1875,
+        "width": 296,
+        "height": 60.75
+      },
+      "client_width": 296,
+      "client_height": 61,
+      "scroll_width": 296,
+      "scroll_height": 61,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-blend-mode",
+      "stable_id": true,
+      "tag": "select",
+      "protected": false,
+      "text_length": 28,
+      "rect": {
+        "x": 781,
+        "y": 916.9375,
+        "width": 296,
+        "height": 34
+      },
+      "client_width": 294,
+      "client_height": 32,
+      "scroll_width": 294,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": null,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:161",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 9,
+      "rect": {
+        "x": 781,
+        "y": 1005.9375,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-opacity",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 3,
+      "rect": {
+        "x": 783,
+        "y": 1036.6875,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:163",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 6,
+      "rect": {
+        "x": 781,
+        "y": 1063.6875,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-blur",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 783,
+        "y": 1094.4375,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:165",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 6,
+      "rect": {
+        "x": 781,
+        "y": 1121.4375,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-halftone",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 783,
+        "y": 1152.1875,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:167",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 8,
+      "rect": {
+        "x": 781,
+        "y": 1179.1875,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-saturation",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 3,
+      "rect": {
+        "x": 783,
+        "y": 1209.9375,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:169",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 7,
+      "rect": {
+        "x": 781,
+        "y": 1282.9375,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-brightness",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 3,
+      "rect": {
+        "x": 783,
+        "y": 1313.6875,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:171",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 8,
+      "rect": {
+        "x": 781,
+        "y": 1340.6875,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-contrast",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 3,
+      "rect": {
+        "x": 783,
+        "y": 1371.4375,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:173",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 5,
+      "rect": {
+        "x": 781,
+        "y": 1398.4375,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-grayscale",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 783,
+        "y": 1429.1875,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:175",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 5,
+      "rect": {
+        "x": 781,
+        "y": 1456.1875,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-invert",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 783,
+        "y": 1486.9375,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:177",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 5,
+      "rect": {
+        "x": 781,
+        "y": 1513.9375,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-sepia",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 783,
+        "y": 1544.6875,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:179",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 7,
+      "rect": {
+        "x": 781,
+        "y": 1571.6875,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-hue",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 783,
+        "y": 1602.4375,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:181",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 7,
+      "rect": {
+        "x": 781,
+        "y": 1629.4375,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-posterize",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 783,
+        "y": 1660.1875,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:183",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 29,
+      "rect": {
+        "x": 781,
+        "y": 1688.1875,
+        "width": 94,
+        "height": 60.75
+      },
+      "client_width": 94,
+      "client_height": 61,
+      "scroll_width": 94,
+      "scroll_height": 61,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-duotone",
+      "stable_id": true,
+      "tag": "select",
+      "protected": false,
+      "text_length": 23,
+      "rect": {
+        "x": 781,
+        "y": 1714.9375,
+        "width": 94,
+        "height": 34
+      },
+      "client_width": 92,
+      "client_height": 32,
+      "scroll_width": 92,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": null,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:185",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 0,
+      "rect": {
+        "x": 781,
+        "y": 1803.9375,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-noise",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 783,
+        "y": 1834.6875,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:187",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 0,
+      "rect": {
+        "x": 781,
+        "y": 1861.6875,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-scanline",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 783,
+        "y": 1892.4375,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:189",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 0,
+      "rect": {
+        "x": 781,
+        "y": 1920.4375,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-edge",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 783,
+        "y": 1951.1875,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:191",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 0,
+      "rect": {
+        "x": 781,
+        "y": 1978.1875,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-distortion",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 783,
+        "y": 2008.9375,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:193",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 0,
+      "rect": {
+        "x": 781,
+        "y": 1848.9375,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-outline",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 783,
+        "y": 1879.6875,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:195",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 0,
+      "rect": {
+        "x": 781,
+        "y": 1906.6875,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-shadow-x",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 783,
+        "y": 1937.4375,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:197",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 0,
+      "rect": {
+        "x": 781,
+        "y": 1964.4375,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-shadow-y",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 783,
+        "y": 1995.1875,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:199",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 0,
+      "rect": {
+        "x": 781,
+        "y": 2022.1875,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-shadow-blur",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 783,
+        "y": 2052.9375,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:201",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 0,
+      "rect": {
+        "x": 781,
+        "y": 2080.9375,
+        "width": 144.5,
+        "height": 60.75
+      },
+      "client_width": 145,
+      "client_height": 61,
+      "scroll_width": 145,
+      "scroll_height": 61,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-outline-color",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 7,
+      "rect": {
+        "x": 781,
+        "y": 2107.6875,
+        "width": 144.5,
+        "height": 34
+      },
+      "client_width": 143,
+      "client_height": 32,
+      "scroll_width": 143,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:203",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 0,
+      "rect": {
+        "x": 932.5,
+        "y": 2080.9375,
+        "width": 144.5,
+        "height": 60.75
+      },
+      "client_width": 145,
+      "client_height": 61,
+      "scroll_width": 145,
+      "scroll_height": 61,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-shadow-color",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 7,
+      "rect": {
+        "x": 932.5,
+        "y": 2107.6875,
+        "width": 144.5,
+        "height": 34
+      },
+      "client_width": 143,
+      "client_height": 32,
+      "scroll_width": 143,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:205",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 0,
+      "rect": {
+        "x": 781,
+        "y": 2162.6875,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-mask-angle",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 783,
+        "y": 2193.4375,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:207",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 0,
+      "rect": {
+        "x": 781,
+        "y": 2220.4375,
+        "width": 296,
+        "height": 48.75
+      },
+      "client_width": 296,
+      "client_height": 49,
+      "scroll_width": 298,
+      "scroll_height": 49,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-mask-strength",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 1,
+      "rect": {
+        "x": 783,
+        "y": 2251.1875,
+        "width": 296,
+        "height": 16
+      },
+      "client_width": 296,
+      "client_height": 16,
+      "scroll_width": 296,
+      "scroll_height": 16,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:209",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 0,
+      "rect": {
+        "x": 781,
+        "y": 2276.1875,
+        "width": 296,
+        "height": 31.875
+      },
+      "client_width": 296,
+      "client_height": 32,
+      "scroll_width": 296,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 11,
+        "line_height_px": 15.95,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "section:210",
+      "stable_id": false,
+      "tag": "section",
+      "protected": false,
+      "text_length": 79,
+      "rect": {
+        "x": 770,
+        "y": 1852.9375,
+        "width": 318,
+        "height": 331.9375
+      },
+      "client_width": 318,
+      "client_height": 331,
+      "scroll_width": 318,
+      "scroll_height": 331,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-effect-tools-title",
+      "stable_id": true,
+      "tag": "h3",
+      "protected": false,
+      "text_length": 5,
+      "rect": {
+        "x": 781,
+        "y": 1866.765625,
+        "width": 80,
+        "height": 17.59375
+      },
+      "client_width": 80,
+      "client_height": 18,
+      "scroll_width": 80,
+      "scroll_height": 19,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 17.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:212",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 781,
+        "y": 1894.1875,
+        "width": 296,
+        "height": 22.75
+      },
+      "client_width": 296,
+      "client_height": 23,
+      "scroll_width": 296,
+      "scroll_height": 23,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-preset-name",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 0,
+      "rect": {
+        "x": 781,
+        "y": 1920.9375,
+        "width": 198,
+        "height": 34
+      },
+      "client_width": 196,
+      "client_height": 32,
+      "scroll_width": 196,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-save-preset",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 985,
+        "y": 1920.9375,
+        "width": 92,
+        "height": 34
+      },
+      "client_width": 90,
+      "client_height": 32,
+      "scroll_width": 90,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:215",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 12,
+      "rect": {
+        "x": 781,
+        "y": 1962.9375,
+        "width": 296,
+        "height": 60.75
+      },
+      "client_width": 296,
+      "client_height": 61,
+      "scroll_width": 296,
+      "scroll_height": 61,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "grid",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-effect-preset",
+      "stable_id": true,
+      "tag": "select",
+      "protected": false,
+      "text_length": 6,
+      "rect": {
+        "x": 781,
+        "y": 1989.6875,
+        "width": 296,
+        "height": 34
+      },
+      "client_width": 294,
+      "client_height": 32,
+      "scroll_width": 294,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": null,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-apply-preset",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 781,
+        "y": 2031.6875,
+        "width": 94.65625,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-delete-preset",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 881.65625,
+        "y": 2031.6875,
+        "width": 94.671875,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-copy-effects",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 982.328125,
+        "y": 2031.6875,
+        "width": 94.65625,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-paste-effects",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 781,
+        "y": 2071.6875,
+        "width": 94.65625,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-format-brush",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 3,
+      "rect": {
+        "x": 881.65625,
+        "y": 2071.6875,
+        "width": 94.671875,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-clear-effects",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 6,
+      "rect": {
+        "x": 781,
+        "y": 2111.6875,
+        "width": 295.984375,
+        "height": 34
+      },
+      "client_width": 294,
+      "client_height": 32,
+      "scroll_width": 294,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-effect-clipboard",
+      "stable_id": true,
+      "tag": "p",
+      "protected": false,
+      "text_length": 6,
+      "rect": {
+        "x": 781,
+        "y": 2152.6875,
+        "width": 296,
+        "height": 18.1875
+      },
+      "client_width": 296,
+      "client_height": 18,
+      "scroll_width": 296,
+      "scroll_height": 18,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 18.2,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "section:224",
+      "stable_id": false,
+      "tag": "section",
+      "protected": false,
+      "text_length": 56,
+      "rect": {
+        "x": 770,
+        "y": 2184.875,
+        "width": 318,
+        "height": 115.4375
+      },
+      "client_width": 318,
+      "client_height": 114,
+      "scroll_width": 318,
+      "scroll_height": 114,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-asset-title",
+      "stable_id": true,
+      "tag": "h3",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 781,
+        "y": 2198.703125,
+        "width": 64,
+        "height": 17.59375
+      },
+      "client_width": 64,
+      "client_height": 18,
+      "scroll_width": 64,
+      "scroll_height": 19,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 17.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-asset-name",
+      "stable_id": true,
+      "tag": "p",
+      "protected": false,
+      "text_length": 30,
+      "rect": {
+        "x": 781,
+        "y": 2226.125,
+        "width": 296,
+        "height": 18.1875
+      },
+      "client_width": 296,
+      "client_height": 18,
+      "scroll_width": 296,
+      "scroll_height": 18,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 18.2,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-replace",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 6,
+      "rect": {
+        "x": 781,
+        "y": 2252.3125,
+        "width": 145,
+        "height": 34
+      },
+      "client_width": 143,
+      "client_height": 32,
+      "scroll_width": 143,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-restore-asset",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 5,
+      "rect": {
+        "x": 932,
+        "y": 2252.3125,
+        "width": 145,
+        "height": 34
+      },
+      "client_width": 143,
+      "client_height": 32,
+      "scroll_width": 143,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "section:229",
+      "stable_id": false,
+      "tag": "section",
+      "protected": false,
+      "text_length": 108,
+      "rect": {
+        "x": 770,
+        "y": 2300.3125,
+        "width": 318,
+        "height": 253.625
+      },
+      "client_width": 318,
+      "client_height": 253,
+      "scroll_width": 318,
+      "scroll_height": 253,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 28,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-tools-title",
+      "stable_id": true,
+      "tag": "h3",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 781,
+        "y": 2314.140625,
+        "width": 64,
+        "height": 17.59375
+      },
+      "client_width": 64,
+      "client_height": 18,
+      "scroll_width": 64,
+      "scroll_height": 19,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 16,
+        "line_height_px": 17.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:231",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 3,
+      "rect": {
+        "x": 916.703125,
+        "y": 2313.3125,
+        "width": 46.796875,
+        "height": 19.25
+      },
+      "client_width": 47,
+      "client_height": 19,
+      "scroll_width": 47,
+      "scroll_height": 19,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 11,
+        "line_height_px": 19.25,
+        "font_weight": "700",
+        "letter_spacing_px": 0.66,
+        "text_align": "start",
+        "display": "flex",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-snap",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 2,
+      "rect": {
+        "x": 920.703125,
+        "y": 2316.4375,
+        "width": 13,
+        "height": 13
+      },
+      "client_width": 13,
+      "client_height": 13,
+      "scroll_width": 13,
+      "scroll_height": 13,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 11,
+        "line_height_px": 19.25,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:233",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 2,
+      "rect": {
+        "x": 971.5,
+        "y": 2313.3125,
+        "width": 48.75,
+        "height": 19.25
+      },
+      "client_width": 49,
+      "client_height": 19,
+      "scroll_width": 49,
+      "scroll_height": 19,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 11,
+        "line_height_px": 19.25,
+        "font_weight": "700",
+        "letter_spacing_px": 0.66,
+        "text_align": "start",
+        "display": "flex",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-smart-guides",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 2,
+      "rect": {
+        "x": 975.5,
+        "y": 2316.4375,
+        "width": 13,
+        "height": 13
+      },
+      "client_width": 13,
+      "client_height": 13,
+      "scroll_width": 13,
+      "scroll_height": 13,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 11,
+        "line_height_px": 19.25,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "label:235",
+      "stable_id": false,
+      "tag": "label",
+      "protected": false,
+      "text_length": 2,
+      "rect": {
+        "x": 1028.25,
+        "y": 2313.3125,
+        "width": 48.75,
+        "height": 19.25
+      },
+      "client_width": 49,
+      "client_height": 19,
+      "scroll_width": 49,
+      "scroll_height": 19,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 11,
+        "line_height_px": 19.25,
+        "font_weight": "700",
+        "letter_spacing_px": 0.66,
+        "text_align": "start",
+        "display": "flex",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-show-rulers",
+      "stable_id": true,
+      "tag": "input",
+      "protected": false,
+      "text_length": 2,
+      "rect": {
+        "x": 1032.25,
+        "y": 2316.4375,
+        "width": 13,
+        "height": 13
+      },
+      "client_width": 13,
+      "client_height": 13,
+      "scroll_width": 13,
+      "scroll_height": 13,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 11,
+        "line_height_px": 19.25,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-undo",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 2,
+      "rect": {
+        "x": 781,
+        "y": 2341.5625,
+        "width": 94.65625,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-redo",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 2,
+      "rect": {
+        "x": 881.65625,
+        "y": 2341.5625,
+        "width": 94.671875,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-reset",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 982.328125,
+        "y": 2341.5625,
+        "width": 94.65625,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-add-guide-x",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 6,
+      "rect": {
+        "x": 781,
+        "y": 2381.5625,
+        "width": 94.65625,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-add-guide-y",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 6,
+      "rect": {
+        "x": 881.65625,
+        "y": 2381.5625,
+        "width": 94.671875,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-clear-guides",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 5,
+      "rect": {
+        "x": 982.328125,
+        "y": 2381.5625,
+        "width": 94.65625,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-copy-css",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 6,
+      "rect": {
+        "x": 781,
+        "y": 2421.5625,
+        "width": 94.65625,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-export-png",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 6,
+      "rect": {
+        "x": 881.65625,
+        "y": 2421.5625,
+        "width": 94.671875,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-export",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 7,
+      "rect": {
+        "x": 982.328125,
+        "y": 2421.5625,
+        "width": 94.65625,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-import",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 7,
+      "rect": {
+        "x": 781,
+        "y": 2461.5625,
+        "width": 94.65625,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layout-lab-reset-all",
+      "stable_id": true,
+      "tag": "button",
+      "protected": false,
+      "text_length": 4,
+      "rect": {
+        "x": 881.65625,
+        "y": 2461.5625,
+        "width": 94.671875,
+        "height": 34
+      },
+      "client_width": 93,
+      "client_height": 32,
+      "scroll_width": 93,
+      "scroll_height": 32,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 15.6,
+        "font_weight": "700",
+        "letter_spacing_px": 0,
+        "text_align": "center",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "p:248",
+      "stable_id": false,
+      "tag": "p",
+      "protected": false,
+      "text_length": 26,
+      "rect": {
+        "x": 781,
+        "y": 2502.5625,
+        "width": 296,
+        "height": 36.375
+      },
+      "client_width": 296,
+      "client_height": 36,
+      "scroll_width": 296,
+      "scroll_height": 36,
+      "styles": {
+        "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        "font_size_px": 13,
+        "line_height_px": 18.2,
+        "font_weight": "400",
+        "letter_spacing_px": 0,
+        "text_align": "start",
+        "display": "block",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "layoutlab-status-bar",
+      "stable_id": true,
+      "tag": "footer",
+      "protected": true,
+      "text_length": 24,
+      "rect": {
+        "x": 770,
+        "y": 628.5,
+        "width": 318,
+        "height": 59.5
+      },
+      "client_width": 318,
+      "client_height": 60,
+      "scroll_width": 318,
+      "scroll_height": 60,
+      "styles": {
+        "font_family": "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+        "font_size_px": 13,
+        "line_height_px": 22.75,
+        "font_weight": "400",
+        "letter_spacing_px": 0.26,
+        "text_align": "start",
+        "display": "flex",
+        "visibility": "visible"
+      }
+    }
+  ],
+  "collector": {
+    "profile": "visual-measurement-mvp-v1",
+    "selector": "[data-visual-measure],[data-visual-id],[data-protected],h1,h2,h3,h4,p,li,a,button,input,textarea,select,label,header,nav,main,section,article,aside,footer",
+    "candidate_count": 300,
+    "captured_count": 249,
+    "truncated": false
+  }
+}

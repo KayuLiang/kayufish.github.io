@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Preference Tracker"
+  short_description: "Count retained user changes and propose contract updates"
+  default_prompt: "Use $visual-preference-tracker to record my retained visual changes and suggest, but never apply, evidence-backed contract updates."

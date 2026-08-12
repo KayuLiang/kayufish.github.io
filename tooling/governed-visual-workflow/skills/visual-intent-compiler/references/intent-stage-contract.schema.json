@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.codex/intent-stage-contract.schema.json",
+  "x-semantic-validation": { "required": true, "validator": "visual-intent-compiler/scripts/validate_contract_integrity.py", "stage": "intent_sufficiency" },
+  "title": "Visual Intent Stage Contract",
+  "description": "Stage profile for visual-intent-compiler. It narrows the canonical Visual Product Contract to combined intent discovery, quantified reusable style-memory compilation, and intent-ready handoff.",
+  "allOf": [
+    {
+      "$ref": "./visual-product-contract.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "lifecycle": {
+          "properties": {
+            "stage": {
+              "enum": ["draft", "clarifying", "intent_ready", "superseded"]
+            }
+          }
+        },
+        "visual_contract": {
+          "type": "null"
+        },
+        "implementation_contract": {
+          "type": "null"
+        },
+        "workflow_gates": {
+          "properties": {
+            "reference_review_a": {
+              "properties": {
+                "status": { "const": "PENDING" }
+              }
+            },
+            "user_reference_approval": {
+              "properties": {
+                "status": { "const": "PENDING" }
+              }
+            },
+            "implementation_review_b": {
+              "properties": {
+                "status": { "const": "PENDING" }
+              }
+            },
+            "user_final_approval": {
+              "properties": {
+                "status": { "const": "PENDING" }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lifecycle": {
+            "properties": {
+              "stage": { "const": "intent_ready" }
+            },
+            "required": ["stage"]
+          }
+        },
+        "required": ["lifecycle"]
+      },
+      "then": {
+        "properties": {
+          "intent_contract": {
+            "required": ["governance_profile", "governance_minimum_profile", "governance_factors"],
+            "properties": {
+              "governance_profile": {
+                "properties": {
+                  "value": { "enum": ["lite", "standard", "strict"] },
+                  "status": { "const": "confirmed" },
+                  "locked": { "const": true }
+                }
+              },
+              "governance_minimum_profile": {
+                "properties": {
+                  "value": { "enum": ["lite", "standard", "strict"] },
+                  "status": { "const": "confirmed" },
+                  "locked": { "const": true }
+                }
+              },
+              "governance_factors": { "minItems": 1 },
+              "delivery": {
+                "required": ["completion_route"],
+                "properties": {
+                  "completion_route": {
+                    "properties": {
+                      "value": { "enum": ["static_artifact", "frontend_implementation", "other_implementation"] },
+                      "status": { "const": "confirmed" },
+                      "locked": { "const": true }
+                    }
+                  }
+                }
+              },
+              "sufficiency_gate": {
+                "properties": {
+                  "ready": { "const": true },
+                  "blocking_decision_ids": { "maxItems": 0 }
+                }
+              }
+            }
+          },
+          "style_memory": {
+            "allOf": [
+              { "$ref": "./visual-product-contract.schema.json#/$defs/styleMemory" },
+              {
+                "properties": {
+                  "status": { "const": "confirmed" },
+                  "derived_from_intent_version": { "minLength": 1 },
+                  "quantitative_metrics": {
+                    "items": {
+                      "properties": { "status": { "const": "confirmed" } }
+                    }
+                  },
+                  "semantic_traits": {
+                    "items": {
+                      "properties": { "status": { "const": "confirmed" } }
+                    }
+                  },
+                  "unsupported_claims": {
+                    "not": {
+                      "contains": {
+                        "type": "object",
+                        "properties": {
+                          "blocking": { "const": true },
+                          "status": { "const": "unsupported" }
+                        },
+                        "required": ["blocking", "status"]
+                      }
+                    }
+                  },
+                  "storage": {
+                    "properties": {
+                      "persisted": { "const": true },
+                      "sync_status": { "const": "current" }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "workflow_gates": {
+            "properties": {
+              "intent_sufficiency": {
+                "properties": {
+                  "status": { "const": "PASS" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

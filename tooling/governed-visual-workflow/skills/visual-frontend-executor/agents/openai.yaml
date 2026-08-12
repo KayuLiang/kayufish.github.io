@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Frontend Executor + Gate B"
+  short_description: "Build efficiently and run evidence-bound Gate B"
+  default_prompt: "Use $visual-frontend-executor to implement this approved visual contract with a single evidence matrix, parallel verification, and a concise Gate B handoff."

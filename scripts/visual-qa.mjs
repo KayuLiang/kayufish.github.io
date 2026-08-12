@@ -213,7 +213,28 @@ try {
 
   await cdp.evaluate(`(() => { try { localStorage.setItem('kayu-theme','light'); } catch {} document.documentElement.dataset.theme='light'; document.querySelector('.bio-section')?.scrollIntoView(); })()`);
   await pause(850);
-  results.bioVisual = await cdp.evaluate(`(() => { const el = document.querySelector('.about-composite__stage'); const section = document.querySelector('.bio-section'); if (!el || !section) return { missing: true, url: location.href }; return { scrollY, sectionTop: Math.round(section.getBoundingClientRect().top), stageTop: Math.round(el.getBoundingClientRect().top), visible: el.dataset.visible, opacity: getComputedStyle(el).opacity, frontLoaded: document.querySelector('.about-art__front img')?.complete, sideLoaded: document.querySelector('.about-art__sketch img')?.complete, topicCount: document.querySelectorAll('.about-topic').length }; })()`);
+  results.bioVisual = await cdp.evaluate(`(() => {
+    const stage = document.querySelector('.profile-stage');
+    const section = document.querySelector('.bio-section');
+    const copy = document.querySelector('.profile-copy');
+    const fronts = [...document.querySelectorAll('.profile-front-stack .profile-layer')];
+    if (!stage || !section || !copy) return { missing: true, url: location.href };
+    const stageBox = stage.getBoundingClientRect();
+    const copyBox = copy.getBoundingClientRect();
+    return {
+      scrollY,
+      sectionTop: Math.round(section.getBoundingClientRect().top),
+      stageHeight: Math.round(stageBox.height),
+      copyLeftPercent: Math.round(((copyBox.left - stageBox.left) / stageBox.width) * 100),
+      copyRightPercent: Math.round(((copyBox.right - stageBox.left) / stageBox.width) * 100),
+      registeredLayerSizes: fronts.map((el) => ({ width: Math.round(el.getBoundingClientRect().width), height: Math.round(el.getBoundingClientRect().height) })),
+      frontLayersLoaded: fronts.every((el) => el.querySelector('img')?.complete),
+      sideLoaded: document.querySelector('.profile-character--side img')?.complete,
+      rearLoaded: document.querySelector('.profile-character--rear img')?.complete,
+      topicCount: document.querySelectorAll('.profile-column').length,
+      decorativeIconCount: document.querySelectorAll('.profile-icon').length,
+    };
+  })()`);
   await cdp.screenshot('home-bio-1440.png');
   await cdp.evaluate(`scrollBy(0, Math.round(innerHeight * .52))`);
   await pause(500);
@@ -274,7 +295,7 @@ try {
     return { width: innerWidth, scrollWidth: document.documentElement.scrollWidth, overflow: document.documentElement.scrollWidth > innerWidth, navLeft: Math.round(nav.getBoundingClientRect().left), navHeight: Math.round(nav.getBoundingClientRect().height), targets };
   })()`);
   await cdp.screenshot('home-375.png');
-  await cdp.evaluate(`document.querySelector('.about-art')?.scrollIntoView({ block: 'start' })`);
+  await cdp.evaluate(`document.querySelector('#about-kayu')?.scrollIntoView({ block: 'start' })`);
   await pause(550);
   await cdp.screenshot('home-turnaround-375.png');
   await cdp.evaluate(`document.querySelector('#contact')?.scrollIntoView({ block: 'start' })`);

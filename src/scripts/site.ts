@@ -92,6 +92,8 @@ if (homeMain && homeScenes.length) {
   let wheelFrame = 0;
   let wheelBlockedUntil = 0;
   let scrollTimer = 0;
+  const profileScene = homeScenes[1] ?? null;
+  let profileEntryTimer = 0;
 
   type WheelGesture = {
     from: number;
@@ -106,6 +108,38 @@ if (homeMain && homeScenes.length) {
   let wheelGesture: WheelGesture | null = null;
 
   const wait = (duration: number) => new Promise((resolve) => window.setTimeout(resolve, duration));
+
+  const resetProfileEntry = () => {
+    window.clearTimeout(profileEntryTimer);
+    profileScene?.classList.remove('is-profile-entering', 'is-profile-entered');
+  };
+
+  const playProfileEntry = (immediate = false) => {
+    if (!profileScene) return;
+    window.clearTimeout(profileEntryTimer);
+    profileScene.classList.remove('is-profile-entering', 'is-profile-entered');
+    if (immediate || reducedMotion.matches) {
+      profileScene.classList.add('is-profile-entered');
+      return;
+    }
+    void profileScene.offsetWidth;
+    profileScene.classList.add('is-profile-entering');
+    profileEntryTimer = window.setTimeout(() => {
+      profileScene.classList.remove('is-profile-entering');
+      profileScene.classList.add('is-profile-entered');
+    }, 1900);
+  };
+
+  const syncPersistentJuice = () => {
+    if (!transitionLayer) return;
+    const shouldPersist = activeScene === 1;
+    transitionLayer.classList.toggle('is-profile-background', shouldPersist);
+    if (!shouldPersist) return;
+    transitionLayer.dataset.variant = 'juice';
+    transitionLayer.dataset.direction = 'forward';
+    transitionLayer.style.transition = 'none';
+    transitionLayer.style.transform = 'translateY(0)';
+  };
 
   const setActiveScene = (index: number, updateHash = true) => {
     activeScene = Math.max(0, Math.min(homeScenes.length - 1, index));
@@ -139,18 +173,20 @@ if (homeMain && homeScenes.length) {
 
   const resetTransitionLayer = () => {
     if (!transitionLayer) return;
-    transitionLayer.classList.remove('is-running', 'is-interactive');
+    transitionLayer.classList.remove('is-running', 'is-interactive', 'is-profile-background');
     transitionLayer.style.removeProperty('transition');
     transitionLayer.style.removeProperty('transform');
     transitionLayer.style.removeProperty('--scene-drag-progress');
     transitionLayer.removeAttribute('data-drag-progress');
     transitionLayer.removeAttribute('data-variant');
     transitionLayer.removeAttribute('data-direction');
+    syncPersistentJuice();
   };
 
   const finishTransition = (from: number, to: number) => {
     homeScenes[from]?.classList.remove('is-scene-leaving');
     homeScenes[to]?.classList.remove('is-scene-entering');
+    if (from === 1 && to !== 1) resetProfileEntry();
     resetTransitionLayer();
     homeMain.removeAttribute('data-transitioning');
     transitionLocked = false;
@@ -161,9 +197,13 @@ if (homeMain && homeScenes.length) {
   const applyWheelProgress = (gesture: WheelGesture, progress: number) => {
     if (!transitionLayer) return;
     const clamped = Math.max(0, Math.min(1, progress));
-    const offset = gesture.direction === 'forward'
-      ? (1 - clamped) * 100
-      : (-1 + clamped) * 100;
+    const offset = gesture.variant === 'juice'
+      ? gesture.from === 1
+        ? clamped * 108
+        : (1 - clamped) * 108
+      : gesture.direction === 'forward'
+        ? (1 - clamped) * 100
+        : (-1 + clamped) * 100;
     transitionLayer.style.setProperty('--scene-drag-progress', clamped.toFixed(4));
     transitionLayer.style.transform = `translateY(${offset.toFixed(3)}%)`;
     transitionLayer.dataset.dragProgress = clamped.toFixed(3);
@@ -211,16 +251,28 @@ if (homeMain && homeScenes.length) {
       return;
     }
 
-    if (transitionLayer && !reducedMotion.matches) {
-      transitionLayer.style.transition = 'transform 250ms cubic-bezier(.16,.84,.24,1)';
-      applyWheelProgress(gesture, 1);
-      await wait(250);
+    const enteringProfile = gesture.variant === 'juice' && gesture.to === 1;
+    if (enteringProfile) {
+      jumpToScene(gesture.to);
+      setActiveScene(gesture.to);
+      playProfileEntry();
+      transitionLayer?.classList.add('is-profile-background');
     }
 
-    jumpToScene(gesture.to);
-    setActiveScene(gesture.to);
-
+    const settleDuration = enteringProfile ? 560 : 250;
     if (transitionLayer && !reducedMotion.matches) {
+      transitionLayer.style.transition = `transform ${settleDuration}ms cubic-bezier(.16,.84,.24,1)`;
+      applyWheelProgress(gesture, 1);
+      await wait(settleDuration);
+    }
+
+    if (!enteringProfile) {
+      jumpToScene(gesture.to);
+      setActiveScene(gesture.to);
+      if (gesture.to === 1) playProfileEntry();
+    }
+
+    if (gesture.variant === 'layer' && transitionLayer && !reducedMotion.matches) {
       transitionLayer.style.transition = 'transform 400ms cubic-bezier(.7,0,.2,1)';
       transitionLayer.style.transform = gesture.direction === 'forward'
         ? 'translateY(-108%)'
@@ -255,6 +307,7 @@ if (homeMain && homeScenes.length) {
     homeScenes[gesture.to]?.classList.add('is-scene-entering');
 
     if (transitionLayer) {
+      transitionLayer.classList.remove('is-profile-background');
       transitionLayer.dataset.variant = gesture.variant;
       transitionLayer.dataset.direction = gesture.direction;
       transitionLayer.classList.add('is-interactive');
@@ -279,24 +332,40 @@ if (homeMain && homeScenes.length) {
     if (reducedMotion.matches || !transitionLayer) {
       jumpToScene(nextScene);
       setActiveScene(nextScene);
+      if (nextScene === 1) playProfileEntry(true);
       finishTransition(from, nextScene);
       return;
     }
 
+    transitionLayer.classList.remove('is-profile-background');
     transitionLayer.dataset.variant = isJuiceTransition ? 'juice' : 'layer';
     transitionLayer.dataset.direction = direction;
     transitionLayer.classList.add('is-running');
 
-    const midpoint = isJuiceTransition ? 520 : 360;
-    const total = isJuiceTransition ? 1080 : 760;
-    await wait(midpoint);
-    jumpToScene(nextScene);
-    setActiveScene(nextScene);
-    await wait(total - midpoint);
+    const enteringProfile = isJuiceTransition && nextScene === 1;
+    const leavingProfile = isJuiceTransition && from === 1;
+    if (enteringProfile) {
+      await wait(540);
+      jumpToScene(nextScene);
+      setActiveScene(nextScene);
+      transitionLayer.classList.add('is-profile-background');
+      playProfileEntry();
+      await wait(540);
+    } else if (leavingProfile) {
+      await wait(1080);
+      jumpToScene(nextScene);
+      setActiveScene(nextScene);
+    } else {
+      await wait(360);
+      jumpToScene(nextScene);
+      setActiveScene(nextScene);
+      await wait(400);
+    }
     finishTransition(from, nextScene);
   };
 
   homeMain.addEventListener('wheel', (event) => {
+    if (root.dataset.layoutMode === 'edit') return;
     if (document.querySelector('dialog[open]') || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
     event.preventDefault();
     if (performance.now() < wheelBlockedUntil) return;
@@ -324,6 +393,7 @@ if (homeMain && homeScenes.length) {
   }, { passive: false });
 
   window.addEventListener('keydown', (event) => {
+    if (root.dataset.layoutMode === 'edit') return;
     if (document.querySelector('dialog[open]')) return;
     const target = event.target as HTMLElement | null;
     if (target?.matches('input, textarea, select, button, [contenteditable="true"]')) return;
@@ -338,6 +408,10 @@ if (homeMain && homeScenes.length) {
 
   sceneLinks.forEach((link) => {
     link.addEventListener('click', (event) => {
+      if (root.dataset.layoutMode === 'edit') {
+        event.preventDefault();
+        return;
+      }
       const target = Number(link.dataset.sceneTarget);
       if (!Number.isFinite(target)) return;
       event.preventDefault();
@@ -361,4 +435,7 @@ if (homeMain && homeScenes.length) {
   const initialIndex = Math.max(0, homeScenes.findIndex((scene) => scene.id === initialHash));
   jumpToScene(initialIndex);
   setActiveScene(initialIndex, false);
+  syncPersistentJuice();
+  if (initialIndex === 1) window.requestAnimationFrame(() => playProfileEntry());
+  else resetProfileEntry();
 }

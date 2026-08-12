@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.codex/p4-advisory-library.schema.json",
+  "title": "P4 Advisory Library",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["library_version", "updated_at", "policy", "sources", "advisories"],
+  "properties": {
+    "library_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["priority", "default_activation", "maximum_active_rules", "style_payload_forbidden", "promotion_requires_user_confirmation", "p4_alone_cannot_fail_gate"],
+      "properties": {
+        "priority": { "const": "p4" },
+        "default_activation": { "const": "explicit_selection_only" },
+        "maximum_active_rules": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "style_payload_forbidden": { "const": true },
+        "promotion_requires_user_confirmation": { "const": true },
+        "p4_alone_cannot_fail_gate": { "const": true }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "organization", "locator", "source_class", "verified_at"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^p4-source-[a-z0-9-]+$" },
+          "title": { "type": "string", "minLength": 1 },
+          "organization": { "type": "string", "minLength": 1 },
+          "locator": { "type": "string", "minLength": 1 },
+          "source_class": { "type": "string", "enum": ["official_platform_guidance", "internal_skill_evidence", "verified_design_system", "user_supplied_reference"] },
+          "verified_at": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "advisories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "domain", "statement", "rationale", "applies_when", "avoid_when", "test_method", "source_ids", "eligibility", "style_payload_forbidden", "promotion_requires_user_confirmation"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^P4-[A-Z]+-[0-9]{2}$" },
+          "domain": { "type": "string", "enum": ["purpose", "information_architecture", "composition", "typography", "color", "material", "imagery", "motion", "responsive", "content", "interaction", "iteration", "provenance"] },
+          "statement": { "type": "string", "minLength": 1 },
+          "rationale": { "type": "string", "minLength": 1 },
+          "applies_when": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "avoid_when": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "test_method": { "type": "string", "enum": ["visual", "semantic", "interaction", "automated", "provenance", "manual"] },
+          "source_ids": { "type": "array", "items": { "type": "string", "pattern": "^p4-source-[a-z0-9-]+$" }, "minItems": 1, "uniqueItems": true },
+          "eligibility": { "type": "string", "enum": ["eligible", "manual_only", "deprecated"] },
+          "style_payload_forbidden": { "const": true },
+          "promotion_requires_user_confirmation": { "const": true }
+        }
+      }
+    }
+  }
+}

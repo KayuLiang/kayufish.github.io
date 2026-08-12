@@ -1,0 +1,125 @@
+{
+  "status": "VISUAL_MEASUREMENT_READY",
+  "schema_version": "visual-measurement-1.0.0",
+  "measurement_profile": "visual-measurement-mvp-v1",
+  "kind": "bitmap",
+  "source_artifacts": [
+    {
+      "locator": "E:\\Website\\qa\\governed-visual\\current-layoutlab.png",
+      "content_digest": "sha256:114a60a82b813177d58e066458b0e24c0816d884f2af4d740d95f6a01dcb70a1"
+    }
+  ],
+  "metrics": {
+    "canvas": {
+      "width_px": 1280,
+      "height_px": 720,
+      "aspect_ratio": 1.777778,
+      "working_width_px": 512,
+      "working_height_px": 288
+    },
+    "transparency_share": 0.0,
+    "matte_rgb": [
+      255,
+      255,
+      255
+    ],
+    "border_background_rgb": [
+      212,
+      228,
+      228
+    ],
+    "background_tolerance_rgb_euclidean": 24.0,
+    "background_like_share": 0.3043,
+    "occupied_proxy_share": 0.6957,
+    "occupied_proxy_bbox_normalized": {
+      "x_min": 0.0059,
+      "y_min": 0.0104,
+      "x_max": 0.9941,
+      "y_max": 1.0
+    },
+    "edge_clearance_normalized": {
+      "left": 0.0059,
+      "right": 0.0059,
+      "top": 0.0104,
+      "bottom": 0.0
+    },
+    "quantized_color_distribution": [
+      {
+        "hex": "#dce5e5",
+        "share": 0.2032
+      },
+      {
+        "hex": "#fbf7f2",
+        "share": 0.1942
+      },
+      {
+        "hex": "#fffaf4",
+        "share": 0.1414
+      },
+      {
+        "hex": "#333c42",
+        "share": 0.1216
+      },
+      {
+        "hex": "#d6e2e3",
+        "share": 0.1073
+      },
+      {
+        "hex": "#b4bcbd",
+        "share": 0.0941
+      },
+      {
+        "hex": "#fffdfa",
+        "share": 0.0737
+      },
+      {
+        "hex": "#edf1ef",
+        "share": 0.0646
+      }
+    ],
+    "luminance": {
+      "p05": 0.1434,
+      "median": 0.8981,
+      "p95": 0.9955,
+      "p95_minus_p05": 0.8521
+    },
+    "mean_rgb_chroma": 0.0564
+  },
+  "compact_summary": {
+    "canvas": "1280x720",
+    "background_like_share": 0.3043,
+    "occupied_proxy_share": 0.6957,
+    "edge_clearance_normalized": {
+      "left": 0.0059,
+      "right": 0.0059,
+      "top": 0.0104,
+      "bottom": 0.0
+    },
+    "top_colors": [
+      {
+        "hex": "#dce5e5",
+        "share": 0.2032
+      },
+      {
+        "hex": "#fbf7f2",
+        "share": 0.1942
+      },
+      {
+        "hex": "#fffaf4",
+        "share": 0.1414
+      },
+      {
+        "hex": "#333c42",
+        "share": 0.1216
+      }
+    ],
+    "luminance_span_p05_p95": 0.8521
+  },
+  "limitations": [
+    "background_like_share is a border-color similarity proxy, not semantic negative space",
+    "occupied_proxy is color distance, not object or salience segmentation",
+    "no OCR, typography recognition, focus-quality, or semantic hierarchy measurement",
+    "analysis uses a downsampled working image capped at 512px"
+  ],
+  "measurement_digest": "sha256:6234a2f0e602a18b435973587dc32a7a6738f1f1e53a59d842fa6c6acc0846eb"
+}

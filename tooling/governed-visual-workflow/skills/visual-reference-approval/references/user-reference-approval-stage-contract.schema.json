@@ -1,0 +1,514 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.codex/user-reference-approval-stage-contract.schema.json",
+  "x-semantic-validation": { "required": true, "validator": "visual-intent-compiler/scripts/validate_contract_integrity.py", "stage": "user_reference_approval" },
+  "title": "User Visual Reference Approval Stage Contract",
+  "description": "Stage profile for appending an immutable version-diff decision card, presenting a reviewed candidate, and binding an explicit user decision to that exact card while keeping later gates untouched.",
+  "allOf": [
+    {
+      "$ref": "https://local.codex/visual-product-contract.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "lifecycle": {
+          "properties": {
+            "stage": { "enum": ["reference_review", "reference_approved"] }
+          }
+        },
+        "intent_contract": {
+          "required": ["delivery", "governance_profile", "governance_minimum_profile", "governance_factors"],
+          "properties": {
+            "governance_profile": {
+              "properties": {
+                "value": { "enum": ["standard", "strict"] },
+                "status": { "const": "confirmed" },
+                "locked": { "const": true }
+              }
+            },
+            "delivery": {
+              "required": ["completion_route"],
+              "properties": {
+                "completion_route": {
+                  "properties": {
+                    "value": { "const": "frontend_implementation" },
+                    "status": { "const": "confirmed" },
+                    "locked": { "const": true }
+                  }
+                }
+              }
+            },
+            "sufficiency_gate": {
+              "properties": {
+                "ready": { "const": true },
+                "blocking_decision_ids": { "maxItems": 0 }
+              }
+            }
+          }
+        },
+        "style_memory": {
+          "allOf": [
+            { "$ref": "https://local.codex/visual-product-contract.schema.json#/$defs/styleMemory" },
+            {
+              "properties": {
+                "status": { "const": "confirmed" },
+                "storage": {
+                  "properties": {
+                    "persisted": { "const": true },
+                    "sync_status": { "const": "current" }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "visual_contract": {
+          "allOf": [
+            { "$ref": "https://local.codex/visual-product-contract.schema.json#/$defs/visualContract" },
+            {
+              "required": ["generation_evidence"],
+              "properties": {
+                "generation_evidence": {
+                  "properties": {
+                    "candidate_status": { "enum": ["REVIEWED_PASS", "REVIEWED_WITH_NOTES"] }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "implementation_contract": { "type": "null" },
+        "approval_presentations": {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "gate_id": { "const": "user_reference_approval" },
+              "subject_type": { "const": "visual_reference" },
+              "confirmation_token": { "pattern": "^REF-[A-Z0-9]{6}$" },
+              "presentation_digest": { "type": "string" }
+            },
+            "required": ["gate_id", "subject_type", "confirmation_token", "presentation_digest"]
+          },
+          "minContains": 1
+        },
+        "workflow_gates": {
+          "properties": {
+            "intent_sufficiency": {
+              "properties": {
+                "status": { "const": "PASS" },
+                "blocking_issue_ids": { "maxItems": 0 }
+              }
+            },
+            "reference_review_a": {
+              "properties": {
+                "status": { "enum": ["PASS", "PASS_WITH_NOTES"] },
+                "blocking_issue_ids": { "maxItems": 0 }
+              }
+            },
+            "user_reference_approval": {
+              "properties": {
+                "status": { "enum": ["PENDING", "PASS", "PASS_WITH_NOTES", "FAIL"] }
+              }
+            },
+            "implementation_review_b": {
+              "properties": { "status": { "const": "PENDING" } }
+            },
+            "user_final_approval": {
+              "properties": { "status": { "const": "PENDING" } }
+            }
+          }
+        },
+        "review_history": {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "reviewer_kind": { "const": "reference_reviewer_a" },
+              "result": { "enum": ["PASS", "PASS_WITH_NOTES"] },
+              "evidence_ids": { "minItems": 1 }
+            },
+            "required": ["reviewer_kind", "result", "evidence_ids"]
+          },
+          "minContains": 1
+        }
+      },
+      "required": ["lifecycle", "intent_contract", "style_memory", "visual_contract", "implementation_contract", "approval_presentations", "workflow_gates", "review_history"]
+    },
+    {
+      "if": {
+        "properties": {
+          "workflow_gates": {
+            "properties": {
+              "reference_review_a": {
+                "properties": { "status": { "const": "PASS" } },
+                "required": ["status"]
+              }
+            },
+            "required": ["reference_review_a"]
+          }
+        },
+        "required": ["workflow_gates"]
+      },
+      "then": {
+        "properties": {
+          "visual_contract": {
+            "properties": {
+              "generation_evidence": {
+                "properties": { "candidate_status": { "const": "REVIEWED_PASS" } }
+              }
+            }
+          },
+          "review_history": {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "reviewer_kind": { "const": "reference_reviewer_a" },
+                "result": { "const": "PASS" },
+                "issues": { "maxItems": 0 }
+              },
+              "required": ["reviewer_kind", "result", "issues"]
+            },
+            "minContains": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "workflow_gates": {
+            "properties": {
+              "reference_review_a": {
+                "properties": { "status": { "const": "PASS_WITH_NOTES" } },
+                "required": ["status"]
+              }
+            },
+            "required": ["reference_review_a"]
+          }
+        },
+        "required": ["workflow_gates"]
+      },
+      "then": {
+        "properties": {
+          "visual_contract": {
+            "properties": {
+              "generation_evidence": {
+                "properties": { "candidate_status": { "const": "REVIEWED_WITH_NOTES" } }
+              }
+            }
+          },
+          "review_history": {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "reviewer_kind": { "const": "reference_reviewer_a" },
+                "result": { "const": "PASS_WITH_NOTES" },
+                "issues": {
+                  "minItems": 1,
+                  "items": {
+                    "properties": { "severity": { "enum": ["minor", "advisory"] } }
+                  }
+                }
+              },
+              "required": ["reviewer_kind", "result", "issues"]
+            },
+            "minContains": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "workflow_gates": {
+            "properties": {
+              "user_reference_approval": {
+                "properties": { "status": { "const": "PENDING" } },
+                "required": ["status"]
+              }
+            },
+            "required": ["user_reference_approval"]
+          }
+        },
+        "required": ["workflow_gates"]
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "properties": { "stage": { "const": "reference_review" } }
+          },
+          "workflow_gates": {
+            "properties": {
+              "user_reference_approval": {
+                "properties": {
+                  "actor": { "type": "null" },
+                  "checked_at": { "type": "null" },
+                  "evidence_ids": { "maxItems": 0 },
+                  "blocking_issue_ids": { "maxItems": 0 }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "workflow_gates": {
+            "properties": {
+              "user_reference_approval": {
+                "properties": { "status": { "const": "PASS" } },
+                "required": ["status"]
+              }
+            },
+            "required": ["user_reference_approval"]
+          }
+        },
+        "required": ["workflow_gates"]
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "properties": { "stage": { "const": "reference_approved" } }
+          },
+          "workflow_gates": {
+            "properties": {
+              "user_reference_approval": {
+                "properties": {
+                  "actor": { "type": "string", "minLength": 1 },
+                  "checked_at": { "type": "string" },
+                  "evidence_ids": { "minItems": 2 },
+                  "blocking_issue_ids": { "maxItems": 0 }
+                }
+              }
+            }
+          },
+          "sources": {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "kind": { "const": "user_statement" },
+                "authority": { "const": "user" },
+                "observations": { "minItems": 1 }
+              },
+              "required": ["kind", "authority", "observations"]
+            },
+            "minContains": 1
+          },
+          "review_history": {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "reviewer_kind": { "const": "user_review" },
+                "result": { "const": "PASS" },
+                "evidence_ids": { "minItems": 2 },
+                "issues": { "maxItems": 0 }
+              },
+              "required": ["reviewer_kind", "result", "evidence_ids", "issues"]
+            },
+            "minContains": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "workflow_gates": {
+            "properties": {
+              "user_reference_approval": {
+                "properties": { "status": { "const": "PASS_WITH_NOTES" } },
+                "required": ["status"]
+              }
+            },
+            "required": ["user_reference_approval"]
+          }
+        },
+        "required": ["workflow_gates"]
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "properties": { "stage": { "const": "reference_approved" } }
+          },
+          "workflow_gates": {
+            "properties": {
+              "user_reference_approval": {
+                "properties": {
+                  "actor": { "type": "string", "minLength": 1 },
+                  "checked_at": { "type": "string" },
+                  "evidence_ids": { "minItems": 2 },
+                  "blocking_issue_ids": { "maxItems": 0 }
+                }
+              }
+            }
+          },
+          "sources": {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "kind": { "const": "user_statement" },
+                "authority": { "const": "user" },
+                "observations": { "minItems": 1 }
+              },
+              "required": ["kind", "authority", "observations"]
+            },
+            "minContains": 1
+          },
+          "review_history": {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "reviewer_kind": { "const": "user_review" },
+                "result": { "const": "PASS_WITH_NOTES" },
+                "evidence_ids": { "minItems": 2 },
+                "issues": {
+                  "minItems": 1,
+                  "items": {
+                    "properties": { "severity": { "enum": ["minor", "advisory"] } }
+                  }
+                }
+              },
+              "required": ["reviewer_kind", "result", "evidence_ids", "issues"]
+            },
+            "minContains": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "workflow_gates": {
+            "properties": {
+              "user_reference_approval": {
+                "properties": { "status": { "const": "FAIL" } },
+                "required": ["status"]
+              }
+            },
+            "required": ["user_reference_approval"]
+          }
+        },
+        "required": ["workflow_gates"]
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "properties": { "stage": { "const": "reference_review" } }
+          },
+          "workflow_gates": {
+            "properties": {
+              "user_reference_approval": {
+                "properties": {
+                  "actor": { "type": "string", "minLength": 1 },
+                  "checked_at": { "type": "string" },
+                  "evidence_ids": { "minItems": 2 },
+                  "blocking_issue_ids": { "minItems": 1 }
+                }
+              }
+            }
+          },
+          "sources": {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "kind": { "const": "user_statement" },
+                "authority": { "const": "user" },
+                "observations": { "minItems": 1 }
+              },
+              "required": ["kind", "authority", "observations"]
+            },
+            "minContains": 1
+          },
+          "review_history": {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "reviewer_kind": { "const": "user_review" },
+                "result": { "const": "FAIL" },
+                "evidence_ids": { "minItems": 2 },
+                "issues": {
+                  "contains": {
+                    "type": "object",
+                    "properties": {
+                      "severity": { "enum": ["blocking", "major"] },
+                      "status": { "const": "open" }
+                    },
+                    "required": ["severity", "status"]
+                  },
+                  "minContains": 1
+                }
+              },
+              "required": ["reviewer_kind", "result", "evidence_ids", "issues"]
+            },
+            "minContains": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "workflow_gates": {
+            "properties": {
+              "user_reference_approval": {
+                "properties": { "status": { "enum": ["PASS", "PASS_WITH_NOTES", "FAIL"] } },
+                "required": ["status"]
+              }
+            },
+            "required": ["user_reference_approval"]
+          }
+        },
+        "required": ["workflow_gates"]
+      },
+      "then": {
+        "properties": {
+          "workflow_gates": {
+            "properties": {
+              "user_reference_approval": {
+                "properties": {
+                  "approval_presentation_id": { "type": "string", "minLength": 1 },
+                  "approval_presentation_digest": { "type": "string" }
+                },
+                "required": ["approval_presentation_id", "approval_presentation_digest"]
+              }
+            }
+          },
+          "audit_runs": {
+            "contains": {
+              "properties": {
+                "gate_id": { "const": "user_reference_approval" },
+                "approval_presentation_id": { "type": "string", "minLength": 1 },
+                "approval_presentation_digest": { "type": "string" }
+              },
+              "required": ["gate_id", "approval_presentation_id", "approval_presentation_digest"]
+            },
+            "minContains": 1
+          },
+          "review_history": {
+            "contains": {
+              "properties": {
+                "reviewer_kind": { "const": "user_review" },
+                "approval_presentation_id": { "type": "string", "minLength": 1 },
+                "approval_presentation_digest": { "type": "string" }
+              },
+              "required": ["reviewer_kind", "approval_presentation_id", "approval_presentation_digest"]
+            },
+            "minContains": 1
+          },
+          "gate_history": {
+            "contains": {
+              "properties": {
+                "gate_id": { "const": "user_reference_approval" },
+                "approval_presentation_id": { "type": "string", "minLength": 1 },
+                "approval_presentation_digest": { "type": "string" }
+              },
+              "required": ["gate_id", "approval_presentation_id", "approval_presentation_digest"]
+            },
+            "minContains": 1
+          }
+        }
+      }
+    }
+  ]
+}

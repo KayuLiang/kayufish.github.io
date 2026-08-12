@@ -1,0 +1,586 @@
+{
+  "status": "VISUAL_MEASUREMENT_READY",
+  "schema_version": "visual-measurement-1.0.0",
+  "measurement_profile": "visual-measurement-mvp-v1",
+  "kind": "frontend_runtime",
+  "source_artifacts": [
+    {
+      "locator": "C:\\Users\\19512\\.codex\\worktrees\\3d3f\\Website\\qa\\governed-visual\\runtime\\layoutlab-disabled-900x700.manifest.json",
+      "content_digest": "sha256:8d03234eb726b7649a6c4d6072b9200a0572e2115f5e366a84089e739c20e526",
+      "viewport_id": "viewport-disabled-900x700",
+      "state_id": "state-nondesktop-disabled",
+      "captured_at": "2026-08-11T23:34:08.709Z",
+      "url": "http://127.0.0.1:4322/#home"
+    },
+    {
+      "locator": "C:\\Users\\19512\\.codex\\worktrees\\3d3f\\Website\\qa\\governed-visual\\runtime\\layoutlab-site-1100x700.manifest.json",
+      "content_digest": "sha256:5573f14f12e04506086599d1ffd2a08341d56349e6b161dc58f1fcb5529ff224",
+      "viewport_id": "viewport-minimum-1100x700",
+      "state_id": "state-site-selected-layer-unsaved",
+      "captured_at": "2026-08-11T23:34:06.922Z",
+      "url": "http://127.0.0.1:4322/#home"
+    },
+    {
+      "locator": "C:\\Users\\19512\\.codex\\worktrees\\3d3f\\Website\\qa\\governed-visual\\runtime\\layoutlab-neutral-1680x900.manifest.json",
+      "content_digest": "sha256:942cd2c221858d65b916dffdf4093cb124418375b54be69fbc1fd559b5eb92d5",
+      "viewport_id": "viewport-reference-1680x900",
+      "state_id": "state-neutral-parity",
+      "captured_at": "2026-08-11T23:34:04.239Z",
+      "url": "http://127.0.0.1:4322/#home"
+    },
+    {
+      "locator": "C:\\Users\\19512\\.codex\\worktrees\\3d3f\\Website\\qa\\governed-visual\\runtime\\layoutlab-site-1680x900.manifest.json",
+      "content_digest": "sha256:88b19b79c59e868a384013598b3c611157ffeb6229967a899c01a5af36d71dbd",
+      "viewport_id": "viewport-reference-1680x900",
+      "state_id": "state-site-selected-layer-unsaved",
+      "captured_at": "2026-08-11T23:34:03.762Z",
+      "url": "http://127.0.0.1:4322/#home"
+    }
+  ],
+  "metrics": {
+    "per_viewport_state": [
+      {
+        "viewport_id": "viewport-disabled-900x700",
+        "state_id": "state-nondesktop-disabled",
+        "viewport": {
+          "width_px": 900.0,
+          "height_px": 700.0,
+          "device_pixel_ratio": 1
+        },
+        "document_horizontal_overflow": false,
+        "document_widths": {
+          "client_px": 900.0,
+          "scroll_px": 900.0
+        },
+        "horizontal_outside_element_ids": [],
+        "text_overflow_element_ids": [
+          "a:17",
+          "about-kayu",
+          "about-kayu-title",
+          "blog",
+          "footer:35",
+          "h2:22",
+          "h2:41",
+          "h2:48",
+          "h2:62",
+          "h3:63",
+          "header:19",
+          "header:20",
+          "header:39",
+          "header:46",
+          "header:60",
+          "hero-title",
+          "home",
+          "main-content",
+          "p:36",
+          "project",
+          "site-nav"
+        ],
+        "visible_box_grid_coverage_share": 1.0,
+        "visible_box_bbox_normalized": {
+          "x_min": 0.0,
+          "y_min": 0.0,
+          "x_max": 1.0,
+          "y_max": 1.0
+        },
+        "edge_clearance_normalized": {
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0,
+          "bottom": 0.0
+        },
+        "typography": {
+          "font_families": [
+            "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+          ],
+          "font_family_count": 1,
+          "font_size_tiers_px": [
+            11.5,
+            12.0,
+            12.5,
+            13.0,
+            14.0,
+            14.5,
+            16.0,
+            18.0,
+            18.5,
+            23.0,
+            25.0,
+            27.0,
+            28.0,
+            36.0,
+            40.0,
+            45.0
+          ],
+          "font_size_tier_count": 16,
+          "font_size_min_px": 11.52,
+          "font_size_median_px": 16.0,
+          "font_size_max_px": 45.0,
+          "line_height_ratio_min": 0.98,
+          "line_height_ratio_median": 1.75,
+          "line_height_ratio_max": 1.78
+        },
+        "protected_element_ids": [],
+        "unstable_protected_element_count": 0,
+        "measured_element_count": 67,
+        "collector_truncated": false
+      },
+      {
+        "viewport_id": "viewport-minimum-1100x700",
+        "state_id": "state-site-selected-layer-unsaved",
+        "viewport": {
+          "width_px": 1100.0,
+          "height_px": 700.0,
+          "device_pixel_ratio": 1
+        },
+        "document_horizontal_overflow": false,
+        "document_widths": {
+          "client_px": 1100.0,
+          "scroll_px": 1100.0
+        },
+        "horizontal_outside_element_ids": [],
+        "text_overflow_element_ids": [
+          "about-kayu",
+          "about-kayu-title",
+          "footer:55",
+          "h2:42",
+          "h2:61",
+          "h2:68",
+          "h2:82",
+          "h2:91",
+          "h3:83",
+          "header:20",
+          "header:39",
+          "header:40",
+          "header:59",
+          "header:66",
+          "header:80",
+          "hero-title",
+          "home",
+          "label:161",
+          "label:163",
+          "label:165",
+          "label:167",
+          "label:169",
+          "label:171",
+          "label:173",
+          "label:175",
+          "label:177",
+          "label:179",
+          "label:181",
+          "layout-lab-selected-title",
+          "layoutlab-center-canvas",
+          "main-content",
+          "p:21",
+          "p:23",
+          "p:27",
+          "p:31",
+          "p:35",
+          "p:56",
+          "project",
+          "site-nav"
+        ],
+        "visible_box_grid_coverage_share": 0.8988,
+        "visible_box_bbox_normalized": {
+          "x_min": 0.01,
+          "y_min": 0.0157,
+          "x_max": 0.99,
+          "y_max": 1.0
+        },
+        "edge_clearance_normalized": {
+          "left": 0.01,
+          "right": 0.01,
+          "top": 0.0157,
+          "bottom": 0.0
+        },
+        "typography": {
+          "font_families": [
+            "\"Arial Narrow\", \"Roboto Condensed\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+            "\"Bodoni 72\", \"Bodoni MT\", Didot, Georgia, \"Times New Roman\", \"Songti SC\", \"Noto Serif CJK SC\", serif",
+            "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+            "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+          ],
+          "font_family_count": 4,
+          "font_size_tiers_px": [
+            11.0,
+            11.5,
+            12.0,
+            12.5,
+            13.0,
+            14.0,
+            14.5,
+            16.0,
+            18.0,
+            20.0,
+            21.5,
+            25.5,
+            27.5,
+            28.0,
+            28.5,
+            33.0,
+            44.0,
+            47.5,
+            55.0,
+            90.0,
+            176.0
+          ],
+          "font_size_tier_count": 21,
+          "font_size_min_px": 11.0,
+          "font_size_median_px": 16.0,
+          "font_size_max_px": 176.0,
+          "line_height_ratio_min": 0.7,
+          "line_height_ratio_median": 1.75,
+          "line_height_ratio_max": 1.78
+        },
+        "protected_element_ids": [
+          "layout-lab-exit",
+          "layoutlab-center-canvas",
+          "layoutlab-layer-panel",
+          "layoutlab-properties-panel",
+          "layoutlab-skin-switcher",
+          "layoutlab-status-bar"
+        ],
+        "unstable_protected_element_count": 0,
+        "measured_element_count": 249,
+        "collector_truncated": false
+      },
+      {
+        "viewport_id": "viewport-reference-1680x900",
+        "state_id": "state-neutral-parity",
+        "viewport": {
+          "width_px": 1680.0,
+          "height_px": 900.0,
+          "device_pixel_ratio": 1
+        },
+        "document_horizontal_overflow": false,
+        "document_widths": {
+          "client_px": 1680.0,
+          "scroll_px": 1680.0
+        },
+        "horizontal_outside_element_ids": [],
+        "text_overflow_element_ids": [
+          "a:18",
+          "about-kayu",
+          "about-kayu-title",
+          "footer:56",
+          "h2:42",
+          "h2:62",
+          "h2:70",
+          "h2:85",
+          "h2:95",
+          "h3:87",
+          "header:39",
+          "header:40",
+          "header:60",
+          "header:68",
+          "header:83",
+          "hero-title",
+          "home",
+          "label:165",
+          "label:167",
+          "label:169",
+          "label:171",
+          "label:173",
+          "label:175",
+          "label:177",
+          "label:179",
+          "label:181",
+          "label:183",
+          "label:185",
+          "layout-lab-selected-title",
+          "layoutlab-center-canvas",
+          "main-content",
+          "p:21",
+          "p:23",
+          "p:27",
+          "p:31",
+          "p:35",
+          "p:57",
+          "site-nav"
+        ],
+        "visible_box_grid_coverage_share": 0.9072,
+        "visible_box_bbox_normalized": {
+          "x_min": 0.0095,
+          "y_min": 0.0178,
+          "x_max": 0.9905,
+          "y_max": 1.0
+        },
+        "edge_clearance_normalized": {
+          "left": 0.0095,
+          "right": 0.0095,
+          "top": 0.0178,
+          "bottom": 0.0
+        },
+        "typography": {
+          "font_families": [
+            "\"Arial Narrow\", \"Roboto Condensed\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+            "\"Bodoni 72\", \"Bodoni MT\", Didot, Georgia, \"Times New Roman\", \"Songti SC\", \"Noto Serif CJK SC\", serif",
+            "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+            "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+          ],
+          "font_family_count": 4,
+          "font_size_tiers_px": [
+            11.0,
+            11.5,
+            12.0,
+            12.5,
+            13.0,
+            14.0,
+            14.5,
+            16.0,
+            17.0,
+            17.5,
+            18.0,
+            21.5,
+            25.0,
+            36.0,
+            37.5,
+            41.5,
+            43.0,
+            67.0,
+            72.0,
+            173.0,
+            302.5
+          ],
+          "font_size_tier_count": 21,
+          "font_size_min_px": 11.0,
+          "font_size_median_px": 16.0,
+          "font_size_max_px": 302.4,
+          "line_height_ratio_min": 0.7,
+          "line_height_ratio_median": 1.75,
+          "line_height_ratio_max": 1.9
+        },
+        "protected_element_ids": [
+          "layout-lab-exit",
+          "layoutlab-center-canvas",
+          "layoutlab-layer-panel",
+          "layoutlab-properties-panel",
+          "layoutlab-skin-switcher",
+          "layoutlab-status-bar"
+        ],
+        "unstable_protected_element_count": 0,
+        "measured_element_count": 253,
+        "collector_truncated": false
+      },
+      {
+        "viewport_id": "viewport-reference-1680x900",
+        "state_id": "state-site-selected-layer-unsaved",
+        "viewport": {
+          "width_px": 1680.0,
+          "height_px": 900.0,
+          "device_pixel_ratio": 1
+        },
+        "document_horizontal_overflow": false,
+        "document_widths": {
+          "client_px": 1680.0,
+          "scroll_px": 1680.0
+        },
+        "horizontal_outside_element_ids": [],
+        "text_overflow_element_ids": [
+          "a:18",
+          "about-kayu",
+          "about-kayu-title",
+          "footer:56",
+          "h2:42",
+          "h2:62",
+          "h2:70",
+          "h2:85",
+          "h2:95",
+          "h3:87",
+          "header:39",
+          "header:40",
+          "header:60",
+          "header:68",
+          "header:83",
+          "hero-title",
+          "home",
+          "label:165",
+          "label:167",
+          "label:169",
+          "label:171",
+          "label:173",
+          "label:175",
+          "label:177",
+          "label:179",
+          "label:181",
+          "label:183",
+          "label:185",
+          "layout-lab-selected-title",
+          "layoutlab-center-canvas",
+          "main-content",
+          "p:21",
+          "p:23",
+          "p:27",
+          "p:31",
+          "p:35",
+          "p:57",
+          "site-nav"
+        ],
+        "visible_box_grid_coverage_share": 0.9072,
+        "visible_box_bbox_normalized": {
+          "x_min": 0.0095,
+          "y_min": 0.0178,
+          "x_max": 0.9905,
+          "y_max": 1.0
+        },
+        "edge_clearance_normalized": {
+          "left": 0.0095,
+          "right": 0.0095,
+          "top": 0.0178,
+          "bottom": 0.0
+        },
+        "typography": {
+          "font_families": [
+            "\"Arial Narrow\", \"Roboto Condensed\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+            "\"Bodoni 72\", \"Bodoni MT\", Didot, Georgia, \"Times New Roman\", \"Songti SC\", \"Noto Serif CJK SC\", serif",
+            "\"Courier New\", \"Noto Sans Mono CJK SC\", monospace",
+            "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+          ],
+          "font_family_count": 4,
+          "font_size_tiers_px": [
+            11.0,
+            11.5,
+            12.0,
+            12.5,
+            13.0,
+            14.0,
+            14.5,
+            16.0,
+            17.0,
+            17.5,
+            18.0,
+            21.5,
+            25.0,
+            36.0,
+            37.5,
+            41.5,
+            43.0,
+            67.0,
+            72.0,
+            173.0,
+            302.5
+          ],
+          "font_size_tier_count": 21,
+          "font_size_min_px": 11.0,
+          "font_size_median_px": 16.0,
+          "font_size_max_px": 302.4,
+          "line_height_ratio_min": 0.7,
+          "line_height_ratio_median": 1.75,
+          "line_height_ratio_max": 1.9
+        },
+        "protected_element_ids": [
+          "layout-lab-exit",
+          "layoutlab-center-canvas",
+          "layoutlab-layer-panel",
+          "layoutlab-properties-panel",
+          "layoutlab-skin-switcher",
+          "layoutlab-status-bar"
+        ],
+        "unstable_protected_element_count": 0,
+        "measured_element_count": 253,
+        "collector_truncated": false
+      }
+    ],
+    "cross_viewport": {
+      "viewport_state_count": 4,
+      "document_horizontal_overflow_viewports": [],
+      "text_overflow_total": 136,
+      "horizontal_outside_total": 0,
+      "protected_ids_union": [
+        "layout-lab-exit",
+        "layoutlab-center-canvas",
+        "layoutlab-layer-panel",
+        "layoutlab-properties-panel",
+        "layoutlab-skin-switcher",
+        "layoutlab-status-bar"
+      ],
+      "protected_missing_by_viewport_state": {
+        "viewport-disabled-900x700::state-nondesktop-disabled": [
+          "layout-lab-exit",
+          "layoutlab-center-canvas",
+          "layoutlab-layer-panel",
+          "layoutlab-properties-panel",
+          "layoutlab-skin-switcher",
+          "layoutlab-status-bar"
+        ]
+      },
+      "font_size_tier_count_range": [
+        16,
+        21
+      ]
+    }
+  },
+  "compact_summary": {
+    "viewport_state_count": 4,
+    "horizontal_overflow_viewports": [],
+    "text_overflow_total": 136,
+    "protected_missing_by_viewport_state": {
+      "viewport-disabled-900x700::state-nondesktop-disabled": [
+        "layout-lab-exit",
+        "layoutlab-center-canvas",
+        "layoutlab-layer-panel",
+        "layoutlab-properties-panel",
+        "layoutlab-skin-switcher",
+        "layoutlab-status-bar"
+      ]
+    },
+    "viewports": [
+      {
+        "id": "viewport-disabled-900x700::state-nondesktop-disabled",
+        "font_families": 1,
+        "font_size_tiers": 16,
+        "visible_box_coverage": 1.0,
+        "edge_clearance": {
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0,
+          "bottom": 0.0
+        }
+      },
+      {
+        "id": "viewport-minimum-1100x700::state-site-selected-layer-unsaved",
+        "font_families": 4,
+        "font_size_tiers": 21,
+        "visible_box_coverage": 0.8988,
+        "edge_clearance": {
+          "left": 0.01,
+          "right": 0.01,
+          "top": 0.0157,
+          "bottom": 0.0
+        }
+      },
+      {
+        "id": "viewport-reference-1680x900::state-neutral-parity",
+        "font_families": 4,
+        "font_size_tiers": 21,
+        "visible_box_coverage": 0.9072,
+        "edge_clearance": {
+          "left": 0.0095,
+          "right": 0.0095,
+          "top": 0.0178,
+          "bottom": 0.0
+        }
+      },
+      {
+        "id": "viewport-reference-1680x900::state-site-selected-layer-unsaved",
+        "font_families": 4,
+        "font_size_tiers": 21,
+        "visible_box_coverage": 0.9072,
+        "edge_clearance": {
+          "left": 0.0095,
+          "right": 0.0095,
+          "top": 0.0178,
+          "bottom": 0.0
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "collector measures DOM boxes and computed typography, not semantic hierarchy or legibility quality",
+    "normal vertical document scrolling is not treated as overflow",
+    "protected-element continuity requires stable data-visual-id or element IDs",
+    "no interaction, accessibility-tree, reduced-motion, or screen-reader verification",
+    "visible-box coverage is a fixed 50x50 grid approximation"
+  ],
+  "measurement_digest": "sha256:46cc631ed2130b13cb7c124c6e39e81b831c467332c9d830176e51ecef23bc9d"
+}

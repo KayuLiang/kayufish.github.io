@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Intent Compiler"
+  short_description: "Analyze style or compile a governed reference brief"
+  default_prompt: "Use $visual-intent-compiler in the routed mode: analysis-only for a concise reusable style-system reading, or governed-reference mode to clarify the visual product and compile its approved intent, style memory, route, and audit rigor."

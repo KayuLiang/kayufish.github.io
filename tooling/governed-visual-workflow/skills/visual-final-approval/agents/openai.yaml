@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Final Approval"
+  short_description: "Review and accept exact frontends with concise actions"
+  default_prompt: "Use $visual-final-approval to show the reviewed frontend concisely and let me approve, approve with notes, or request changes without copying a fixed token sentence."
