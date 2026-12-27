@@ -40,7 +40,11 @@ const colors = [
       <h2 id="palette-title">角色配色 <span lang="en">Palette</span></h2>
       <ul class="palette">
         {colors.map(([name, color]) => (
-          <li><span style={{ backgroundColor: color }} title={color}></span>{name}</li>
+          <li>
+            <span class="swatch" style={{ backgroundColor: color }} aria-hidden="true"></span>
+            <span>{name}</span>
+            <code>{color.toUpperCase()}</code>
+          </li>
         ))}
       </ul>
     </section>
@@ -141,6 +145,17 @@ const colors = [
     padding: var(--figure-inset) 2% 14px;
     background: var(--paper);
   }
+  /* Use only the upper flow photograph, fading it behind the captions. */
+  .views::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(currentColor 70%, transparent);
+    --flow-width: max(106cqw, (var(--figure-height) + 80px) * 1.65);
+    mask: url('../assets/contact-flow.jpg') center calc(50% - var(--flow-width) * 570 / 1440) / var(--flow-width) auto no-repeat luminance;
+    opacity: .13;
+  }
   /* Share the crown, waist and ground lines across all three drawings. */
   .views::before {
     content: '';
@@ -153,6 +168,8 @@ const colors = [
     z-index: -1;
   }
   .views img { width: 100%; height: var(--figure-height); object-fit: contain; }
+  /* The long tail shifts the side view's torso left of its caption. */
+  .views figure:nth-child(2) img { translate: min(9%, calc(var(--figure-height) * .08)) 0; }
   /* The rear sash extends below the feet. Match the other views at the soles. */
   .views figure:last-child img { transform: scale(1.062); transform-origin: center 3%; }
   figcaption, .palette li {
@@ -170,9 +187,41 @@ const colors = [
     gap: clamp(20px, 3vw, 40px);
     margin-top: clamp(16px, 2vw, 24px);
   }
-  h2 { gap: .7em; font-size: 19px; line-height: 1.4; letter-spacing: .06em; }
-  .palette { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(5px, .65vw, 10px); padding: 0; list-style: none; }
-  .palette span { display: block; height: 32px; margin-bottom: 6px; border: 1px solid rgb(0 0 0 / .08); }
+  h2 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    font-size: 19px;
+    line-height: 1.25;
+    letter-spacing: .06em;
+  }
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(6, auto);
+    justify-content: space-between;
+    gap: 16px 8px;
+    padding: 0;
+    list-style: none;
+  }
+  .palette li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: clamp(8px, .8vw, 12px);
+    text-align: left;
+  }
+  .swatch {
+    grid-row: span 2;
+    width: clamp(36px, 3.6vw, 48px);
+    aspect-ratio: 1;
+    border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+    border-radius: 50%;
+  }
+  .palette code {
+    font: 500 clamp(13px, 1.05vw, 15px)/1.3 Consolas, monospace;
+    letter-spacing: 0;
+    user-select: all;
+  }
   :global(main:has(> .character-gallery) + .site-footer) {
     width: var(--book-width);
     margin-inline: auto;
@@ -184,12 +233,14 @@ const colors = [
     font-size: 12px;
   }
   :global(main:has(> .character-gallery) + .site-footer p span) { display: none; }
-  @media (max-width: 760px) {
-    .reference { grid-template-columns: 1fr; gap: 10px; }
-    h2 { font-size: 17px; }
-    .palette span { height: 26px; }
+  @media (max-width: 960px) {
+    .palette { grid-template-columns: repeat(3, 1fr); }
   }
   @media (max-width: 620px) {
+    .reference { grid-template-columns: 1fr; gap: 14px; }
+    h2 { font-size: 17px; }
+    .palette { grid-template-columns: repeat(2, 1fr); }
+    .swatch { width: 34px; }
     :global(main:has(> .character-gallery)) { --page-offset: 70px; }
     .sheet-heading { margin-bottom: 12px; padding-bottom: 8px; }
     h1 { font-size: clamp(23px, 7.2vw, 30px); }

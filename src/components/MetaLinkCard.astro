@@ -1,0 +1,237 @@
+---
+interface Props {
+  index: number;
+  title: string;
+  subtitle: string;
+  dateTime?: string;
+  href?: string;
+  target?: string;
+  rel?: string;
+  action?: string;
+  copyValue?: string;
+  className?: string;
+}
+
+const {
+  index,
+  title,
+  subtitle,
+  dateTime,
+  href,
+  target,
+  rel,
+  action = href ? '跳转' : '复制',
+  copyValue,
+  className,
+} = Astro.props;
+
+const isCopy = Boolean(copyValue);
+const Card = href ? 'a' : 'button';
+const attrs = href
+  ? { href, target, rel }
+  : { type: 'button' as const, 'data-copy-value': copyValue, 'aria-label': `复制 ${title} ${copyValue}` };
+---
+
+<Card class:list={['meta-link-card', className]} {...attrs}>
+  <span class="meta-link-card__face">
+    <span class="meta-link-card__index" aria-hidden="true">{String(index).padStart(2, '0')}</span>
+    <span class="meta-link-card__copy">
+      <strong>{title}</strong>
+      {dateTime ? <time datetime={dateTime}>{subtitle}</time> : <small>{subtitle}</small>}
+    </span>
+    <span class="meta-link-card__action">
+      {isCopy
+        ? <span class="meta-link-card__status" aria-live="polite">{action}</span>
+        : <span>{action}</span>}
+      <span class:list={['meta-link-card__icon', isCopy ? 'meta-link-card__icon--copy' : 'meta-link-card__icon--arrow']} aria-hidden="true"></span>
+    </span>
+  </span>
+</Card>
+
+<script>
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover)');
+
+  document.querySelectorAll<HTMLElement>('.meta-link-card').forEach(card => {
+    // Measure against the stationary link, even while its visible face tilts.
+    card.addEventListener('pointermove', event => {
+      if (!motion.matches || event.pointerType === 'touch' || document.documentElement.dataset.layoutMode === 'edit') return;
+      const x = event.offsetX / card.clientWidth - .5;
+      const y = event.offsetY / card.clientHeight - .5;
+      card.style.setProperty('--pitch', `${-y * 9}deg`);
+      card.style.setProperty('--roll', `${x * 2.4}deg`);
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.removeProperty('--pitch');
+      card.style.removeProperty('--roll');
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-value]').forEach(button => {
+    const value = button.dataset.copyValue!;
+    const status = button.querySelector<HTMLElement>('.meta-link-card__status')!;
+    let clearCopyStatus = 0;
+    button.addEventListener('click', async () => {
+      if (document.documentElement.dataset.layoutMode === 'edit') return;
+      try {
+        await navigator.clipboard.writeText(value);
+        button.setAttribute('data-copied', '');
+        status.textContent = '已复制';
+      } catch {
+        button.removeAttribute('data-copied');
+        status.textContent = '复制失败';
+      }
+      window.clearTimeout(clearCopyStatus);
+      clearCopyStatus = window.setTimeout(() => {
+        button.removeAttribute('data-copied');
+        status.textContent = '复制';
+      }, 2200);
+    });
+  });
+</script>
+
+<style>
+  :global(.meta-card-list) {
+    display: grid;
+    gap: clamp(14px, 1.6vw, 26px);
+    padding: 4px 5px 6px 0;
+    color: var(--color-structure-navy);
+  }
+
+  .meta-link-card {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: none;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .meta-link-card__face {
+    display: grid;
+    grid-template-columns: 1.05em minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(12px, 1.6vw, 28px);
+    padding: clamp(12px, 1.8svh, 20px) clamp(14px, 2vw, 34px);
+    border: 2px solid var(--color-structure-navy);
+    background: var(--color-bg);
+    box-shadow: 4px 4px 0 var(--color-structure-navy);
+    font-size: clamp(44px, min(4.8vw, 8svh), 78px);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .meta-link-card__index {
+    color: var(--color-signal-orange);
+    font: 800 1em/.8 "Barlow Condensed", var(--font-condensed);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.025em;
+    text-box: trim-both cap alphabetic;
+  }
+
+  .meta-link-card__copy { min-width: 0; }
+
+  .meta-link-card strong {
+    display: block;
+    font-size: clamp(1.1rem, 1.55vw, 1.55rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .meta-link-card :is(small, time) {
+    display: block;
+    margin-top: .4em;
+    color: var(--color-text-muted);
+    font-size: clamp(.8rem, 1vw, 1rem);
+    line-height: 1.25;
+  }
+
+  .meta-link-card time { font-variant-numeric: tabular-nums; }
+
+  .meta-link-card__action {
+    display: inline-flex;
+    align-items: center;
+    gap: .48em;
+    color: var(--hover-ink);
+    font-size: clamp(.875rem, 1.15vw, 1.125rem);
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .meta-link-card__icon {
+    width: 1.55em;
+    aspect-ratio: 1;
+    background-color: var(--color-signal-orange);
+  }
+
+  .meta-link-card__icon--arrow {
+    mask: url('/assets/icons/ignoredone/vol-02/arrow-down-right-square-solid.png') center / contain no-repeat;
+    transform: rotate(-90deg);
+  }
+
+  .meta-link-card__icon--copy {
+    mask: url('/assets/icons/ignoredone/vol-04/layers-slanted-rounded-solid.png') center / contain no-repeat;
+  }
+
+  .meta-link-card[data-copied] .meta-link-card__icon--copy {
+    mask-image: url('/assets/icons/mdi/check-bold.svg');
+  }
+
+  .meta-link-card:is(:hover, :focus-visible) .meta-link-card__face {
+    color: #fff;
+    background-color: #cf4a12;
+    border-color: #f3ece8;
+    outline: var(--highlight-width) solid #f3ece8;
+    outline-offset: calc(-1 * var(--highlight-width));
+    box-shadow: 4px 4px 0 #938882;
+  }
+
+  .meta-link-card:is(:hover, :focus-visible) :is(small, time, .meta-link-card__index, .meta-link-card__action) { color: #fff; }
+  .meta-link-card:is(:hover, :focus-visible) .meta-link-card__icon { background-color: #fff; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .meta-link-card__face {
+      transition: transform .22s ease-out, background-color .2s, color .18s, border-color .15s, box-shadow .15s;
+    }
+
+    .meta-link-card :is(small, time, .meta-link-card__action) { transition: color .18s; }
+    .meta-link-card__index { transition: color .14s; }
+    .meta-link-card__icon { transition: background-color .14s; }
+    :global(:where(html:not([data-layout-mode="edit"]))) .meta-link-card__face {
+      animation: sway 4.6s ease-in-out infinite alternate;
+      transform: perspective(900px) rotateX(var(--pitch, 0deg)) rotateZ(var(--roll, 0deg));
+    }
+
+    :global(.meta-card-list) > :nth-child(2) .meta-link-card__face { animation-delay: -4.3s; animation-duration: 5.2s; }
+    :global(.meta-card-list) > :nth-child(3) .meta-link-card__face { animation-delay: -1.4s; animation-duration: 4s; }
+    :global([data-scene-active="false"]) .meta-link-card__face,
+    .meta-link-card:is(:hover, :focus-visible) .meta-link-card__face { animation-play-state: paused; }
+
+    @keyframes sway {
+      from { rotate: -.85deg; }
+      to { rotate: .85deg; }
+    }
+  }
+
+  @media (max-width: 760px), (orientation: portrait) and (max-width: 900px) {
+    :global(.meta-card-list) { gap: clamp(14px, 3.3vw, 26px); }
+    .meta-link-card__face { font-size: clamp(40px, 11vw, 54px); padding-block: 11px; }
+  }
+
+  @media (max-height: 570px) and (orientation: landscape) {
+    :global(.meta-card-list) { gap: clamp(11px, 1.75vw, 26px); }
+    .meta-link-card__face { font-size: 34px; padding: 6px 12px; box-shadow: var(--shadow-small); }
+    .meta-link-card strong { font-size: 1rem; }
+    .meta-link-card :is(small, time) { margin-top: .2em; font-size: .75rem; }
+  }
+
+  @media (max-height: 420px) and (orientation: landscape) {
+    .meta-link-card__face { grid-template-columns: .82em minmax(0, 1fr) auto; gap: 8px; padding: 6px 10px; font-size: 30px; }
+    .meta-link-card strong { font-size: .82rem; }
+    .meta-link-card :is(small, time) { font-size: .62rem; }
+    .meta-link-card__action { font-size: .68rem; gap: .3em; }
+  }
+</style>

@@ -177,6 +177,13 @@ if (homeMain && homeScenes.length) {
 
   const resetTransitionLayer = () => {
     if (!transitionLayer) return;
+    // Keep the final frame in place until the destination or rollback is positioned.
+    if (transitionLayer.dataset.variant === 'stack') {
+      reel.style.removeProperty('transform');
+      homeMain.style.removeProperty('--stack');
+    } else if (transitionLayer.dataset.variant === 'fade') {
+      homeMain.style.removeProperty('--contact-progress');
+    }
     transitionLayer.classList.remove('is-running', 'is-interactive');
     transitionLayer.style.removeProperty('--wipe-transition');
     transitionLayer.style.removeProperty('--scene-drag-progress');
@@ -229,13 +236,6 @@ if (homeMain && homeScenes.length) {
       };
       tick(begin);
     });
-    if (scene.variant === 'stack') {
-      reel.style.removeProperty('transform');
-      homeMain.style.removeProperty('--stack');
-    } else {
-      homeMain.style.removeProperty('--contact-progress');
-    }
-    transitionLayer?.removeAttribute('data-variant');
     if (!commit) jumpToScene(scene.from);
   };
 

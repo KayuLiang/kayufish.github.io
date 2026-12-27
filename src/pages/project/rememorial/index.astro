@@ -36,7 +36,9 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     content: '';
     position: absolute;
     z-index: -1;
-    /* The cone fills 21 of the SVG's 24 vertical units. */
+    /* Centre the visible cone (y=1..22 in a 24-unit SVG) below the 52px nav. */
+    top: calc(50% + 26px);
+    translate: 0 calc(-100% * 11.5 / 24);
     width: calc(75vmin * 24 / 21);
     aspect-ratio: 1;
     background: #eee;
@@ -64,14 +66,14 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     padding: .6em 1.4em;
     border: 1px solid currentColor;
     border-radius: 999px;
-    color: inherit;
+    background: var(--color-structure-navy);
+    color: #fff;
     font-size: .9rem;
     font-weight: 700;
     text-decoration: none;
   }
 
   a:is(:hover, :focus-visible) {
-    background: var(--color-structure-navy);
-    color: #fff;
+    background: var(--color-signal-orange);
   }
 </style>

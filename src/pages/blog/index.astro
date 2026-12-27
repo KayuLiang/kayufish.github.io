@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BlogBoardCard from '../../components/BlogBoardCard.astro';
+import MetaLinkCard from '../../components/MetaLinkCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const posts = (await getCollection('blog'))
@@ -26,8 +27,16 @@ const filters = ['全部', '创作存档', '开发日志', '卡鱼的碎碎念']
       </div>
       <section class="timeline" aria-labelledby="timeline-title">
         <h2 id="timeline-title">时间线</h2>
-        <div class="timeline-list">
-          {posts.map((post) => <a class="timeline-item" href={`/blog/${post.id}/`}><time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time><strong>{post.data.title}</strong><span>↗</span></a>)}
+        <div class="timeline-list meta-card-list">
+          {posts.map((post, index) => <MetaLinkCard
+            className="timeline-item"
+            index={index + 1}
+            title={post.data.title}
+            subtitle={formatDate(post.data.pubDate)}
+            dateTime={post.data.pubDate.toISOString()}
+            href={`/blog/${post.id}/`}
+            action="阅读"
+          />)}
         </div>
       </section>
     </section>
