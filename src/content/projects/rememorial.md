@@ -1,7 +1,8 @@
 ---
 title: "RE: Memorial"
 subtitle: 再一次向你献上花束
-description: 一部关于记忆、告别与重逢的视觉叙事游戏；目前重点整理世界观、角色与服装设计。
+category: 游戏
+description: 大概是一款带有轻trpg要素的视觉小说，讲述了一个普通的大学生接受电休克治疗失忆后发生的都市奇幻故事。剧本、角色立绘以及其他的一切锐意制作中。
 year: 2026
 status: 制作中
 poster: /images/rememorial-poster.svg

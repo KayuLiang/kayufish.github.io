@@ -1,108 +1,201 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CharacterArtwork from '../components/CharacterArtwork.astro';
+import CharacterIcon from '../components/CharacterIcon.astro';
+
+const sheet = '/images/characters/sheet/';
+const views = [
+  { name: '正面', file: 'front-full.webp', width: 413 },
+  { name: '侧面', file: 'side.webp', width: 384 },
+  { name: '背面', file: 'rear.webp', width: 385 },
+];
+const colors = [
+  ['毛色', '#f3ece6'], ['斑纹', '#d4885d'], ['披布', '#738798'],
+  ['袖边', '#a34842'], ['外裤', '#635b5a'], ['眉毛', '#312421'],
+];
 ---
 
 <BaseLayout
-  title="立绘与稿件 — 卡鱼 / Kayu"
-  description="卡鱼角色的全装、外裤、基础体、侧面设定与视觉稿件展厅。"
+  title="卡鱼角色设定集与稿件图集 — Kayu"
+  description="查看卡鱼的三视图与角色配色，浏览角色插画和稿件。"
   pageKey="about"
-  image="/images/characters/kayu-front-full.webp"
-  depth="maximal"
+  image={sheet + views[0].file}
 >
-  <div class="character-gallery">
-    <section class="gallery-hero" aria-labelledby="gallery-title">
-      <div class="gallery-hero__halftone" aria-hidden="true"></div>
-      <div class="gallery-hero__word" aria-hidden="true"><span>KAYU’S</span><span>MENU</span></div>
+  <article class="character-gallery character-page" id="character-sheet" aria-labelledby="gallery-title">
+    <header class="sheet-heading">
+      <a href="/#about-kayu" aria-label="返回「关于卡鱼」" title="返回「关于卡鱼」"><CharacterIcon name="back" /></a>
+      <h1 id="gallery-title">卡鱼 <span lang="en">Kayu</span><small>角色设定集</small></h1>
+    </header>
 
-      <div class="gallery-hero__stack" aria-hidden="true">
-        <img class="gallery-hero__ghost gallery-hero__ghost--base" src="/images/characters/kayu-front-base.webp" width="1807" height="2800" alt="" />
-        <img class="gallery-hero__ghost gallery-hero__ghost--trousers" src="/images/characters/kayu-front-trousers.webp" width="1807" height="2800" alt="" />
-        <img class="gallery-hero__character" src="/images/characters/kayu-front-full.webp" width="1807" height="2800" alt="" />
-      </div>
-
-      <div class="liquid-glass gallery-hero__glass">
-        <h1 id="gallery-title"><span>立绘</span><span>与稿件</span></h1>
-        <a class="collage-cta collage-cta--dark" href="#outfit-viewer"><span>开始查看</span><img src="/assets/icons/ignoredone/vol-02/arrow-down-right-square-solid.png" alt="" aria-hidden="true" /></a>
-      </div>
-
-      <p class="gallery-hero__credit">ILLUSTRATION ARCHIVE / KAYU · 2026</p>
-    </section>
-
-    <section id="outfit-viewer" class="gallery-section gallery-outfits page-shell" aria-labelledby="outfit-title">
-      <header class="gallery-section__heading reveal">
-        <p class="micro-label">FRONT VIEW / OUTFIT LAYERS</p>
-        <h2 id="outfit-title">正面立绘</h2>
-        <p>同一套角色比例，按服装完成度拆成三个可比较状态。</p>
-      </header>
-
-      <div class="outfit-viewer reveal" data-outfit="full">
-        <figure class="outfit-viewer__stage">
-          <div class="outfit-viewer__shadow" aria-hidden="true"></div>
-          <img id="outfit-image" src="/images/characters/kayu-front-full.webp" width="1807" height="2800" alt="卡鱼角色正面全装立绘" />
-          <figcaption id="outfit-caption"><span>当前显示</span><strong>全装 / FULL</strong></figcaption>
+    <section class="views" aria-label="角色三视图">
+      {views.map(({ name, file, width }) => (
+        <figure>
+          <img src={sheet + file} {width} height="640" alt={`卡鱼${name}全装立绘`} />
+          <figcaption>{name}</figcaption>
         </figure>
-
-        <div class="outfit-viewer__controls" aria-label="选择服装状态">
-          <button type="button" aria-pressed="true" data-outfit-button data-src="/images/characters/kayu-front-full.webp" data-alt="卡鱼角色正面全装立绘" data-label="全装 / FULL">
-            <span>FULL</span><strong>全装</strong><small>完整服装与披肩</small>
-          </button>
-          <button type="button" aria-pressed="false" data-outfit-button data-src="/images/characters/kayu-front-trousers.webp" data-alt="卡鱼角色正面外裤立绘" data-label="外裤 / TROUSERS">
-            <span>TROUSERS</span><strong>外裤</strong><small>保留外裤结构</small>
-          </button>
-          <button type="button" aria-pressed="false" data-outfit-button data-src="/images/characters/kayu-front-base.webp" data-alt="卡鱼角色正面基础体立绘" data-label="基础体 / BASE">
-            <span>BASE</span><strong>基础体</strong><small>用于检查身体比例</small>
-          </button>
-        </div>
-      </div>
+      ))}
     </section>
 
-    <section class="gallery-section gallery-side" aria-labelledby="side-title">
-      <div class="gallery-side__blueprint" aria-hidden="true"></div>
-      <div class="gallery-side__art reveal">
-        <img src="/images/characters/kayu-side.webp" width="1679" height="2800" alt="卡鱼角色侧面全装设定" loading="lazy" />
-      </div>
-      <div class="liquid-glass gallery-side__glass reveal">
-        <p class="micro-label">SIDE VIEW / CHARACTER SHEET</p>
-        <h2 id="side-title"><span>侧面</span><span>设定</span></h2>
-        <span class="gallery-side__status">VIEW 02 / 03 · 已收录</span>
-      </div>
+    <section class="reference" aria-labelledby="palette-title">
+      <h2 id="palette-title">角色配色 <span lang="en">Palette</span></h2>
+      <ul class="palette">
+        {colors.map(([name, color]) => (
+          <li><span style={{ backgroundColor: color }} title={color}></span>{name}</li>
+        ))}
+      </ul>
     </section>
-
-    <section class="gallery-section gallery-side gallery-rear" aria-labelledby="rear-title">
-      <div class="gallery-side__blueprint" aria-hidden="true"></div>
-      <div class="gallery-side__art reveal">
-        <img src="/images/characters/kayu-rear.webp" width="1807" height="3000" alt="卡鱼角色背面全装设定" loading="lazy" />
-      </div>
-      <div class="liquid-glass gallery-side__glass reveal">
-        <p class="micro-label">REAR VIEW / CHARACTER SHEET</p>
-        <h2 id="rear-title"><span>背面</span><span>设定</span></h2>
-        <span class="gallery-side__status">VIEW 03 / 03 · 已收录</span>
-      </div>
-    </section>
-  </div>
-
-  <script>
-    const viewer = document.querySelector<HTMLElement>('.outfit-viewer');
-    const image = document.querySelector<HTMLImageElement>('#outfit-image');
-    const caption = document.querySelector<HTMLElement>('#outfit-caption strong');
-    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-outfit-button]');
-
-    buttons.forEach((button) => {
-      const src = button.dataset.src;
-      if (src) { const preload = new Image(); preload.src = src; }
-      button.addEventListener('click', () => {
-        buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-        if (image && src) {
-          image.classList.add('is-changing');
-          window.setTimeout(() => {
-            image.src = src;
-            image.alt = button.dataset.alt ?? '';
-            image.classList.remove('is-changing');
-          }, 160);
-        }
-        if (caption) caption.textContent = button.dataset.label ?? '';
-        if (viewer) viewer.dataset.outfit = button.dataset.label?.split(' / ')[1]?.toLowerCase() ?? 'full';
-      });
-    });
-  </script>
+  </article>
+  <CharacterArtwork />
 </BaseLayout>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    .ticket-nav { view-transition-name: blog-nav; }
+    ::view-transition-group(blog-nav) { z-index: 2; }
+    ::view-transition-group(gallery-arrow) { z-index: 1; }
+    ::view-transition-old(gallery-arrow) {
+      animation: gallery-pull 360ms cubic-bezier(.46,0,.68,.46) both;
+    }
+    @keyframes gallery-pull {
+      0% { transform: translate(0, 0); }
+      30% { transform: translate(-16%, 16%) scale(.92); }
+      70% { opacity: 1; }
+      100% { transform: translate(290%, -290%) scale(1.6); opacity: 0; }
+    }
+    ::view-transition-old(root) { animation: none; }
+    ::view-transition-new(root) {
+      mix-blend-mode: normal;
+      animation: gallery-reveal 480ms 140ms cubic-bezier(.45,0,.16,1) both;
+    }
+    @keyframes gallery-reveal {
+      from { clip-path: polygon(0 100%, 0 100%, 0 100%); transform: translate(-6vmin, 6vmin); }
+      to { clip-path: polygon(0 -100%, 200% 100%, 0 100%); transform: translate(0, 0); }
+    }
+  }
+</style>
+
+<style>
+  :global(body:has(.character-gallery)) {
+    --book-width: min(94%, 1152px);
+    min-width: 0;
+    background: var(--color-surface-orange);
+  }
+  :global(main:has(> .character-gallery)) {
+    --ink: light-dark(#26394a, #e2e6e7);
+    --accent: light-dark(#a94a28, #f5ac85);
+    --paper: light-dark(#eee7dc, #373633);
+    --page-inset: clamp(12px, 2vw, 26px);
+    --page-offset: 92px;
+    display: grid;
+    gap: clamp(24px, 4svh, 40px);
+    width: var(--book-width);
+    margin-inline: auto;
+    padding-block: var(--page-offset) 32px;
+    color: var(--ink);
+  }
+  :global(.character-page) {
+    min-width: 0;
+    padding: var(--page-inset);
+    border-radius: 0;
+    background: var(--color-bg);
+    scroll-margin-top: var(--page-offset);
+  }
+  h1, h2, figure, ul { margin: 0; }
+  h1, h2 { display: flex; align-items: baseline; }
+  .sheet-heading {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1.4vw, 20px);
+    margin-bottom: 18px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid currentColor;
+  }
+  .sheet-heading a { margin-right: -10px; }
+  .sheet-heading a:is(:hover, :focus-visible) { color: var(--accent); }
+  h1 { flex: 1; font-size: clamp(32px, 3vw, 42px); line-height: 1.15; letter-spacing: .04em; }
+  [lang="en"] {
+    color: var(--accent);
+    font: 800 .84em/1 "Barlow Condensed", var(--font-condensed);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  h1 [lang="en"] { margin-left: .32em; font-size: 1.08em; letter-spacing: .01em; }
+  h1 small {
+    align-self: center;
+    margin-left: auto;
+    font-size: clamp(14px, 1.35vw, 18px);
+    font-weight: 700;
+    letter-spacing: .14em;
+    line-height: 1.4;
+  }
+  .views {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    text-align: center;
+    --figure-height: min(50cqw, clamp(320px, 44svh, 470px));
+    --figure-inset: 16px;
+    container-type: inline-size;
+    position: relative;
+    isolation: isolate;
+    padding: var(--figure-inset) 2% 14px;
+    background: var(--paper);
+  }
+  /* Share the crown, waist and ground lines across all three drawings. */
+  .views::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--figure-inset) + var(--figure-height) * .027) 3% auto;
+    height: 1px;
+    background: currentColor;
+    box-shadow: 0 calc(var(--figure-height) * .51) currentColor, 0 calc(var(--figure-height) * .935) currentColor;
+    color: color-mix(in srgb, currentColor 16%, transparent);
+    z-index: -1;
+  }
+  .views img { width: 100%; height: var(--figure-height); object-fit: contain; }
+  /* The rear sash extends below the feet. Match the other views at the soles. */
+  .views figure:last-child img { transform: scale(1.062); transform-origin: center 3%; }
+  figcaption, .palette li {
+    font-size: clamp(14px, 1.1vw, 16px);
+    font-weight: 700;
+    letter-spacing: .06em;
+    line-height: 1.5;
+    text-align: center;
+  }
+  figcaption { margin-top: max(10px, calc(var(--figure-height) * .045)); }
+  .reference {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(20px, 3vw, 40px);
+    margin-top: clamp(16px, 2vw, 24px);
+  }
+  h2 { gap: .7em; font-size: 19px; line-height: 1.4; letter-spacing: .06em; }
+  .palette { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(5px, .65vw, 10px); padding: 0; list-style: none; }
+  .palette span { display: block; height: 32px; margin-bottom: 6px; border: 1px solid rgb(0 0 0 / .08); }
+  :global(main:has(> .character-gallery) + .site-footer) {
+    width: var(--book-width);
+    margin-inline: auto;
+    padding: 16px 0 24px;
+    min-height: 0;
+    background: none;
+    border-top: 0;
+    color: var(--color-structure-navy);
+    font-size: 12px;
+  }
+  :global(main:has(> .character-gallery) + .site-footer p span) { display: none; }
+  @media (max-width: 760px) {
+    .reference { grid-template-columns: 1fr; gap: 10px; }
+    h2 { font-size: 17px; }
+    .palette span { height: 26px; }
+  }
+  @media (max-width: 620px) {
+    :global(main:has(> .character-gallery)) { --page-offset: 70px; }
+    .sheet-heading { margin-bottom: 12px; padding-bottom: 8px; }
+    h1 { font-size: clamp(23px, 7.2vw, 30px); }
+    h1 small { font-size: 13px; letter-spacing: .06em; }
+    .views { --figure-inset: 12px; padding: var(--figure-inset) 1% 10px; }
+    figcaption, .palette li { letter-spacing: 0; }
+    .palette li { font-size: 13px; }
+  }
+</style>

@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+import CinemaDust from './CinemaDust.astro';
+import TagList from './TagList.astro';
+import '../styles/project-cinema.css';
+
+const projects = (await getCollection('projects')).sort((a, b) => b.data.year - a.data.year);
+const archives = (await getCollection('archives')).sort((a, b) => a.data.order - b.data.order);
+const works = [
+  ...projects.flatMap(({ id, data }) => {
+    const board = id === 'rememorial';
+    return [
+      {
+        title: data.title, subtitle: data.subtitle, link: `/project/${id}/`,
+        tags: data.category ? [data.category, data.status] : [data.status], description: data.description,
+        image: board ? '/images/cinema/memorial.webp' : data.poster, type: board ? 'board' : 'poster',
+      },
+      ...archives.filter(entry => entry.data.project === id).map(entry => entry.data.placeholder ? {
+        title: 'Coming soon', type: 'film', link: undefined, image: undefined, subtitle: '敬请期待',
+        tags: [], description: '',
+      } : {
+        title: entry.data.title, subtitle: entry.data.kind, link: `/project/${id}/archive/${entry.id}/`,
+        tags: [data.title], description: entry.data.summary,
+        image: entry.data.image, type: 'archive',
+      }),
+    ];
+  }),
+  {
+    title: '卡鱼', subtitle: '角色设定与立绘', link: '/character/',
+    tags: [], description: '',
+    image: '/images/kayu-character.png', type: 'character',
+  },
+];
+const number = (n: number) => String(n).padStart(2, '0');
+---
+
+<section id="project" class="cinema home-scene" data-home-scene data-scene-index="2"
+  aria-labelledby="cinema-title" aria-roledescription="轮播">
+  <header class="cinema__head">
+    <h2 id="cinema-title"><span lang="en">PROJECT</span>项目</h2>
+  </header>
+  <div class="cinema__count" aria-hidden="true"><b>01</b><span>{number(works.length)}</span></div>
+  <div class="cinema__reel">
+    {works.map(({ link, image, title, subtitle, type }, i) => {
+      const slot = i > works.length / 2 ? i - works.length : i;
+      const screenLink = type === 'board' ? undefined : link;
+      const Screen = screenLink ? 'a' : 'button';
+      const label = type === 'film' ? subtitle : title;
+      return (
+        <Screen class="cinema__screen" href={screenLink} type={screenLink ? undefined : 'button'} data-kind={type} data-title={label} data-frame={number(i + 1)}
+          style={`--slot:${slot};--distance:${Math.abs(slot)}`} draggable="false"
+          aria-disabled={!screenLink && i === 0 ? "true" : undefined}
+          aria-label={i !== 0 ? `切换至${label}` : screenLink ? `查看${label}` : label} aria-current={i === 0 ? "true" : undefined} tabindex="-1">
+          {image && <img src={image} alt="" draggable="false" loading={Math.abs(slot) <= 1 ? 'eager' : 'lazy'} />}
+          <canvas hidden aria-hidden="true"></canvas>
+        </Screen>
+      );
+    })}
+    <span class="cinema__beam" aria-hidden="true">
+      <span style="--size: 1; --light: .1; --blur: 1.25"></span>
+      <span style="--size: .85; --light: .3; --blur: .25"></span>
+      <span style="--size: .6; --light: 1; --blur: .05"></span>
+    </span>
+  </div>
+  <CinemaDust />
+  <div class="cinema__foot" aria-live="polite" aria-atomic="true">
+    {works.map(({ title, subtitle, link, tags, description }, i) => (
+      <div class="cinema__caption" hidden={i !== 0}>
+        <h3 class="cinema__name" lang={/^[A-Za-z]/.test(title) ? 'en' : 'zh-CN'}
+          aria-label={`第 ${i + 1} 幅，共 ${works.length} 幅，${title}`}>
+          {Array.from(title).map((char, index) => <span aria-hidden="true" style={`--i:${index}`}>{char}</span>)}
+        </h3>
+        <div class="cinema__line">
+          <span class="cinema__subtitle">
+            {Array.from(subtitle).map((char, index) => <span style={`--i:${index}`}>{char}</span>)}
+          </span>
+          {link && <a class="cinema__more" href={link} lang="en" aria-label={`Learn More — ${title}`}>
+            <img src="/assets/icons/ignoredone/vol-02/arrow-down-right-square-solid.png" alt="" width="14" height="14" />
+            Learn More
+          </a>}
+        </div>
+        {description && <div class="cinema__info">
+          <TagList tags={tags} label="项目标签" />
+          <p>{description}</p>
+        </div>}
+      </div>
+    ))}
+  </div>
+</section>

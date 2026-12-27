@@ -1,0 +1,273 @@
+---
+import CharacterIcon from './CharacterIcon.astro';
+
+const works = [
+  { id: 'frank', file: 'frank-2025.jpg', alt: '卡鱼坐在橙白色未来感场景中', width: 1080, height: 1440 },
+  { id: 'hat', alt: '卡鱼戴着和自己长得一样的帽子', width: 560, height: 560 },
+  { id: 'paws', alt: '卡鱼伸出带橙色果冻肉垫的爪子', width: 560, height: 560 },
+  { id: 'friends', alt: '戴眼镜的放任虎与穿格子衬衫的卡鱼靠在一起', width: 560, height: 391 },
+  { id: 'burger', alt: '卡鱼拎着纸袋，咬了一大口汉堡', width: 484, height: 560 },
+  { id: 'bear', alt: '卡鱼手持钓竿，身边游着三条小鱼', width: 560, height: 420 },
+  { id: 'bust', alt: '卡鱼侧过脸，露出蓝色耳扣', width: 560, height: 560 },
+  { id: 'collection', alt: '卡鱼的全身立绘、表情和小伙伴合照拼贴', width: 540, height: 720 },
+  { id: 'head', alt: '卡鱼微笑的头像', width: 560, height: 560 },
+  { id: 'fries', alt: '卡鱼一边走路一边吃薯条', width: 560, height: 560 },
+];
+---
+
+<section id="artwork" class="character-page" aria-label="稿件图集">
+  <div class="prints">
+    {works.map(({ id, file = id + '.webp', alt, width, height }) => (
+      <button type="button" aria-haspopup="dialog">
+        <img class={id} src={'/images/characters/artwork/' + file} {width} {height} alt={alt} loading="lazy" />
+      </button>
+    ))}
+  </div>
+
+  <dialog class="artwork-reader" aria-label="稿件预览">
+    <div class="reader-stage">
+      <div class="reader-canvas" aria-live="polite"><img alt="" draggable="false" /></div>
+      <button class="reader-nav reader-nav--previous" type="button" data-step="-1" aria-label="上一张" title="上一张"><CharacterIcon name="previous" /></button>
+      <button class="reader-nav reader-nav--next" type="button" data-step="1" aria-label="下一张" title="下一张"><CharacterIcon name="next" /></button>
+      <form class="reader-close" method="dialog">
+        <button autofocus aria-label="关闭预览" title="关闭预览"><CharacterIcon name="close" /></button>
+      </form>
+      <div class="reader-tools" role="group" aria-label="图片工具">
+        <button type="button" data-view-action="zoom-in" aria-label="放大" title="放大"><CharacterIcon name="zoom-in" /></button>
+        <button type="button" data-view-action="zoom-out" aria-label="缩小" title="缩小"><CharacterIcon name="zoom-out" /></button>
+        <button type="button" data-view-action="fullscreen" aria-label="进入全屏" title="全屏">
+          <span class="full-enter"><CharacterIcon name="fullscreen" /></span>
+          <span class="full-exit"><CharacterIcon name="fullscreen-exit" /></span>
+        </button>
+        <a download aria-label="下载原图" title="下载原图"><CharacterIcon name="download" /></a>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const prints = document.querySelectorAll<HTMLButtonElement>('#artwork .prints button');
+  const reader = document.querySelector<HTMLDialogElement>('#artwork dialog')!;
+  const preview = reader.querySelector('img')!;
+  const canvas = reader.querySelector<HTMLElement>('.reader-canvas')!;
+  const fullscreenButton = reader.querySelector<HTMLButtonElement>('[data-view-action="fullscreen"]')!;
+  const download = reader.querySelector<HTMLAnchorElement>('a[download]')!;
+  const zoomIn = reader.querySelector<HTMLButtonElement>('[data-view-action="zoom-in"]')!;
+  const zoomOut = reader.querySelector<HTMLButtonElement>('[data-view-action="zoom-out"]')!;
+  let current = 0;
+  let scale = 1;
+  let offsetX = 0;
+  let offsetY = 0;
+  let drag: { x: number; y: number } | undefined;
+  let enteredFullscreen = false;
+
+  function paintTransform() {
+    const limitX = preview.clientWidth * (scale - 1) / 2;
+    const limitY = preview.clientHeight * (scale - 1) / 2;
+    offsetX = Math.max(-limitX, Math.min(offsetX, limitX));
+    offsetY = Math.max(-limitY, Math.min(offsetY, limitY));
+    preview.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+    canvas.dataset.zoomed = String(scale > 1);
+    zoomOut.disabled = scale === 1;
+    zoomIn.disabled = scale === 3;
+  }
+
+  function resetView() {
+    drag = undefined;
+    scale = 1;
+    offsetX = 0;
+    offsetY = 0;
+    paintTransform();
+  }
+
+  function changeZoom(amount: number) {
+    scale = Math.max(1, Math.min(3, scale + amount));
+    paintTransform();
+  }
+
+  function displayPrint(index: number) {
+    current = (index + prints.length) % prints.length;
+    const print = prints[current].querySelector('img')!;
+    preview.src = print.src;
+    preview.alt = print.alt;
+    download.href = print.src;
+    resetView();
+  }
+  prints.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      displayPrint(index);
+      reader.showModal();
+    });
+  });
+  reader.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((button) => {
+    button.addEventListener('click', () => displayPrint(current + Number(button.dataset.step)));
+  });
+  zoomIn.addEventListener('click', () => changeZoom(.25));
+  zoomOut.addEventListener('click', () => changeZoom(-.25));
+  fullscreenButton.hidden = !document.fullscreenEnabled;
+  fullscreenButton.addEventListener('click', async () => {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+    } else {
+      await document.documentElement.requestFullscreen();
+      enteredFullscreen = true;
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    const active = Boolean(document.fullscreenElement);
+    reader.dataset.fullscreen = active ? 'true' : 'false';
+    fullscreenButton.setAttribute('aria-label', active ? '退出全屏' : '进入全屏');
+    fullscreenButton.title = active ? '退出全屏' : '全屏';
+    if (!active) enteredFullscreen = false;
+  });
+  canvas.addEventListener('pointerdown', (event) => {
+    if (scale <= 1 || event.target !== preview || !event.isPrimary || event.button !== 0) return;
+    drag = { x: event.clientX - offsetX, y: event.clientY - offsetY };
+    preview.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener('pointermove', (event) => {
+    if (!drag || !event.isPrimary) return;
+    offsetX = event.clientX - drag.x;
+    offsetY = event.clientY - drag.y;
+    paintTransform();
+  });
+  canvas.addEventListener('lostpointercapture', () => { drag = undefined; });
+  window.addEventListener('resize', () => { if (reader.open) paintTransform(); });
+  canvas.addEventListener('click', (event) => {
+    if (event.target === canvas) reader.close();
+    if (event.target === preview && scale === 1) changeZoom(.5);
+  });
+  reader.addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === 'ArrowLeft') displayPrint(current - 1);
+    if (event.key === 'ArrowRight') displayPrint(current + 1);
+    if (event.key === '+' || event.key === '=') changeZoom(.25);
+    if (event.key === '-') changeZoom(-.25);
+    if (event.key === '0') resetView();
+  });
+  reader.addEventListener('close', () => {
+    resetView();
+    if (enteredFullscreen && document.fullscreenElement) document.exitFullscreen();
+  });
+</script>
+
+<style>
+  button { display: block; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  button:is(:hover, :focus-visible) { color: var(--accent); }
+  .prints { columns: 3; column-gap: clamp(5px, 1vw, 14px); }
+  @media (max-width: 620px) {
+    .prints { columns: 2; }
+  }
+  .prints button {
+    width: 100%;
+    break-inside: avoid;
+    margin-bottom: clamp(3px, .4vw, 6px);
+    overflow: hidden;
+    cursor: zoom-in;
+    scroll-margin-block: 90px 24px;
+  }
+  .prints img { width: 100%; height: auto; object-fit: cover; }
+  /* Trim the blank margins only in the grid. The viewer keeps the original canvas. */
+  .prints .bust { aspect-ratio: 10 / 7; }
+  .prints .bear { aspect-ratio: 34 / 28; transform: scale(1.22); }
+  .prints .head { aspect-ratio: 7 / 6; }
+  .prints button:is(:hover, :focus-visible) {
+    outline: var(--highlight-width) solid var(--accent);
+    outline-offset: calc(-1 * var(--highlight-width));
+  }
+  :global(html:has(#artwork dialog[open])) { overflow: hidden; }
+  dialog {
+    width: 100dvw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff9f0;
+  }
+  dialog::backdrop { background: rgb(4 8 12 / .86); }
+  .reader-stage { position: relative; width: 100%; height: 100%; overflow: hidden; }
+  .reader-canvas {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    touch-action: none;
+    cursor: zoom-out;
+  }
+  .reader-canvas[data-zoomed="true"] img { cursor: grab; }
+  .reader-canvas[data-zoomed="true"] img:active { cursor: grabbing; }
+  .reader-canvas img {
+    display: block;
+    max-width: calc(100dvw - 184px);
+    max-height: min(90dvh, 100dvh - 144px - 2 * env(safe-area-inset-bottom));
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transform-origin: center;
+    user-select: none;
+  }
+  .reader-canvas[data-zoomed="false"] img { cursor: zoom-in; }
+  @media (prefers-reduced-motion: no-preference) {
+    .reader-canvas:not(:active) img { transition: transform 160ms ease-out; }
+    dialog[open] { animation: viewer-in .2s ease-out; }
+    @keyframes viewer-in { from { opacity: 0; } }
+  }
+  .reader-nav, .reader-close, .reader-tools { position: absolute; }
+  .reader-nav, .reader-close button, .reader-tools {
+    border: 1px solid rgb(255 255 255 / .12);
+    background: rgb(25 32 36 / .74);
+    color: inherit;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .reader-nav, .reader-close button {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+  }
+  .reader-nav { top: 50%; transform: translateY(-50%); }
+  .reader-nav--previous { left: clamp(12px, 2vw, 32px); }
+  .reader-nav--next { right: clamp(12px, 2vw, 32px); }
+  .reader-close { top: clamp(12px, 2vw, 28px); right: clamp(12px, 2vw, 28px); margin: 0; }
+  .reader-tools {
+    display: flex;
+    align-items: center;
+    gap: clamp(6px, 1.6vw, 28px);
+    bottom: max(12px, 1.7dvh, env(safe-area-inset-bottom));
+    left: 50%;
+    padding: 4px 14px;
+    border-radius: 20px;
+    transform: translateX(-50%);
+  }
+  .reader-tools :is(button, a) { border-radius: 50%; }
+  .reader-tools button[hidden] { display: none; }
+  .reader-tools button:disabled { opacity: .45; cursor: default; }
+  .artwork-reader :is(button:enabled, a):is(:hover, :focus-visible) {
+    background: rgb(53 64 70 / .9);
+    color: #ffb47f;
+  }
+  .full-exit, [data-fullscreen="true"] .full-enter { display: none; }
+  [data-fullscreen="true"] .full-exit { display: contents; }
+  @media (max-width: 620px) {
+    .reader-canvas img { max-width: 100dvw; }
+    .reader-nav, .reader-close button { width: 46px; height: 46px; }
+    .reader-nav { top: auto; bottom: max(14px, env(safe-area-inset-bottom) + 4px); transform: none; }
+    .reader-nav--previous { left: 8px; }
+    .reader-nav--next { right: 8px; }
+    .reader-close { top: 8px; right: 8px; }
+    .reader-tools { bottom: max(10px, env(safe-area-inset-bottom)); padding-inline: 8px; gap: clamp(0px, 10vw - 32px, 8px); }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .reader-canvas img { max-height: calc(100dvh - 24px); max-width: calc(100dvw - 164px); }
+    .reader-tools { left: 12px; bottom: 50%; transform: translateY(50%); flex-direction: column; padding: 6px; gap: 0; }
+    .reader-close { top: 12px; right: 12px; }
+    .reader-nav { top: auto; left: auto; right: 12px; transform: none; }
+    .reader-nav--previous { bottom: 78px; }
+    .reader-nav--next { bottom: 12px; }
+  }
+</style>

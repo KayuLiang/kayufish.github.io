@@ -1,0 +1,54 @@
+---
+/* Stagger the drift and focus at build time so the projector opens on moving dust. */
+const particles = Array.from({ length: 56 }, (_, i) => {
+  const near = i % 5 === 0;
+  return {
+    x: (i * 37.3 + 7) % 100,
+    y: 9 + (i * 21.7 + 13) % 78,
+    size: near ? 3.6 : 1 + i % 4 * .4,
+    blur: near ? 1.4 : .25,
+    duration: near ? 9 + i % 7 : 12 + i % 9,
+    delay: -(i * 7.7 + 5) % 23,
+    drift: 24 * Math.sin(i * 2),
+    sway: 13 * Math.cos(i * 2.7),
+  };
+});
+---
+
+<div class="cinema-dust" aria-hidden="true">
+  {particles.map(({ x, y, size, blur, delay, duration, drift, sway }) => (
+    <i style={`left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--size:${size}px;filter:blur(${blur}px);--delay:${delay.toFixed(1)}s;--duration:${duration}s;--drift:${Math.round(drift)}px;--sway:${Math.round(sway)}px`}></i>
+  ))}
+</div>
+
+<style>
+  .cinema-dust {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+  .cinema-dust i {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    opacity: 0;
+    background: #fff2d8;
+    box-shadow: 0 0 calc(var(--size) * 1.6) rgb(255 231 191 / .34);
+    animation: cinema-dust-drift var(--duration) ease-in-out var(--delay) infinite alternate;
+    animation-play-state: paused;
+  }
+  :global(.cinema[data-scene-active="true"] .cinema-dust i) { animation-play-state: running; }
+  @keyframes cinema-dust-drift {
+    0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(.72); }
+    15% { opacity: .18; transform: translate3d(calc(var(--sway) * -.25), 15px, 0) scale(.82); }
+    38% { opacity: .46; transform: translate3d(var(--sway), 5px, 0) scale(.98); }
+    58% { opacity: .55; transform: translate3d(var(--drift), -5px, 0) scale(1.08); }
+    76% { opacity: .25; transform: translate3d(calc(var(--drift) + var(--sway) * -.65), -17px, 0) scale(1.13); }
+    100% { opacity: 0; transform: translate3d(calc(var(--drift) * .6), -32px, 0) scale(1.18); }
+  }
+  @media (prefers-reduced-motion: reduce) { .cinema-dust { display: none; } }
+</style>

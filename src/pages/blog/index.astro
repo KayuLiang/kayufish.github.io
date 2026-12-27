@@ -1,18 +1,18 @@
 ---
 import { getCollection } from 'astro:content';
+import BlogBoardCard from '../../components/BlogBoardCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const now = new Date();
-const isNew = (date: Date, index: number) => index === 0 || (now.valueOf() - date.valueOf()) / 86400000 <= 14;
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id));
 const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(date).replaceAll('/', '.');
 const filters = ['全部', '创作存档', '开发日志', '卡鱼的碎碎念'];
 ---
 
 <BaseLayout title="Blog — 卡鱼的一切世界" description="卡鱼的创作存档、开发日志与碎碎念。" pageKey="blog">
-  <div class="page-shell">
+  <div class:list={['page-shell', 'blog-archive', { 'single-post': posts.length === 1 }]}>
     <header class="page-intro">
-      <div><p class="micro-label">BLOG / THE WORLD OF EVERYTHING ABOUT KAYU</p><h1>卡鱼的一切世界</h1><p class="page-intro__lead">创作存档、开发日志与没有必要被归得太整齐的碎碎念。最新内容永远从左上角开始。</p></div>
+      <div><p class="micro-label">BLOG / THE WORLD OF EVERYTHING ABOUT KAYU</p><h1>卡鱼的一切世界</h1></div>
       <span class="page-intro__index" aria-hidden="true">B</span>
     </header>
     <section class="listing-section">
@@ -21,10 +21,7 @@ const filters = ['全部', '创作存档', '开发日志', '卡鱼的碎碎念']
       </div>
       <div class="blog-index-grid" id="blog-grid">
         {posts.map((post, index) => (
-          <a class="blog-card" href={`/blog/${post.id}/`} data-blog-entry data-categories={post.data.categories.join('|')}>
-            <div class="blog-card__media"><img src={post.data.cover} alt={post.data.coverAlt} width="900" height="620" loading={index === 0 ? 'eager' : 'lazy'} />{isNew(post.data.pubDate, index) && <span class="new-label">NEW</span>}</div>
-            <div class="blog-card__content"><div class="blog-card__meta"><time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time><span>{post.data.categories.join(' / ')}</span></div><h2>{post.data.title}</h2><p class="blog-card__description">{post.data.description}</p><div class="blog-card__tags">{post.data.tags.map((tag) => <span>#{tag}</span>)}</div></div>
-          </a>
+          <BlogBoardCard post={post} latest={index === 0} archive />
         ))}
       </div>
       <section class="timeline" aria-labelledby="timeline-title">
@@ -38,13 +35,25 @@ const filters = ['全部', '创作存档', '开发日志', '卡鱼的碎碎念']
   <script>
     const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
     const entries = document.querySelectorAll<HTMLElement>('[data-blog-entry]');
-    buttons.forEach((button) => button.addEventListener('click', () => {
-      const filter = button.dataset.filter ?? '全部';
-      buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    const canvas = document.getElementById('site-canvas')!;
+    function selectFilter(filter: string) {
+      buttons.forEach((item) => item.setAttribute('aria-pressed', String(item.dataset.filter === filter)));
       entries.forEach((entry) => {
         const categories = (entry.dataset.categories ?? '').split('|');
         entry.hidden = filter !== '全部' && !categories.includes(filter);
       });
+    }
+    buttons.forEach(button => button.addEventListener('click', () => selectFilter(button.dataset.filter!)));
+
+    // Browsers restore document scroll, but the archive scrolls below the fixed nav.
+    document.querySelectorAll('.blog-archive a').forEach(link => link.addEventListener('click', () => {
+      const filter = document.querySelector<HTMLButtonElement>('[data-filter][aria-pressed="true"]')!.dataset.filter;
+      history.replaceState({ ...history.state, archive: { filter, top: canvas.scrollTop } }, '');
     }));
+    const saved = history.state?.archive;
+    if (saved) {
+      selectFilter(saved.filter);
+      canvas.scrollTop = saved.top;
+    }
   </script>
 </BaseLayout>

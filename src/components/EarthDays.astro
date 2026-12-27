@@ -1,0 +1,136 @@
+---
+const birth = Date.parse('2005-01-12T00:00:00+08:00');
+const initialDays = ((Date.now() - birth) / 86_400_000).toFixed(2);
+---
+
+<span class="earth-days"><span class="clock" data-birth={birth}>{initialDays}</span>天</span>
+
+<script>
+  const clock = document.querySelector<HTMLElement>('.earth-days .clock')!;
+  const birth = Number(clock.dataset.birth);
+  const hundredth = 864_000;
+  const card = clock.closest<HTMLElement>('.profile-card')!;
+  const scene = clock.closest<HTMLElement>('[data-home-scene]')!;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer: number;
+  let value = '';
+
+  function flip(digit: HTMLElement, old: string, next: string, delay: number) {
+    // The new upper half is underneath the old flap, the old lower half stays put.
+    function half(side: string, number: string) {
+      const panel = document.createElement('span');
+      panel.className = side;
+      panel.dataset.number = number;
+      panel.setAttribute('aria-hidden', 'true');
+      digit.append(panel);
+      return panel;
+    }
+    const base = half('lower', old);
+    const top = half('upper', old);
+    const bottom = half('lower', next);
+    top.animate([
+      { transform: 'rotateX(0deg)', filter: 'brightness(1)' },
+      { transform: 'rotateX(-90deg)', filter: 'brightness(.88)' },
+    ], { duration: 260, delay, easing: 'ease-in', fill: 'both' });
+    const landing = bottom.animate([
+      { transform: 'rotateX(90deg)', filter: 'brightness(.92)' },
+      { transform: 'rotateX(-7deg)', filter: 'brightness(1.04)', offset: .78 },
+      { transform: 'rotateX(0deg)', filter: 'brightness(1)' },
+    ], { duration: 340, delay: delay + 260, easing: 'ease-out', fill: 'backwards' });
+    landing.onfinish = () => { base.remove(); top.remove(); bottom.remove(); };
+  }
+
+  function refreshDays(entering = false) {
+    clearTimeout(timer);
+    const elapsed = Date.now() - birth;
+    const count = Math.round(elapsed / hundredth);
+    const next = (count / 100).toFixed(2);
+    const visible = scene.dataset.sceneActive === 'true' && card.dataset.position === 'front';
+    if (next.length !== value.length) {
+      clock.replaceChildren(...Array.from(next, char => {
+        const part = document.createElement('span');
+        part.className = char === '.' ? 'decimal' : 'digit';
+        part.textContent = char;
+        return part;
+      }));
+    }
+    Array.from(clock.children).forEach((part, i) => {
+      if (next[i] === '.' || (!entering && next[i] === value[i])) return;
+      part.textContent = next[i];
+      if (!visible || reducedMotion.matches || document.hidden) return;
+      const old = entering ? '' : value[i];
+      flip(part as HTMLElement, old, next[i], entering ? 280 + i * 85 : 0);
+    });
+    value = next;
+    timer = window.setTimeout(refreshDays, (count + .5) * hundredth - elapsed);
+  }
+
+  // The live readout changes only every 14m 24s. Reveal it once when the card appears.
+  const reveal = new MutationObserver(() => refreshDays(true));
+  reveal.observe(scene, { attributes: true, attributeFilter: ['data-scene-active'] });
+  reveal.observe(card, { attributes: true, attributeFilter: ['data-position'] });
+  refreshDays(true);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshDays();
+  });
+</script>
+
+<style>
+  .earth-days { white-space: nowrap; }
+  .clock {
+    display: inline-flex;
+    align-items: center;
+    gap: .09em;
+    vertical-align: middle;
+    margin: -.12em .24em 0;
+    padding: .13em .16em;
+    font: 700 1.22em/1.24 "Consolas", "Courier New", monospace;
+    letter-spacing: 0;
+    color: #ffab70;
+  }
+  .clock :global(.digit) {
+    position: relative;
+    width: .81em;
+    height: 1.24em;
+    text-align: center;
+    perspective: 4em;
+    border-radius: .12em;
+    color: #203e56;
+    --upper: linear-gradient(#fffaf0, #fff1d7);
+    --lower: linear-gradient(#f4dfbe, #fff5e4);
+    background: var(--upper) top / 100% 50% no-repeat,
+                var(--lower) bottom / 100% 50% no-repeat #fff1d7;
+    box-shadow: 0 1px #d9bc91;
+  }
+  .clock :global(.digit)::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: calc(50% - .5px) 0 auto;
+    height: 1px;
+    background: #bda68266;
+  }
+  .clock :global(.digit > span) {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    overflow: hidden;
+    backface-visibility: hidden;
+  }
+  .clock :global(.upper) {
+    top: 0;
+    transform-origin: bottom;
+    background: var(--upper);
+    border-radius: .12em .12em 0 0;
+  }
+  .clock :global(.lower) {
+    bottom: 0;
+    transform-origin: top;
+    background: var(--lower);
+    border-radius: 0 0 .12em .12em;
+  }
+  .clock :global(.digit > span)::before { content: attr(data-number); display: block; }
+  .clock :global(.lower)::before { transform: translateY(-50%); }
+  .clock :global(.decimal) { margin-inline: -.16em; }
+</style>

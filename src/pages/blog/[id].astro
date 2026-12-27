@@ -1,6 +1,10 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import TagList from '../../components/TagList.astro';
+import '../../styles/blog-transitions.css';
+
+import '../../styles/article-gallery.css';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -13,17 +17,37 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', { year: 'num
 ---
 
 <BaseLayout title={`${post.data.title} — 卡鱼 Blog`} description={post.data.description} pageKey="blog" image={post.data.cover}>
-  <article class="article-shell">
-    <header class="article-header">
-      <div>
-        <p class="micro-label">BLOG / {post.data.categories.join(' · ')}</p>
-        <h1>{post.data.title}</h1>
-        <p class="article-header__description">{post.data.description}</p>
-        <div class="article-meta"><time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time><span>{post.data.tags.map((tag: string) => `#${tag}`).join(' ')}</span></div>
+  <article class="article-shell" style={{ 'view-transition-name': `post-${post.id}` }}>
+    <div class="article-toolbar">
+      <button type="button" data-article-back aria-label="返回上一页" title="返回上一页">
+        <span aria-hidden="true"></span>
+      </button>
+      <div class="article-meta">
+        <span>{post.data.categories.join(' · ')}</span>
+        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
       </div>
-      <img src={post.data.cover} alt={post.data.coverAlt} width="900" height="620" />
+    </div>
+    <header class="article-header">
+      <h1>{post.data.title}</h1>
+      <p class="article-header__description">{post.data.description}</p>
+      <TagList tags={post.data.tags} label="文章标签" />
     </header>
     <div class="prose"><Content /></div>
-    <div class="article-back"><a class="secondary-button" href="/blog/">← 返回 Blog</a></div>
+    <footer class="article-back">
+      <a class="blog-button" href="/blog/">返回全部记录</a>
+    </footer>
   </article>
 </BaseLayout>
+
+<script>
+  import { mountGalleries } from '../../scripts/gallery';
+  mountGalleries(document.querySelector<HTMLElement>('.article-shell .prose')!);
+
+  document.querySelector('[data-article-back]')?.addEventListener('click', () => {
+    if (document.referrer.startsWith(location.origin + '/') && history.length > 1) {
+      history.back();
+    } else {
+      location.assign('/blog/');
+    }
+  });
+</script>

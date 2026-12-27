@@ -1,51 +1,74 @@
 ---
-const pathname = Astro.url.pathname;
-const siteItems = [
-  { href: '/', label: 'Home', key: 'home' },
-  { href: '/project/', label: 'Project', key: 'project' },
-  { href: '/blog/', label: 'Blog', key: 'blog' },
-  { href: '/about/', label: 'About', key: 'about' },
+import KayuTheFish from '../assets/kayu-the-fish.svg';
+
+const section = Astro.url.pathname.split('/')[1];
+const onHome = !section;
+const brandHref = onHome ? '#home' : '/';
+const items = [
+  { key: 'about-kayu', label: 'Kayu', small: '关于卡鱼', route: 'character' },
+  { key: 'project', label: 'Project', small: '项目', route: 'project' },
+  { key: 'blog', label: 'Blog', small: '记录', route: 'blog' },
+  { key: 'contact', label: 'Contact', small: '联系', route: 'about' },
 ];
 
-const homeItems = [
-  { href: '#home', label: 'Home', key: 'home', small: '首页', scene: 0 },
-  { href: '#about-kayu', label: 'Kayu', key: 'about-kayu', small: '关于卡鱼', scene: 1 },
-  { href: '#project', label: 'Project', key: 'project', small: '项目', scene: 2 },
-  { href: '#blog', label: 'Blog', key: 'blog', small: '记录', scene: 3 },
-  { href: '#contact', label: 'Contact', key: 'contact', small: '联系', scene: 4 },
-];
-
-const onHome = pathname === '/';
-const items = onHome ? homeItems : siteItems;
-
-const isActive = (href: string) => href === '/' ? pathname === '/' : pathname.startsWith(href);
+// The logo occupies scene 0 in both desktop and mobile navigation.
+const links = items.map((item, index) => {
+  const active = section === item.route;
+  return {
+    ...item,
+    active,
+    attrs: {
+      href: `${onHome ? '' : '/'}#${item.key}`,
+      'aria-current': active ? 'location' : undefined,
+      'data-section': item.key,
+      'data-scene-target': onHome ? index + 1 : undefined,
+    } as const,
+  };
+});
 ---
 
-<nav id="site-nav" class="ticket-nav" aria-label="主导航" data-visibility="hidden">
-  <div class="ticket-nav__brand" aria-hidden="true">KAYUFISH.LINK</div>
-  <div class="ticket-nav__tabs">
-    {items.map((item) => (
-      <a
-        class:list={['ticket-tab', { 'is-active': isActive(item.href) }]}
-        href={item.href}
-        aria-current={onHome ? ('scene' in item && item.scene === 0 ? 'location' : undefined) : (isActive(item.href) ? 'page' : undefined)}
-        data-section={item.key}
-        data-scene-target={onHome && 'scene' in item ? item.scene : undefined}
-      >
-        <span>{item.label}</span>
-        <small>{'small' in item ? item.small : item.key === 'home' ? '主页' : item.key === 'project' ? '项目' : item.key === 'blog' ? '记录' : '联系'}</small>
-      </a>
-    ))}
-    <button class="ticket-tab ticket-tab--settings" id="open-options" type="button" aria-label="设置" aria-controls="options-panel">
-      <span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span>
-      <small>设置</small>
-    </button>
+<nav id="site-nav" class="ticket-nav ticket-nav--sections" aria-label="主导航" data-visibility="shown">
+  <div class="ticket-nav__bar" id="site-nav-bar">
+    <a
+      class="ticket-nav__brand"
+      href={brandHref}
+      aria-label="返回首页"
+      aria-current={onHome ? 'location' : undefined}
+      data-section="home"
+      data-scene-target={onHome ? 0 : undefined}
+    >
+      <KayuTheFish aria-hidden="true" />
+    </a>
+
+    <div class="ticket-nav__tabs ticket-nav__desktop-links">
+      {links.map((item) => (
+        <a
+          class:list={['ticket-tab', { 'is-active': item.active }]}
+          {...item.attrs}
+        >
+          <span class="ticket-tab__label">*{item.label}</span>
+          <small>/ {item.small}</small>
+        </a>
+      ))}
+    </div>
+
+    <details class="ticket-nav__mobile-menu" id="mobile-nav-menu">
+      <summary><span>* MENU</span><small>/ 导航</small></summary>
+      <div class="ticket-nav__mobile-panel">
+        {links.map((item) => (
+          <a
+            class:list={['ticket-nav__mobile-link', { 'is-active': item.active }]}
+            {...item.attrs}
+          >
+            <span>*{item.label}</span><small>{item.small}</small>
+          </a>
+        ))}
+      </div>
+    </details>
+
+    <button class="ticket-nav__settings" id="open-options" type="button" aria-label="设置" title="设置" aria-haspopup="dialog" aria-controls="options-panel"></button>
   </div>
-  <button class="ticket-nav__collapse" id="collapse-nav" type="button" aria-label="收起导航">
+  <button class="ticket-nav__toggle" id="nav-toggle" type="button" aria-label="收起导航" aria-controls="site-nav-bar" aria-expanded="true">
     <span aria-hidden="true"></span>
   </button>
 </nav>
-
-<button id="nav-reveal-sensor" class="nav-reveal-sensor" type="button" aria-label="展开导航">
-  <span aria-hidden="true"></span>
-</button>

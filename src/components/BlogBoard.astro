@@ -1,0 +1,156 @@
+---
+import { getCollection } from 'astro:content';
+import BlogBoardCard from './BlogBoardCard.astro';
+import { selectBoard, todayInChina } from '../lib/blog-board';
+
+const posts = await getCollection('blog');
+const { latest, annual, recent } = selectBoard(posts.map(post => ({
+  post,
+  id: post.id,
+  date: post.data.pubDate.toISOString().slice(0, 10),
+  annual: post.data.tags.includes('年度纪事'),
+})), todayInChina());
+---
+
+<div class="blog-board reveal">
+  <div class="lead">
+    <header class="blog-board__heading">
+      <h2><span lang="en">BLOG</span>记录</h2>
+      <a class="blog-button" href="/blog/">全部记录</a>
+    </header>
+    {latest && <BlogBoardCard post={latest.post} latest />}
+  </div>
+  {annual && (
+    <div class="annual">
+      <BlogBoardCard post={annual.post} />
+    </div>
+  )}
+  {recent.length > 0 && (
+    <section class="recent" aria-label="近一个月的其他记录">
+      <div class="recent-heading">
+        <strong>近一个月</strong>
+        <div class="pager" hidden>
+          <button class="blog-button" type="button" data-step="-1">上一页</button>
+          <span aria-live="polite"></span>
+          <button class="blog-button" type="button" data-step="1">下一页</button>
+        </div>
+      </div>
+      {recent.map(({ post }, i) => (
+        <BlogBoardCard post={post} hidden={i >= 3} />
+      ))}
+    </section>
+  )}
+</div>
+
+<script>
+  import { monthStart, todayInChina } from '../lib/blog-board';
+
+  function setupRecent(recent: HTMLElement) {
+    const cards = Array.from(recent.querySelectorAll('a'));
+    const pager = recent.querySelector<HTMLElement>('.pager')!;
+    let first = 0;
+
+    function render(step = 0) {
+      const since = monthStart(todayInChina());
+      const count = cards.filter(card => card.querySelector('time')!.dateTime >= since).length;
+      recent.hidden = count === 0;
+      if (!count) return;
+      // Leave room for the thumbnail, metadata and the longest headline on any page.
+      const longest = Math.max(...cards.slice(0, count).map(card => card.title.length));
+      const lines = Math.ceil(longest * 15 / Math.max(1, recent.clientWidth * .55));
+      const capacity = Math.floor((recent.clientHeight - 42) / (62 + 18 * lines));
+      const size = Math.max(1, Math.min(3, capacity));
+      const pages = Math.ceil(count / size);
+      const page = (Math.floor(Math.min(first, count - 1) / size) + step + pages) % pages;
+      first = page * size;
+      cards.forEach((card, i) => { card.hidden = i < first || i >= Math.min(first + size, count); });
+      pager.hidden = pages <= 1;
+      pager.querySelector('span')!.textContent = `${page + 1} / ${pages}`;
+    }
+
+    pager.querySelectorAll('button').forEach(button =>
+      button.addEventListener('click', () => render(Number(button.dataset.step))));
+    function refresh() {
+      render();
+      const nextDay = Date.parse(todayInChina() + 'T00:00:00+08:00') + 86400000;
+      window.setTimeout(refresh, nextDay - Date.now());
+    }
+    refresh();
+    new ResizeObserver(() => render()).observe(recent);
+    window.addEventListener('pageshow', () => render());
+  }
+  document.querySelectorAll<HTMLElement>('.blog-board .recent').forEach(setupRecent);
+</script>
+
+<style>
+  .blog-board {
+    --gap: clamp(14px, min(2.1vw, 3svh), 36px);
+    display: flex;
+    gap: var(--gap);
+    height: min(76svh, 65vw, 980px);
+    color: var(--color-structure-navy);
+  }
+  .lead, .annual, .recent {
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    flex: var(--weight, 1) 1 0;
+    gap: var(--gap);
+  }
+  .lead { flex-grow: calc(var(--weight, 1) * 1.15); }
+  .lead:only-child, .lead:has(+ .recent[hidden]) { max-width: min(100%, 92svh); margin-inline: auto; }
+  .recent { flex-grow: 1.2; gap: calc(var(--gap) * .65); }
+  .recent[hidden], .pager[hidden] { display: none; }
+  .blog-board__heading, .recent-heading, .pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6em;
+    white-space: nowrap;
+  }
+  .blog-board__heading { flex-wrap: wrap; }
+  h2 {
+    display: flex;
+    align-items: baseline;
+    gap: var(--title-pair-gap);
+    margin: 0;
+    font: 700 var(--title-pair-label)/1 var(--font-ui);
+    letter-spacing: .07em;
+  }
+  h2 span {
+    margin-left: -.035em;
+    font: 800 var(--title-pair-display)/.7 'Barlow Condensed', var(--font-condensed);
+    letter-spacing: -.025em;
+    text-box: trim-both cap alphabetic;
+  }
+  .blog-board__heading .blog-button { font-size: clamp(14px, 1.1vw, 16px); padding-inline: 1.5em; }
+  .recent-heading { font-size: clamp(13px, 1.2vw, 18px); flex-wrap: wrap; row-gap: 0; }
+  .pager { font-size: .78rem; font-variant-numeric: tabular-nums; }
+  .pager .blog-button { min-height: 34px; font-size: inherit; padding-inline: .85em; }
+
+  @media (orientation: portrait), (max-width: 740px) and (min-height: 571px) {
+    .blog-board {
+      height: min(82svh, 185vw);
+      display: grid;
+      grid-template-rows: auto;
+      grid-auto-rows: minmax(0, 1fr);
+    }
+    /* Give a single landscape cover a nearly square frame on tall screens. */
+    .blog-board:has(.lead:only-child):not(:has([data-portrait])) { height: min(82svh, 114vw); }
+    .lead { display: contents; }
+    .blog-board__heading, .recent { grid-column: 1 / -1; }
+    .blog-board__heading .blog-button { padding-inline: 1.25em; }
+    .blog-board:has(.annual):has(.recent:not([hidden])) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+  @media (max-height: 570px) and (orientation: landscape) {
+    .blog-board { height: 72svh; --gap: 10px; }
+    .blog-board__heading { gap: 4px; }
+    .blog-board__heading .blog-button { min-height: 34px; padding-inline: 1em; font-size: .8rem; }
+    .pager { font-size: .68rem; gap: .3em; }
+    .pager .blog-button { min-height: 30px; padding-inline: .6em; }
+  }
+</style>

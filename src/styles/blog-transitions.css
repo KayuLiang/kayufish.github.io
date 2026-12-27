@@ -1,0 +1,35 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  .ticket-nav { view-transition-name: blog-nav; }
+  ::view-transition-group(blog-nav) { z-index: 2; }
+  .blog-board__post { view-transition-class: post-frame; }
+  .article-shell { view-transition-class: post-frame article-frame; }
+
+  /* Only the first screen of a long article should set the expansion height. */
+  :root:active-view-transition .article-shell {
+    max-height: 100dvh;
+    overflow: clip;
+  }
+  ::view-transition-group(.post-frame) {
+    animation-duration: 520ms;
+    animation-timing-function: cubic-bezier(.35, 0, .15, 1);
+  }
+  ::view-transition-image-pair(.post-frame) {
+    overflow: clip;
+    border-radius: clamp(15px, 3vw, 22px);
+  }
+  ::view-transition-group(.article-frame) { z-index: 1; }
+  ::view-transition-image-pair(.article-frame) {
+    background: var(--color-bg);
+    box-shadow: 0 14px 36px rgb(65 44 31 / 5%);
+  }
+  ::view-transition-old(.post-frame), ::view-transition-new(.post-frame) {
+    height: auto;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(.post-frame) { animation: post-out 210ms ease-in both; }
+  ::view-transition-new(.post-frame) { animation: post-in 310ms 170ms ease-out both; }
+  @keyframes post-out { to { opacity: 0; } }
+  @keyframes post-in { from { opacity: 0; } }
+}

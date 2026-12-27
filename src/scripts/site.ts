@@ -1,46 +1,34 @@
+import { createJuice } from './liquid-surface';
+import { createCinema } from './project-cinema';
+
 const root = document.documentElement;
 const body = document.body;
 const nav = document.querySelector<HTMLElement>('#site-nav');
-const collapse = document.querySelector<HTMLButtonElement>('#collapse-nav');
-const sensor = document.querySelector<HTMLButtonElement>('#nav-reveal-sensor');
+const navToggle = document.querySelector<HTMLButtonElement>('#nav-toggle');
+const mobileNavMenu = document.querySelector<HTMLDetailsElement>('#mobile-nav-menu');
 
-const revealNav = () => {
-  if (!nav) return;
-  nav.dataset.visibility = 'shown';
-  sessionStorage.setItem('kayu-nav-revealed', 'true');
-  sessionStorage.removeItem('kayu-nav-hidden');
-};
-
-const hideNav = () => {
-  if (!nav) return;
-  nav.dataset.visibility = 'hidden';
-  sessionStorage.setItem('kayu-nav-hidden', 'true');
-};
-
-if (nav) {
-  const isHome = body.dataset.page === 'home';
-  const hasRevealed = sessionStorage.getItem('kayu-nav-revealed') === 'true';
-  const manuallyHidden = sessionStorage.getItem('kayu-nav-hidden') === 'true';
-  nav.dataset.visibility = !isHome || (hasRevealed && !manuallyHidden) ? 'shown' : 'hidden';
-
-  if (isHome && !hasRevealed) {
-    const revealOnIntent = () => {
-      if (window.scrollY > 4) revealNav();
-    };
-    window.addEventListener('scroll', revealOnIntent, { passive: true });
-    window.addEventListener('wheel', revealNav, { once: true, passive: true });
-    window.addEventListener('touchmove', revealNav, { once: true, passive: true });
-  }
+function setNavHidden(hidden: boolean) {
+  if (!nav || !navToggle) return;
+  nav.dataset.visibility = hidden ? 'hidden' : 'shown';
+  navToggle.setAttribute('aria-expanded', String(!hidden));
+  navToggle.setAttribute('aria-label', hidden ? '展开导航' : '收起导航');
+  if (hidden) sessionStorage.setItem('kayu-nav-hidden', 'true');
+  else sessionStorage.removeItem('kayu-nav-hidden');
 }
 
-collapse?.addEventListener('click', hideNav);
-sensor?.addEventListener('click', revealNav);
+if (sessionStorage.getItem('kayu-nav-hidden') === 'true') setNavHidden(true);
+navToggle?.addEventListener('click', () => {
+  setNavHidden(nav?.dataset.visibility === 'shown');
+});
 
 const options = document.querySelector<HTMLDialogElement>('#options-panel');
 const openOptions = document.querySelector<HTMLButtonElement>('#open-options');
 const closeOptions = document.querySelector<HTMLButtonElement>('#close-options');
 
-openOptions?.addEventListener('click', () => options?.showModal());
+openOptions?.addEventListener('click', () => {
+  mobileNavMenu?.removeAttribute('open');
+  options?.showModal();
+});
 closeOptions?.addEventListener('click', () => options?.close());
 options?.addEventListener('click', (event) => {
   if (event.target === options) options.close();
@@ -81,25 +69,55 @@ const homeScenes = homeMain
 const transitionLayer = document.querySelector<HTMLElement>('#scene-transition');
 const sceneLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-scene-target]'));
 
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const projectStage = document.querySelector<HTMLElement>('.cinema');
+const cinema = projectStage && createCinema(projectStage, reducedMotion);
+const cinemaActive = () => projectStage?.dataset.sceneActive === 'true' &&
+  root.dataset.layoutMode !== 'edit' && !homeMain?.hasAttribute('data-transitioning') &&
+  !document.querySelector('dialog[open]');
+
+function wheelDelta(event: WheelEvent) {
+  const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+  const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 :
+    event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? window.innerHeight : 1;
+  return { horizontal, delta: (horizontal ? event.deltaX : event.deltaY) * unit };
+}
+
+if (cinema) {
+  window.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || event.altKey || event.ctrlKey ||
+        event.metaKey || !cinemaActive()) return;
+    event.preventDefault();
+    if (!event.repeat) cinema.move(event.key === 'ArrowRight' ? 1 : -1);
+  });
+}
+
 if (homeMain && homeScenes.length) {
   body.classList.add('home-scenes-ready');
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const juiceLayer = document.querySelector<HTMLElement>('#profile-juice');
+  const juice = juiceLayer ? createJuice(juiceLayer, homeScenes[1], reducedMotion) : null;
   const wheelInputWindow = 500;
+  const sceneWheelTravel = 900;
   let activeScene = 0;
   let transitionLocked = false;
   let wheelSettleTimer = 0;
   let wheelFrame = 0;
   let wheelBlockedUntil = 0;
   let scrollTimer = 0;
-  const profileScene = homeScenes[1] ?? null;
-  let profileEntryTimer = 0;
+
+  // Touching open water should never intercept the cards or their links.
+  homeScenes[1]?.addEventListener('pointerdown', (event) => {
+    if (activeScene !== 1 || transitionLocked || event.button !== 0 || root.dataset.layoutMode === 'edit') return;
+    if ((event.target as Element).closest('button, a')) return;
+    juice?.touch(event.clientX / window.innerWidth);
+  });
 
   type WheelGesture = {
     from: number;
     to: number;
     direction: 'forward' | 'backward';
-    variant: 'juice' | 'layer';
+    variant: 'juice' | 'layer' | 'stack' | 'fade';
     targetProgress: number;
     renderedProgress: number;
     settling: boolean;
@@ -107,42 +125,28 @@ if (homeMain && homeScenes.length) {
 
   let wheelGesture: WheelGesture | null = null;
 
+  const sceneVariant = (from: number, to: number): WheelGesture['variant'] => {
+    const first = Math.min(from, to);
+    const last = Math.max(from, to);
+    if (first === 0 && last === 1) return 'juice';
+    if (first === 2 && last === 3) return 'stack';
+    if (first === 3 && last === 4) return 'fade';
+    return 'layer';
+  };
+
   const wait = (duration: number) => new Promise((resolve) => window.setTimeout(resolve, duration));
-
-  const resetProfileEntry = () => {
-    window.clearTimeout(profileEntryTimer);
-    profileScene?.classList.remove('is-profile-entering', 'is-profile-entered');
-  };
-
-  const playProfileEntry = (immediate = false) => {
-    if (!profileScene) return;
-    window.clearTimeout(profileEntryTimer);
-    profileScene.classList.remove('is-profile-entering', 'is-profile-entered');
-    if (immediate || reducedMotion.matches) {
-      profileScene.classList.add('is-profile-entered');
-      return;
-    }
-    void profileScene.offsetWidth;
-    profileScene.classList.add('is-profile-entering');
-    profileEntryTimer = window.setTimeout(() => {
-      profileScene.classList.remove('is-profile-entering');
-      profileScene.classList.add('is-profile-entered');
-    }, 1900);
-  };
-
-  const syncPersistentJuice = () => {
-    if (!transitionLayer) return;
-    const shouldPersist = activeScene === 1;
-    transitionLayer.classList.toggle('is-profile-background', shouldPersist);
-    if (!shouldPersist) return;
-    transitionLayer.dataset.variant = 'juice';
-    transitionLayer.dataset.direction = 'forward';
-    transitionLayer.style.transition = 'none';
-    transitionLayer.style.transform = 'translateY(0)';
-  };
 
   const setActiveScene = (index: number, updateHash = true) => {
     activeScene = Math.max(0, Math.min(homeScenes.length - 1, index));
+    juice?.settle();
+    if (homeScenes[activeScene] === projectStage && cinema) {
+      if (transitionLayer?.dataset.variant === 'layer') {
+        cinema.enter(transitionLayer.dataset.direction === 'backward' ? 'backward' : 'forward');
+        cinema.cue(440);
+      } else {
+        cinema.cue(transitionLocked ? 320 : 130);
+      }
+    }
     root.dataset.homeScene = String(activeScene);
     homeScenes.forEach((scene, sceneIndex) => {
       const isActive = sceneIndex === activeScene;
@@ -173,20 +177,71 @@ if (homeMain && homeScenes.length) {
 
   const resetTransitionLayer = () => {
     if (!transitionLayer) return;
-    transitionLayer.classList.remove('is-running', 'is-interactive', 'is-profile-background');
-    transitionLayer.style.removeProperty('transition');
-    transitionLayer.style.removeProperty('transform');
+    transitionLayer.classList.remove('is-running', 'is-interactive');
+    transitionLayer.style.removeProperty('--wipe-transition');
     transitionLayer.style.removeProperty('--scene-drag-progress');
     transitionLayer.removeAttribute('data-drag-progress');
     transitionLayer.removeAttribute('data-variant');
     transitionLayer.removeAttribute('data-direction');
-    syncPersistentJuice();
+  };
+
+  const blog = homeScenes[3];
+  const leadPost = blog.querySelector<HTMLElement>('.lead .blog-board__post');
+  const reel = projectStage!.querySelector<HTMLElement>('.cinema__reel')!;
+
+  // The same project canvas travels under the actual lead post in both directions.
+  // Measure the destination relative to Blog so the scroll itself doesn't move it.
+  const drawStack = (from: number, fraction: number) => {
+    const p = homeScenes[from] === blog ? 1 - fraction : fraction;
+    const post = (leadPost ?? blog).getBoundingClientRect();
+    const page = blog.getBoundingClientRect();
+    const x = post.left - page.left + post.width / 2 - reel.offsetLeft - reel.offsetWidth / 2;
+    const fit = Math.min(post.width / reel.offsetWidth, post.height / reel.offsetHeight, 1.1) * .86;
+    // A portrait cover can be much taller than the project. Tuck it just
+    // below the top edge so it stays in view until the cards overlap.
+    const inset = Math.min(post.height / 2, reel.offsetHeight * fit / 2 + page.height * .1);
+    const y = post.top - page.top + inset - reel.offsetTop - reel.offsetHeight / 2;
+    const lift = Math.sin(Math.PI * p);
+    const scale = 1 + (fit - 1) * p - .08 * lift;
+    const dy = y * p - page.height * .145 * lift;
+    homeMain.scrollTop = blog.offsetTop - page.height * (1 - p) ** 1.35;
+    reel.style.transform = `translate(${x * p}px, ${dy}px) rotate(${-5 * lift}deg) scale(${scale})`;
+    homeMain.style.setProperty('--stack', String(p));
+  };
+
+  type BlogTransition = { from: number; variant: 'stack' | 'fade' };
+  const drawBlogTransition = ({ from, variant }: BlogTransition, fraction: number) => {
+    if (variant === 'stack') drawStack(from, fraction);
+    else homeMain.style.setProperty('--contact-progress', String(homeScenes[from] === blog ? fraction : 1 - fraction));
+  };
+
+  const playBlogTransition = async (scene: BlogTransition, start = 0, commit = true) => {
+    const length = scene.variant === 'stack' ? 920 : 700;
+    const duration = commit ? length * (1 - start) : 360;
+    const begin = performance.now();
+    await new Promise<void>((resolve) => {
+      const tick = (now: number) => {
+        const t = Math.max(0, Math.min(1, (now - begin) / duration));
+        const fraction = commit ? start + (1 - start) * t * t * (3 - 2 * t) : start * (1 - t) ** 3;
+        drawBlogTransition(scene, fraction);
+        if (t < 1) requestAnimationFrame(tick);
+        else resolve();
+      };
+      tick(begin);
+    });
+    if (scene.variant === 'stack') {
+      reel.style.removeProperty('transform');
+      homeMain.style.removeProperty('--stack');
+    } else {
+      homeMain.style.removeProperty('--contact-progress');
+    }
+    transitionLayer?.removeAttribute('data-variant');
+    if (!commit) jumpToScene(scene.from);
   };
 
   const finishTransition = (from: number, to: number) => {
     homeScenes[from]?.classList.remove('is-scene-leaving');
     homeScenes[to]?.classList.remove('is-scene-entering');
-    if (from === 1 && to !== 1) resetProfileEntry();
     resetTransitionLayer();
     homeMain.removeAttribute('data-transitioning');
     transitionLocked = false;
@@ -197,16 +252,16 @@ if (homeMain && homeScenes.length) {
   const applyWheelProgress = (gesture: WheelGesture, progress: number) => {
     if (!transitionLayer) return;
     const clamped = Math.max(0, Math.min(1, progress));
-    const offset = gesture.variant === 'juice'
-      ? gesture.from === 1
-        ? clamped * 108
-        : (1 - clamped) * 108
-      : gesture.direction === 'forward'
-        ? (1 - clamped) * 100
-        : (-1 + clamped) * 100;
     transitionLayer.style.setProperty('--scene-drag-progress', clamped.toFixed(4));
-    transitionLayer.style.transform = `translateY(${offset.toFixed(3)}%)`;
     transitionLayer.dataset.dragProgress = clamped.toFixed(3);
+    const { from, variant } = gesture;
+    if ((variant === 'stack' || variant === 'fade') && !reducedMotion.matches) {
+      drawBlogTransition({ from, variant }, clamped / 2);
+    }
+    if (gesture.variant === 'juice' && !reducedMotion.matches) {
+      const draining = gesture.to === 0;
+      juice?.pour(draining ? 1 - clamped : clamped, gesture.settling ? (clamped ? 560 : 500) : 0, draining);
+    }
   };
 
   const renderWheelProgress = () => {
@@ -227,6 +282,13 @@ if (homeMain && homeScenes.length) {
     if (!wheelFrame) wheelFrame = window.requestAnimationFrame(renderWheelProgress);
   };
 
+  // Keep the outgoing artwork visible through the rising liquid until the screen fills.
+  const submergeHero = async (riseTime: number) => {
+    await wait(riseTime);
+    juiceLayer?.classList.add('is-submerging');
+    await wait(240);
+  };
+
   const settleWheelGesture = async (commit: boolean) => {
     const gesture = wheelGesture;
     if (!gesture || gesture.settling) return;
@@ -235,12 +297,24 @@ if (homeMain && homeScenes.length) {
     window.cancelAnimationFrame(wheelFrame);
     wheelFrame = 0;
 
-    if (!commit) {
-      if (transitionLayer && !reducedMotion.matches) {
-        transitionLayer.style.transition = 'transform 500ms cubic-bezier(.22,.78,.18,1)';
+    const { from, variant } = gesture;
+    if (transitionLayer && !reducedMotion.matches) {
+      if (variant === 'stack' || variant === 'fade') {
+        await playBlogTransition({ from, variant }, gesture.renderedProgress / 2, commit);
+      } else if (!commit) {
+        if (variant === 'layer') transitionLayer.style.setProperty('--wipe-transition', '--scene-drag-progress 500ms cubic-bezier(.22,.78,.18,1)');
         applyWheelProgress(gesture, 0);
         await wait(500);
+      } else {
+        if (variant === 'layer') transitionLayer.style.setProperty('--wipe-transition', '--scene-drag-progress 250ms cubic-bezier(.35,0,.48,1)');
+        applyWheelProgress(gesture, 1);
+        if (variant === 'juice' && gesture.to === 1) await submergeHero(320);
+        else await wait(variant === 'juice' ? 560 : 250);
       }
+    }
+
+    if (!commit) {
+      if (gesture.variant === 'juice') juice?.settle();
       homeScenes[gesture.from]?.classList.remove('is-scene-leaving');
       homeScenes[gesture.to]?.classList.remove('is-scene-entering');
       resetTransitionLayer();
@@ -251,32 +325,12 @@ if (homeMain && homeScenes.length) {
       return;
     }
 
-    const enteringProfile = gesture.variant === 'juice' && gesture.to === 1;
-    if (enteringProfile) {
-      jumpToScene(gesture.to);
-      setActiveScene(gesture.to);
-      playProfileEntry();
-      transitionLayer?.classList.add('is-profile-background');
-    }
-
-    const settleDuration = enteringProfile ? 560 : 250;
-    if (transitionLayer && !reducedMotion.matches) {
-      transitionLayer.style.transition = `transform ${settleDuration}ms cubic-bezier(.16,.84,.24,1)`;
-      applyWheelProgress(gesture, 1);
-      await wait(settleDuration);
-    }
-
-    if (!enteringProfile) {
-      jumpToScene(gesture.to);
-      setActiveScene(gesture.to);
-      if (gesture.to === 1) playProfileEntry();
-    }
+    jumpToScene(gesture.to);
+    setActiveScene(gesture.to);
 
     if (gesture.variant === 'layer' && transitionLayer && !reducedMotion.matches) {
-      transitionLayer.style.transition = 'transform 400ms cubic-bezier(.7,0,.2,1)';
-      transitionLayer.style.transform = gesture.direction === 'forward'
-        ? 'translateY(-108%)'
-        : 'translateY(108%)';
+      transitionLayer.style.setProperty('--wipe-transition', '--scene-drag-progress 400ms cubic-bezier(.35,0,.48,1)');
+      transitionLayer.style.setProperty('--scene-drag-progress', '2');
       await wait(400);
     }
 
@@ -289,12 +343,11 @@ if (homeMain && homeScenes.length) {
     const to = activeScene + (direction === 'forward' ? 1 : -1);
     if (!homeScenes[to]) return null;
 
-    const isJuiceTransition = (activeScene === 0 && to === 1) || (activeScene === 1 && to === 0);
     const gesture: WheelGesture = {
       from: activeScene,
       to,
       direction,
-      variant: isJuiceTransition ? 'juice' : 'layer',
+      variant: sceneVariant(activeScene, to),
       targetProgress: 0,
       renderedProgress: 0,
       settling: false,
@@ -303,15 +356,15 @@ if (homeMain && homeScenes.length) {
     wheelGesture = gesture;
     transitionLocked = true;
     homeMain.dataset.transitioning = 'true';
-    homeScenes[gesture.from]?.classList.add('is-scene-leaving');
-    homeScenes[gesture.to]?.classList.add('is-scene-entering');
+    if (gesture.variant === 'juice') {
+      homeScenes[gesture.from]?.classList.add('is-scene-leaving');
+      homeScenes[gesture.to]?.classList.add('is-scene-entering');
+    }
 
     if (transitionLayer) {
-      transitionLayer.classList.remove('is-profile-background');
       transitionLayer.dataset.variant = gesture.variant;
       transitionLayer.dataset.direction = gesture.direction;
       transitionLayer.classList.add('is-interactive');
-      transitionLayer.style.transition = 'none';
       applyWheelProgress(gesture, 0);
     }
     return gesture;
@@ -323,36 +376,38 @@ if (homeMain && homeScenes.length) {
 
     const from = activeScene;
     const direction = nextScene > from ? 'forward' : 'backward';
-    const isJuiceTransition = (from === 0 && nextScene === 1) || (from === 1 && nextScene === 0);
+    const variant = sceneVariant(from, nextScene);
     transitionLocked = true;
     homeMain.dataset.transitioning = 'true';
-    homeScenes[from]?.classList.add('is-scene-leaving');
-    homeScenes[nextScene]?.classList.add('is-scene-entering');
+    if (variant === 'juice') {
+      homeScenes[from]?.classList.add('is-scene-leaving');
+      homeScenes[nextScene]?.classList.add('is-scene-entering');
+    }
 
     if (reducedMotion.matches || !transitionLayer) {
       jumpToScene(nextScene);
       setActiveScene(nextScene);
-      if (nextScene === 1) playProfileEntry(true);
       finishTransition(from, nextScene);
       return;
     }
 
-    transitionLayer.classList.remove('is-profile-background');
-    transitionLayer.dataset.variant = isJuiceTransition ? 'juice' : 'layer';
+    transitionLayer.dataset.variant = variant;
     transitionLayer.dataset.direction = direction;
     transitionLayer.classList.add('is-running');
 
-    const enteringProfile = isJuiceTransition && nextScene === 1;
-    const leavingProfile = isJuiceTransition && from === 1;
-    if (enteringProfile) {
-      await wait(540);
+    if (variant === 'stack' || variant === 'fade') {
+      await playBlogTransition({ from, variant });
       jumpToScene(nextScene);
       setActiveScene(nextScene);
-      transitionLayer.classList.add('is-profile-background');
-      playProfileEntry();
-      await wait(540);
-    } else if (leavingProfile) {
-      await wait(1080);
+    } else if (variant === 'juice' && nextScene === 1) {
+      juice?.pour(1, 980);
+      await submergeHero(700);
+      jumpToScene(nextScene);
+      setActiveScene(nextScene);
+      await wait(140);
+    } else if (variant === 'juice') {
+      juice?.pour(0, 980, true);
+      await wait(980);
       jumpToScene(nextScene);
       setActiveScene(nextScene);
     } else {
@@ -364,24 +419,24 @@ if (homeMain && homeScenes.length) {
     finishTransition(from, nextScene);
   };
 
-  homeMain.addEventListener('wheel', (event) => {
-    if (root.dataset.layoutMode === 'edit') return;
-    if (document.querySelector('dialog[open]') || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  window.addEventListener('wheel', (event) => {
+    if (event.ctrlKey || root.dataset.layoutMode === 'edit' || document.querySelector('dialog[open]')) return;
+    const { horizontal, delta: normalizedDelta } = wheelDelta(event);
+    const onProject = homeScenes[activeScene] === projectStage;
+    if (!onProject && (horizontal || !homeMain.contains(event.target as Node))) return;
     event.preventDefault();
-    if (performance.now() < wheelBlockedUntil) return;
+    if (performance.now() < wheelBlockedUntil || Math.abs(normalizedDelta) < .5) return;
     if (transitionLocked && (!wheelGesture || wheelGesture.settling)) return;
-
-    const normalizedDelta = event.deltaMode === WheelEvent.DOM_DELTA_LINE
-      ? event.deltaY * 16
-      : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
-        ? event.deltaY * window.innerHeight
-        : event.deltaY;
-    if (Math.abs(normalizedDelta) < 0.5) return;
+    if (!transitionLocked && onProject && cinema?.inCenter(event)) {
+      cinema.wheel(normalizedDelta);
+      return;
+    }
+    if (horizontal) return;
 
     const gesture = wheelGesture ?? beginWheelGesture(normalizedDelta);
     if (!gesture || gesture.settling) return;
     const directionFactor = gesture.direction === 'forward' ? 1 : -1;
-    gesture.targetProgress = Math.max(0, Math.min(0.5, gesture.targetProgress + (normalizedDelta * directionFactor) / 900));
+    gesture.targetProgress = Math.max(0, Math.min(0.5, gesture.targetProgress + (normalizedDelta * directionFactor) / sceneWheelTravel));
     requestWheelRender();
 
     window.clearTimeout(wheelSettleTimer);
@@ -396,7 +451,7 @@ if (homeMain && homeScenes.length) {
     if (root.dataset.layoutMode === 'edit') return;
     if (document.querySelector('dialog[open]')) return;
     const target = event.target as HTMLElement | null;
-    if (target?.matches('input, textarea, select, button, [contenteditable="true"]')) return;
+    if (target?.closest('input, textarea, select, button, summary, [contenteditable="true"]')) return;
     const forward = ['ArrowDown', 'PageDown', ' '].includes(event.key);
     const backward = ['ArrowUp', 'PageUp'].includes(event.key);
     if (!forward && !backward && event.key !== 'Home' && event.key !== 'End') return;
@@ -415,7 +470,8 @@ if (homeMain && homeScenes.length) {
       const target = Number(link.dataset.sceneTarget);
       if (!Number.isFinite(target)) return;
       event.preventDefault();
-      revealNav();
+      mobileNavMenu?.removeAttribute('open');
+      setNavHidden(false);
       void goToScene(target);
     });
   });
@@ -435,7 +491,4 @@ if (homeMain && homeScenes.length) {
   const initialIndex = Math.max(0, homeScenes.findIndex((scene) => scene.id === initialHash));
   jumpToScene(initialIndex);
   setActiveScene(initialIndex, false);
-  syncPersistentJuice();
-  if (initialIndex === 1) window.requestAnimationFrame(() => playProfileEntry());
-  else resetProfileEntry();
 }

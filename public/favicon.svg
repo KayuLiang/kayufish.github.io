@@ -1,5 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <path fill="#ff5a1f" d="M5 32 21 17v9c13-12 27-9 38 6-11 15-25 18-38 6v9z"/>
-  <circle cx="48" cy="29" r="3" fill="#f7f7f2"/>
-  <path d="M22 27c5 3 5 7 0 10" fill="none" stroke="#123b5d" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 1 2143.68 840">
+<title>KAYU</title>
+<style>
+  svg { color: #1f3a5a; }
+  @media (prefers-color-scheme: dark) { svg { color: #faf7f3; } }
+</style>
+<rect x="5" y="6" width="2133.68" height="830" fill="none" stroke="currentColor" stroke-width="10"/>
+<g fill="currentColor" transform="translate(0 841) scale(.87 -1)">
+<g transform="scale(1.2)"><path transform="translate(-72 0)" d="M72 700V0H274V700ZM463 700 263.59264 309.03596 507 0H742L484.68236 326.69680L675.0819835797288 700Z"/></g>
+<path transform="translate(588.0 0)" d="M195 113H565L560 256H201ZM378 413 471 203 460 153 540 0H760L378 747L-3 0H217L298 160L286 203Z"/>
+<path transform="translate(1138.0 0)" d="M468 700 345 455 221 700H-3L246 278V0H444V280L692 700Z"/>
+<path transform="translate(1808 32.42507) scale(1 .95367847)" d="M67 700V230Q67 159 90.0 109.0Q113 59 153.5 27.5Q194 -4 247.5 -19.0Q301 -34 361 -34Q422 -34 475.0 -19.0Q528 -4 569.0 27.5Q610 59 633.0 109.0Q656 159 656 230V700H462V246Q462 198 437.0 168.5Q412 139 361 139Q311 139 286.0 168.5Q261 198 261 246V700Z"/>
+</g>
 </svg>

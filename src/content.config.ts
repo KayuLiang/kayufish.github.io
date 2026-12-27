@@ -12,6 +12,7 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     cover: z.string(),
     coverAlt: z.string(),
+    portraitCover: z.string().optional(),
   }),
 });
 
@@ -21,6 +22,7 @@ const projects = defineCollection({
     title: z.string(),
     subtitle: z.string(),
     description: z.string(),
+    category: z.string().optional(),
     year: z.number(),
     status: z.string(),
     poster: z.string(),
@@ -28,17 +30,20 @@ const projects = defineCollection({
   }),
 });
 
+const archiveSlot = z.object({ project: z.string(), order: z.number() });
 const archives = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/archives' }),
-  schema: z.object({
-    title: z.string(),
-    project: z.string(),
-    kind: z.string(),
-    image: z.string(),
-    imageAlt: z.string(),
-    summary: z.string(),
-    order: z.number(),
-  }),
+  schema: z.discriminatedUnion('placeholder', [
+    archiveSlot.extend({ placeholder: z.literal(true) }),
+    archiveSlot.extend({
+      placeholder: z.literal(false).optional(),
+      title: z.string(),
+      kind: z.string(),
+      image: z.string(),
+      imageAlt: z.string(),
+      summary: z.string(),
+    }),
+  ]),
 });
 
 export const collections = { blog, projects, archives };

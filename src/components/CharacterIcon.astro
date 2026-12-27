@@ -1,0 +1,34 @@
+---
+interface Props {
+  name: 'back' | 'previous' | 'next' | 'close' | 'zoom-in' | 'zoom-out' | 'fullscreen' | 'fullscreen-exit' | 'download';
+}
+---
+
+<span class={Astro.props.name} aria-hidden="true"></span>
+
+<style>
+  span {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+  span::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+  }
+  .back { --icon: url('/assets/icons/ignoredone/vol-02/arrow-down-right-rounded-solid.png'); }
+  .back::before { transform: rotate(135deg); }
+  span:not(.back)::before { width: 26px; height: 26px; }
+  .previous { --icon: url('/assets/icons/mdi/chevron-left.svg'); }
+  .next { --icon: url('/assets/icons/mdi/chevron-right.svg'); }
+  .close { --icon: url('/assets/icons/mdi/close.svg'); }
+  .zoom-in { --icon: url('/assets/icons/mdi/magnify-plus-outline.svg'); }
+  .zoom-out { --icon: url('/assets/icons/mdi/magnify-minus-outline.svg'); }
+  .fullscreen { --icon: url('/assets/icons/mdi/fullscreen.svg'); }
+  .fullscreen-exit { --icon: url('/assets/icons/mdi/fullscreen-exit.svg'); }
+  .download { --icon: url('/assets/icons/mdi/download-outline.svg'); }
+</style>
