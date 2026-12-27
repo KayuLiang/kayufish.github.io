@@ -153,7 +153,8 @@ const colors = [
     z-index: -2;
     background: linear-gradient(currentColor 70%, transparent);
     --flow-width: max(106cqw, (var(--figure-height) + 80px) * 1.65);
-    mask: url('../assets/contact-flow.jpg') center calc(50% - var(--flow-width) * 570 / 1440) / var(--flow-width) auto no-repeat luminance;
+    /* The photograph is centred at y=570, 390px above the scan's midpoint. */
+    mask: url('../assets/contact-flow.jpg') center calc(50% + var(--flow-width) * 390 / 1440) / var(--flow-width) auto no-repeat luminance;
     opacity: .13;
   }
   /* Share the crown, waist and ground lines across all three drawings. */
