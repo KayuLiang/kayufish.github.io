@@ -178,6 +178,8 @@ const attrs = href
 
   .meta-link-card[data-copied] .meta-link-card__icon--copy {
     mask-image: url('/assets/icons/mdi/check-bold.svg');
+    /* Compensate for the check's built-in padding without moving the label. */
+    transform: translateY(-4%) scale(1.45);
   }
 
   .meta-link-card:is(:hover, :focus-visible) .meta-link-card__face {
