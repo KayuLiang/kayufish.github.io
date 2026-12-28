@@ -11,7 +11,7 @@ function autoplay(section: HTMLElement, track: HTMLElement, advance: () => void)
   function schedule() {
     stop();
     if (visible && enabled && !document.hidden && !held) {
-      timer = window.setInterval(advance, 3000);
+      timer = window.setInterval(advance, 5000);
     }
   }
   function setPlaying(play: boolean) {
