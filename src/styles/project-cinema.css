@@ -97,25 +97,39 @@
   z-index: 11;
   pointer-events: none;
 }
-/* Uniform discs keep the peak at the centre. Blur is relative to each radius. */
+/* Pre-blurred radial gradients bake each disc's Gaussian falloff (and peak drop from
+   blurring) into alpha stops, avoiding live filter blur during scene transitions. */
 .cinema__beam > span {
   --radius: calc(var(--outer-radius) * var(--size));
   position: absolute;
   top: 50%;
   left: 50%;
   translate: -50% -50%;
-  width: calc(2 * var(--radius));
   aspect-ratio: 1;
-  /* Blur at full opacity so the faint halos don't quantize into patches. */
-  background: radial-gradient(circle closest-side, #ebf3ff calc(100% - .5px), transparent 100%);
-  filter: blur(calc(var(--radius) * var(--blur)));
   opacity: calc(var(--intensity) * var(--light));
+}
+/* σ = 1.25 × disc radius: blurred peak drops to ~0.274 of the solid disc; box fits 5.2 × radius. */
+.cinema__beam > span:nth-child(1) {
+  width: calc(var(--radius) * 10.4);
+  background: radial-gradient(circle closest-side at center,
+    rgba(235, 243, 255, .274) 0%, rgba(235, 243, 255, .23) 15.5%, rgba(235, 243, 255, .126) 32.5%,
+    rgba(235, 243, 255, .057) 46%, rgba(235, 243, 255, .017) 61%, rgba(235, 243, 255, .007) 70.5%, transparent 100%);
+}
+/* σ = 0.25 × disc radius: box fits 2.2 × radius. */
+.cinema__beam > span:nth-child(2) {
+  width: calc(var(--radius) * 4.4);
+  background: radial-gradient(circle closest-side at center,
+    #ebf3ff 0%, rgba(235, 243, 255, .984) 19%, rgba(235, 243, 255, .902) 29%, rgba(235, 243, 255, .727) 37%,
+    rgba(235, 243, 255, .301) 50%, rgba(235, 243, 255, .059) 62%, rgba(235, 243, 255, .007) 72.5%, transparent 100%);
 }
 /* Let the two diffuse halos carry the light beyond the film rails. */
 .cinema__beam > span:last-child {
-  /* Give the horizontal blur room inside the mask without changing the disc radius. */
+  /* σ = 0.05 × disc radius; original box and vertical mask keep their proportions. */
   width: 100%;
   height: calc(2 * var(--radius));
+  background: radial-gradient(circle calc(var(--radius) * 1.5) at center,
+    #ebf3ff 0%, #ebf3ff 55%, rgba(235, 243, 255, .89) 62.5%, rgba(235, 243, 255, .57) 66%,
+    rgba(235, 243, 255, .34) 68%, rgba(235, 243, 255, .09) 71%, transparent 76.5%);
   mask-image: linear-gradient(to bottom, transparent, black 11%, black 89%, transparent);
 }
 .cinema__screen {
