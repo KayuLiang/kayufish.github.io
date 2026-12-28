@@ -1,12 +1,6 @@
 ---
 import KayuTheFish from '../assets/kayu-the-fish.svg';
 
-interface Props {
-  showSettings?: boolean;
-}
-
-const { showSettings = false } = Astro.props;
-
 const section = Astro.url.pathname.split('/')[1];
 const onHome = !section;
 const brandHref = onHome ? '#home' : '/';
@@ -72,9 +66,15 @@ const links = items.map((item, index) => {
       </div>
     </details>
 
-    {showSettings && (
-      <button class="ticket-nav__settings" id="open-options" type="button" aria-label="切换深浅色" title="切换深浅色" aria-haspopup="dialog" aria-controls="options-panel"></button>
-    )}
+    <button class="ticket-nav__theme" id="theme-toggle" type="button" aria-label="切换到深色" title="切换到深色" aria-pressed="false">
+      <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2" />
+        <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.35 5.35l1.56 1.56M17.09 17.09l1.56 1.56M18.65 5.35l-1.56 1.56M6.91 17.09l-1.56 1.56" />
+      </svg>
+      <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.8 13.2A8.6 8.6 0 1 1 10.8 3.2a7 7 0 0 0 10 10Z" />
+      </svg>
+    </button>
   </div>
   <button class="ticket-nav__toggle" id="nav-toggle" type="button" aria-label="收起导航" aria-controls="site-nav-bar" aria-expanded="true">
     <span aria-hidden="true"></span>

@@ -31,28 +31,25 @@ navToggle?.addEventListener('click', () => {
   setNavHidden(nav?.dataset.visibility === 'shown');
 });
 
-const options = document.querySelector<HTMLDialogElement>('#options-panel');
-const openOptions = document.querySelector<HTMLButtonElement>('#open-options');
-const closeOptions = document.querySelector<HTMLButtonElement>('#close-options');
+const themeToggle = document.querySelector<HTMLButtonElement>('#theme-toggle');
+const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
 
-openOptions?.addEventListener('click', () => {
-  mobileNavMenu?.removeAttribute('open');
-  options?.showModal();
-});
-closeOptions?.addEventListener('click', () => options?.close());
-options?.addEventListener('click', (event) => {
-  if (event.target === options) options.close();
-});
+function applyTheme(theme: 'light' | 'dark') {
+  root.dataset.theme = theme;
+  const label = theme === 'dark' ? '切换到浅色' : '切换到深色';
+  if (themeToggle) {
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.title = label;
+    themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+  }
+  themeMeta?.setAttribute('content', theme === 'dark' ? '#191d1f' : '#FAF7F3');
+}
 
-const effectiveTheme = root.dataset.theme === 'dark' ? 'dark' : 'light';
-
-document.querySelectorAll<HTMLInputElement>('input[name="theme"]').forEach((radio) => {
-  radio.checked = radio.value === effectiveTheme;
-  radio.addEventListener('change', () => {
-    const value = radio.value === 'dark' ? 'dark' : 'light';
-    try { localStorage.setItem('kayu-theme', value); } catch {}
-    root.dataset.theme = value;
-  });
+applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+themeToggle?.addEventListener('click', () => {
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('kayu-theme', next); } catch {}
 });
 
 const revealObserver = new IntersectionObserver((entries) => {

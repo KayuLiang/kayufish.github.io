@@ -27,7 +27,7 @@ const englishWords = (readableText.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) ?? [
 const readingMinutes = Math.max(1, Math.ceil(chineseCharacters / 300 + englishWords / 200));
 ---
 
-<BaseLayout title={`${post.data.title} — 卡鱼 Blog`} description={post.data.description} pageKey="blog" image={post.data.cover} readingTheme ogType="article" publishedTime={post.data.pubDate.toISOString()}>
+<BaseLayout title={`${post.data.title} — 卡鱼 Blog`} description={post.data.description} pageKey="blog" image={post.data.cover} ogType="article" publishedTime={post.data.pubDate.toISOString()}>
   <ReadingProgress />
   <article class="article-shell" style={{ 'view-transition-name': `post-${post.id}` }}>
     <div class="article-toolbar">

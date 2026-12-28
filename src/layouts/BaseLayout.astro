@@ -1,6 +1,5 @@
 ---
 import TicketNav from '../components/TicketNav.astro';
-import OptionsPanel from '../components/OptionsPanel.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -9,7 +8,6 @@ interface Props {
   pageKey?: 'home' | 'project' | 'blog' | 'about' | 'article';
   image?: string;
   depth?: 'complex' | 'maximal';
-  readingTheme?: boolean;
   ogType?: 'website' | 'article';
   publishedTime?: string;
 }
@@ -21,7 +19,6 @@ const {
   pageKey = 'article',
   image = defaultImage,
   depth = 'complex',
-  readingTheme = false,
   ogType = 'website',
   publishedTime,
 } = Astro.props;
@@ -70,8 +67,7 @@ if (import.meta.env.DEV) {
   <body data-page={pageKey}>
     <div id="site-canvas" class="site-canvas">
       <a class="skip-link" href="#main-content">跳到主要内容</a>
-      <TicketNav showSettings={readingTheme} />
-      {readingTheme && <OptionsPanel />}
+      <TicketNav />
       <main id="main-content"><slot /></main>
       <footer class="site-footer">
         <p class="site-footer__domain">KAYUFISH.LINK · 2026</p>
