@@ -1,7 +1,6 @@
 <div class="reading-progress" hidden>
   <div class="control">
     <input type="range" min="0" max="100" step="0.1" value="0" aria-label="阅读进度" aria-orientation="vertical" />
-    <span aria-hidden="true">0%</span>
   </div>
 </div>
 
@@ -10,7 +9,6 @@
   const article = canvas.querySelector<HTMLElement>('.article-shell')!;
   const progress = canvas.querySelector<HTMLElement>('.reading-progress')!;
   const slider = progress.querySelector('input')!;
-  const label = progress.querySelector('span')!;
   let distance = 0;
 
   function syncProgress() {
@@ -19,7 +17,6 @@
     slider.valueAsNumber = percent;
     progress.style.setProperty('--read', percent + '%');
     slider.setAttribute('aria-valuetext', slider.value + '%');
-    label.textContent = Math.round(percent) + '%';
   }
 
   function measure() {
@@ -50,38 +47,35 @@
     color: light-dark(#616161, #ccc);
   }
   .control {
+    --thumb-height: 28px;
     position: absolute;
     right: -64px;
     transform: translateY(-50%);
     width: 44px;
     height: 60dvh;
-    font: 500 .6875rem/1.3 var(--font-ui);
-    font-variant-numeric: tabular-nums;
-    user-select: none;
   }
-  .control::before {
+  .control::before,
+  .control::after {
     content: "";
     position: absolute;
-    inset-block: 0;
     left: 50%;
+    pointer-events: none;
+    border-radius: 999px;
+  }
+  .control::before {
+    inset-block: 0;
     transform: translateX(-50%);
     width: 2px;
-    border-radius: 2px;
     background: linear-gradient(to bottom, light-dark(#787878, #bdbdbd) var(--read), light-dark(#d1d1d1, #555) var(--read));
   }
-  .control span {
-    position: absolute;
+  .control::after {
     top: var(--read);
-    right: calc(50% + 10px);
-    transform: translateY(-50%);
-    opacity: 0;
-    pointer-events: none;
+    transform: translate(-50%, calc(-1 * var(--read)));
+    width: 5px;
+    height: var(--thumb-height);
+    background: currentColor;
   }
-  @media (hover: hover) {
-    input:hover + span { opacity: 1; }
-  }
-  input:is(:active, :focus-visible) + span { opacity: 1; }
-  .control:has(input:focus-visible)::before {
+  .control:has(input:focus-visible)::after {
     outline: 2px solid currentColor;
     outline-offset: 3px;
   }
@@ -101,19 +95,18 @@
   input::-webkit-slider-thumb {
     appearance: none;
     width: 100%;
-    height: 2px;
+    height: var(--thumb-height);
   }
   input::-moz-range-thumb {
-    height: 2px;
+    height: var(--thumb-height);
     border: 0;
   }
   @media (max-width: 1060px) {
     .control { right: calc(-1 * clamp(12px, 3vw, 36px)); width: 32px; }
-    .control span { background: var(--color-bg); padding: 2px 4px; border-radius: 4px; }
   }
   @media (max-width: 600px) {
     .control { width: 26px; }
-    .control::before { left: calc(100% - 8px); }
+    .control::before, .control::after { left: calc(100% - 8px); }
   }
   @media print {
     .reading-progress { display: none; }
