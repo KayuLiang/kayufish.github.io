@@ -6,7 +6,6 @@ const particles = Array.from({ length: 56 }, (_, i) => {
     x: (i * 37.3 + 7) % 100,
     y: 9 + (i * 21.7 + 13) % 78,
     size: near ? 3.6 : 1 + i % 4 * .4,
-    blur: near ? 1.4 : .25,
     duration: near ? 9 + i % 7 : 12 + i % 9,
     delay: -(i * 7.7 + 5) % 23,
     drift: 24 * Math.sin(i * 2),
@@ -16,8 +15,8 @@ const particles = Array.from({ length: 56 }, (_, i) => {
 ---
 
 <div class="cinema-dust" aria-hidden="true">
-  {particles.map(({ x, y, size, blur, delay, duration, drift, sway }) => (
-    <i style={`left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--size:${size}px;filter:blur(${blur}px);--delay:${delay.toFixed(1)}s;--duration:${duration}s;--drift:${Math.round(drift)}px;--sway:${Math.round(sway)}px`}></i>
+  {particles.map(({ x, y, size, delay, duration, drift, sway }) => (
+    <i style={`left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--size:${size}px;--delay:${delay.toFixed(1)}s;--duration:${duration}s;--drift:${Math.round(drift)}px;--sway:${Math.round(sway)}px`}></i>
   ))}
 </div>
 
