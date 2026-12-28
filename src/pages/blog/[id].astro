@@ -31,7 +31,7 @@ const readingMinutes = Math.max(1, Math.ceil(chineseCharacters / 300 + englishWo
   <ReadingProgress />
   <article class="article-shell" style={{ 'view-transition-name': `post-${post.id}` }}>
     <div class="article-toolbar">
-      <button type="button" data-article-back aria-label="返回上一页" title="返回上一页">
+      <button class="article-back-arrow" type="button" data-article-back aria-label="返回上一页" title="返回上一页">
         <span aria-hidden="true"></span>
       </button>
       <div class="article-meta">
@@ -47,7 +47,9 @@ const readingMinutes = Math.max(1, Math.ceil(chineseCharacters / 300 + englishWo
     </header>
     <div class="prose"><Content /></div>
     <footer class="article-back">
-      <a class="blog-button" href="/blog/">返回全部记录</a>
+      <a class="article-back-arrow" href="/blog/" aria-label="返回全部记录" title="返回全部记录">
+        <span aria-hidden="true"></span>
+      </a>
     </footer>
   </article>
 </BaseLayout>
