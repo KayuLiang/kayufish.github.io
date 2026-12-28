@@ -12,7 +12,7 @@ const accounts: Account[] = [
   { name: '微博', handle: 'Kayu_卡鱼鱼', search: 'https://s.weibo.com/user?q=' },
   { name: '哔哩哔哩', handle: 'Kayu_卡鱼鱼', search: 'https://search.bilibili.com/upuser?keyword=' },
   { name: '小红书', handle: '变态辣酱三大勺', search: 'https://www.xiaohongshu.com/search_result?keyword=' },
-  { name: 'QQ', handle: '1951227340', href: 'https://ti.qq.com/open_qq/index2.html?url=mqqapi%3a%2f%2fuserprofile%2ffriend_profile_card%3fsrc_type%3dweb%26version%3d1.0%26source%3d2%26uin%3d1951227340' },
+  { name: 'QQ', handle: '1951227340', href: 'mqqapi://card/show_pslcard?src_type=internal&version=1&uin=1951227340&card_type=person&source=qrcode' },
 ];
 
 const resolveHref = ({ search, href, handle }: Account) =>
