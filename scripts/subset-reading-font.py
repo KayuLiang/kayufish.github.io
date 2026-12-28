@@ -16,7 +16,10 @@ import sys
 from fontTools import subset
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BLOG_GLOB = os.path.join(ROOT, "src/content/blog/*.{md,mdx}")
+BLOG_GLOBS = (
+    os.path.join(ROOT, "src/content/blog/*.md"),
+    os.path.join(ROOT, "src/content/blog/*.mdx"),
+)
 OUTPUT = os.path.join(ROOT, "public/fonts/LXGWNeoZhiSong.woff2")
 
 
@@ -25,7 +28,7 @@ def collect_chars() -> str:
     chars.update(chr(c) for c in range(0x2000, 0x2070))
     chars.update(chr(c) for c in range(0x3000, 0x3040))
     chars.update(chr(c) for c in range(0xFF00, 0xFFF0))
-    for pattern in BLOG_GLOB.split(","):
+    for pattern in BLOG_GLOBS:
         for path in glob.glob(pattern):
             with open(path, encoding="utf-8") as source:
                 chars.update(source.read())
