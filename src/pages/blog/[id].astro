@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TagList from '../../components/TagList.astro';
+import ReadingProgress from '../../components/ReadingProgress.astro';
 import '../../styles/blog-transitions.css';
 
 import '../../styles/article-gallery.css';
@@ -14,9 +15,20 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' }).format(date);
+const readableText = (post.body ?? '')
+  .replace(/```[\s\S]*?```/g, ' ')
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+  .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/https?:\/\/\S+/g, ' ')
+  .replace(/[`*_~>#|]/g, ' ');
+const chineseCharacters = (readableText.match(/[\u3400-\u9fff]/g) ?? []).length;
+const englishWords = (readableText.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) ?? []).length;
+const readingMinutes = Math.max(1, Math.ceil(chineseCharacters / 300 + englishWords / 200));
 ---
 
 <BaseLayout title={`${post.data.title} — 卡鱼 Blog`} description={post.data.description} pageKey="blog" image={post.data.cover}>
+  <ReadingProgress />
   <article class="article-shell" style={{ 'view-transition-name': `post-${post.id}` }}>
     <div class="article-toolbar">
       <button type="button" data-article-back aria-label="返回上一页" title="返回上一页">
@@ -31,6 +43,7 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', { year: 'num
       <h1>{post.data.title}</h1>
       <p class="article-header__description">{post.data.description}</p>
       <TagList tags={post.data.tags} label="文章标签" />
+      <p class="article-reading-time">预计阅读 {readingMinutes} 分钟</p>
     </header>
     <div class="prose"><Content /></div>
     <footer class="article-back">
@@ -51,3 +64,12 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', { year: 'num
     }
   });
 </script>
+
+<style>
+  .article-reading-time {
+    margin: 12px 0 0;
+    color: var(--color-text-muted);
+    font: 600 .8125rem/1.5 var(--font-ui);
+    letter-spacing: .04em;
+  }
+</style>

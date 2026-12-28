@@ -1,0 +1,107 @@
+<div class="reading-progress" hidden>
+  <div class="control">
+    <input type="range" min="0" max="100" step="0.1" value="0" aria-label="阅读进度" aria-orientation="vertical" />
+    <span aria-hidden="true">0%</span>
+  </div>
+</div>
+
+<script>
+  const canvas = document.querySelector<HTMLElement>('#site-canvas')!;
+  const article = canvas.querySelector<HTMLElement>('.article-shell')!;
+  const progress = canvas.querySelector<HTMLElement>('.reading-progress')!;
+  const slider = progress.querySelector('input')!;
+  const label = progress.querySelector('span')!;
+  let distance = 0;
+
+  function syncProgress() {
+    if (progress.hidden) return;
+    const percent = Math.min(100, Math.max(0, canvas.scrollTop / distance * 100));
+    slider.valueAsNumber = percent;
+    slider.style.setProperty('--read', percent + '%');
+    slider.setAttribute('aria-valuetext', slider.value + '%');
+    label.textContent = Math.round(percent) + '%';
+  }
+
+  function measure() {
+    // Finish at the article's lower edge, excluding the site footer.
+    distance = article.getBoundingClientRect().bottom - canvas.getBoundingClientRect().bottom + canvas.scrollTop;
+    progress.hidden = article.offsetHeight <= canvas.clientHeight;
+    syncProgress();
+  }
+
+  slider.addEventListener('input', () => {
+    canvas.scrollTop = distance * slider.valueAsNumber / 100;
+  });
+  canvas.addEventListener('scroll', syncProgress, { passive: true });
+  const observer = new ResizeObserver(measure);
+  observer.observe(article);
+  observer.observe(canvas);
+  window.addEventListener('pageshow', measure);
+</script>
+
+<style>
+  .reading-progress {
+    position: sticky;
+    top: 50%;
+    z-index: 3;
+    height: 0;
+    max-width: 900px;
+    margin-inline: auto;
+    color: var(--color-structure-navy);
+  }
+  .control {
+    position: absolute;
+    right: -64px;
+    transform: translateY(-50%);
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    font: 700 .75rem/1.25 var(--font-ui);
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+  }
+  input {
+    --thumb: 14px;
+    appearance: none;
+    writing-mode: vertical-lr;
+    direction: ltr;
+    touch-action: none;
+    cursor: pointer;
+    margin: 0;
+    width: 44px;
+    height: clamp(110px, 32dvh, 280px);
+    background: linear-gradient(to bottom, var(--color-signal-orange) var(--read), var(--color-line-soft) var(--read))
+      center / 4px calc(100% - var(--thumb)) no-repeat;
+    border-radius: 10px;
+  }
+  input::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--thumb);
+    height: var(--thumb);
+    border: 2px solid var(--color-bg);
+    border-radius: 50%;
+    background: var(--color-structure-navy);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
+  }
+  input::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--thumb);
+    height: var(--thumb);
+    border: 2px solid var(--color-bg);
+    border-radius: 50%;
+    background: var(--color-structure-navy);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
+  }
+  @media (max-width: 1060px) {
+    .control { right: calc(-1 * clamp(12px, 3vw, 36px)); font-size: .625rem; }
+    input { width: 32px; }
+    input:focus-visible { outline-offset: -3px; }
+  }
+  @media (max-width: 600px) {
+    input { width: 26px; }
+    .control span { display: none; }
+  }
+  @media print {
+    .reading-progress { display: none; }
+  }
+</style>
