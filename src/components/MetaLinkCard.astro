@@ -138,6 +138,7 @@ const attrs = href
     display: block;
     font-size: clamp(1.1rem, 1.55vw, 1.55rem);
     line-height: 1.2;
+    text-wrap: balance;
     overflow-wrap: anywhere;
   }
 
@@ -207,8 +208,8 @@ const attrs = href
       transform: perspective(900px) rotateX(var(--pitch, 0deg)) rotateZ(var(--roll, 0deg));
     }
 
-    :global(.meta-card-list) > :nth-child(2) .meta-link-card__face { animation-delay: -4.3s; animation-duration: 5.2s; }
-    :global(.meta-card-list) > :nth-child(3) .meta-link-card__face { animation-delay: -1.4s; animation-duration: 4s; }
+    :global(:nth-child(2 of .meta-link-card)) .meta-link-card__face { animation-delay: -4.3s; animation-duration: 5.2s; }
+    :global(:nth-child(3 of .meta-link-card)) .meta-link-card__face { animation-delay: -1.4s; animation-duration: 4s; }
     :global([data-scene-active="false"]) .meta-link-card__face,
     .meta-link-card:is(:hover, :focus-visible) .meta-link-card__face { animation-play-state: paused; }
 

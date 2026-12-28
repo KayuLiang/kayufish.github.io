@@ -570,6 +570,7 @@ main:has(> .blog-archive) { background: var(--color-surface-orange); }
 .blog-index-grid > [data-blog-entry] { width: 100%; max-width: var(--card-width); justify-self: center; }
 .timeline { margin-top: 90px; }
 .timeline h2 { margin-bottom: 30px; font-size: var(--text-section-title); }
+.timeline .meta-card-list { gap: clamp(16px, 2.2vw, 36px); }
 
 .project-hero { padding: 130px 0 80px; }
 .project-hero__title { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 30px; margin-bottom: 44px; }
@@ -958,10 +959,10 @@ body[data-page="home"] #main-content:has(.profile-juice.is-draining) .hero {
       opacity: var(--in);
       translate: 0 calc(22px * (1 - var(--in)));
     }
-    #contact .social-link:nth-child(1) { --delay: .5; }
-    #contact .social-link:nth-child(2) { --delay: .56; }
-    #contact .social-link:nth-child(3) { --delay: .62; }
-    #contact .social-link:nth-child(4) { --delay: .68; }
+    #contact :nth-child(1 of .social-link) { --delay: .5; }
+    #contact :nth-child(2 of .social-link) { --delay: .56; }
+    #contact :nth-child(3 of .social-link) { --delay: .62; }
+    #contact :nth-child(4 of .social-link) { --delay: .68; }
   }
 }
 
