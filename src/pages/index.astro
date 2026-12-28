@@ -37,7 +37,7 @@ const profileNotes = [
     <h1 id="hero-title" data-layout-key="hero-title" data-layout-label="Hero / 字标" aria-label="KAYU">
       <KayuWordmark aria-hidden="true" />
     </h1>
-    <img class="hero__character" data-layout-key="hero-character" data-layout-label="Hero / 卡鱼角色立绘" src="/images/kayu-character.png" width="1668" height="2388" alt="白色毛发、橙色纹样的卡鱼，肩披蓝色衣料" fetchpriority="high" />
+    <img class="hero__character" data-layout-key="hero-character" data-layout-label="Hero / 卡鱼角色立绘" src="/images/kayu-character.webp" width="1668" height="2388" alt="白色毛发、橙色纹样的卡鱼，肩披蓝色衣料" fetchpriority="high" />
   </section>
 
   <section id="about-kayu" class="bio-section home-scene" data-home-scene data-scene-index="1" data-layout-canvas-background="#ff780c" aria-labelledby="about-kayu-title">
@@ -88,167 +88,6 @@ const profileNotes = [
       </a>
     </div>
 
-    {/* Keep both earlier profile layouts out of the scene and keyboard order. */}
-    {false && <>
-    <div class="about-composite page-shell">
-      <header class="about-composite__header">
-        <SectionHeader title="关于卡鱼" english="IDENTITY ARCHIVE" note="设定、创作与关注的事，都放在同一张展开的角色档案里。" />
-        <div class="kayu-stickers" aria-label="KAYUs Menu 视觉贴纸">
-          <span class="kayu-sticker kayu-sticker--red"><b>KAYU<small>s</small></b><b>MENU</b></span>
-          <span class="kayu-sticker kayu-sticker--black"><b>KAYU<small>s</small></b><b>MENU</b></span>
-        </div>
-      </header>
-
-      <div class="about-composite__stage reveal">
-        <div class="about-art" aria-label="卡鱼角色正面全装与侧面素描设定">
-          <span class="about-art__orange" aria-hidden="true"></span>
-          <span class="about-art__paper" aria-hidden="true"></span>
-          <span class="about-art__halftone" aria-hidden="true"></span>
-          <img class="about-art__symbol about-art__symbol--star" src="/assets/icons/ignoredone/vol-08/star-geometric-shards-solid.png" alt="" aria-hidden="true" />
-          <img class="about-art__symbol about-art__symbol--frame" src="/assets/icons/ignoredone/vol-08/frame-four-shards-solid.png" alt="" aria-hidden="true" />
-          <figure class="about-art__sketch" aria-hidden="true">
-            <img src="/images/characters/kayu-side.webp" width="1679" height="2800" alt="" loading="lazy" />
-          </figure>
-          <figure class="about-art__front">
-            <img src="/images/characters/kayu-front-full.webp" width="1807" height="2800" alt="卡鱼角色正面全装设定" loading="lazy" />
-          </figure>
-        </div>
-
-        <div class="liquid-glass about-dossier">
-          <article class="about-dossier__lead">
-            <div class="about-dossier__icon" aria-hidden="true">
-              <img src="/assets/icons/ignoredone/vol-04/circle-fold-abstract-solid.png" alt="" />
-            </div>
-            <div>
-              <p class="micro-label">WHO IS KAYU / 山上之海</p>
-              <h2 id="about-kayu-title">鲨鱼与白熊，<br />在云端相遇。</h2>
-              <p>卡鱼诞生于海与极地想象之间，住在“山上之海”。关于时间、梦境与情绪的能力仍会继续生长；比起写死的神谱，我更愿意把他留成一段可以不断续写的设定。</p>
-            </div>
-          </article>
-
-          <div class="about-dossier__topics">
-            <article class="about-topic">
-              <div class="about-topic__icon" aria-hidden="true"><img src="/assets/icons/ignoredone/vol-08/layers-slanted-three-solid.png" alt="" /></div>
-              <p class="micro-label">01 / MAKING</p>
-              <h3>我在创作</h3>
-              <p>画画、写歌，也做游戏。这个网站负责把散落在互联网各处的作品重新收回来。</p>
-            </article>
-            <article class="about-topic">
-              <div class="about-topic__icon" aria-hidden="true"><img src="/assets/icons/ignoredone/vol-08/molecule-ring-hex-solid.png" alt="" /></div>
-              <p class="micro-label">02 / RESEARCH</p>
-              <h3>我在关注</h3>
-              <p>教育情境中的社会情感学习与性别少数实践，以及人与 AI 等非人主体如何建立情感关系。</p>
-              <small>欢迎交流；这里不提供心理咨询。</small>
-            </article>
-          </div>
-
-          <footer class="about-dossier__footer">
-            <p class="about-dossier__pending"><span aria-hidden="true">03</span><b>背面设定绘制中</b><small>REAR VIEW / PENDING</small></p>
-            <a class="collage-cta collage-cta--dark" href="/character/">
-              <span>查看稿件与立绘</span>
-              <img src="/assets/icons/ignoredone/vol-02/arrow-down-right-square-solid.png" alt="" aria-hidden="true" />
-            </a>
-          </footer>
-        </div>
-      </div>
-    </div>
-
-    <div class="page-shell bio-intro">
-      <SectionHeader title="关于卡鱼" english="IDENTITY ARCHIVE" note="从正面开始，认识住在山上之海的卡鱼。" />
-      <div class="bio-intro__copy reveal">
-        <p class="bio-intro__index" aria-hidden="true">K—03</p>
-        <div class="liquid-glass bio-intro__glass">
-          <p class="micro-label">CHARACTER TURNAROUND / WORK IN PROGRESS</p>
-          <h2 id="about-kayu-title">三种穿法，<br />同一条卡鱼。</h2>
-          <p>全装、外裤与基础体已经归档。侧面被压成蓝图残影，背面仍然留白——没画完的部分就诚实地继续等。</p>
-          <a class="collage-cta" href="/character/">
-            <span>进入稿件与立绘展厅</span>
-            <strong aria-hidden="true">↘</strong>
-          </a>
-        </div>
-        <p class="bio-intro__aside">这次不把角色塞进资料卡里。向下滚动，人物会像分色印刷一样叠进同一个橙色舞台。</p>
-      </div>
-    </div>
-
-    <div class="turnaround-stage collage-stage reveal" aria-label="卡鱼角色全装、外裤、基础体、侧面与背面设定展示">
-      <div class="turnaround-stage__sticky">
-        <svg class="turnaround-stage__geometry" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <circle cx="548" cy="492" r="344" />
-          <circle cx="548" cy="492" r="278" stroke-dasharray="7 13" />
-          <path d="M204 492h688M548 148v688M305 249l486 486M791 249 305 735" />
-          <path class="turnaround-stage__arc" d="M72 742c286-118 504-91 729 19 196 96 385 90 735-28" />
-          <path class="turnaround-stage__measure" d="M110 205h218m-218 0v26m218-26v26M1200 178h238m-238 0v26m238-26v26" />
-        </svg>
-
-        <div class="turnaround-stage__title" aria-hidden="true">
-          <span>VECTOR</span>
-          <span>BREAKTHROUGH</span>
-        </div>
-
-        <figure class="turnaround-view turnaround-view--side" aria-hidden="true">
-          <img src="/images/characters/kayu-side.webp" width="1679" height="2800" alt="" loading="lazy" />
-          <span class="turnaround-view__halftone" aria-hidden="true"></span>
-        </figure>
-
-        <figure class="turnaround-view turnaround-view--echo turnaround-view--base" aria-hidden="true">
-          <img src="/images/characters/kayu-front-base.webp" width="1807" height="2800" alt="" loading="lazy" />
-        </figure>
-
-        <figure class="turnaround-view turnaround-view--echo turnaround-view--trousers" aria-hidden="true">
-          <img src="/images/characters/kayu-front-trousers.webp" width="1807" height="2800" alt="" loading="lazy" />
-        </figure>
-
-        <figure class="turnaround-view turnaround-view--front">
-          <figcaption><span>PRIMARY / FULL</span><strong>全装 · FRONT</strong></figcaption>
-          <img src="/images/characters/kayu-front-full.webp" width="1807" height="2800" alt="卡鱼角色正面全装设定" loading="lazy" />
-        </figure>
-
-        <figure class="turnaround-view turnaround-view--rear">
-          <figcaption><span>REAR VIEW</span><strong>背面 · REAR</strong></figcaption>
-          <img src="/images/characters/kayu-rear.webp" width="1807" height="3000" alt="卡鱼角色背面全装设定" loading="lazy" />
-        </figure>
-
-        <aside class="liquid-glass collage-dossier">
-          <p class="micro-label">OUTFIT LAYERS / 服装层级</p>
-          <h3>把设定稿<br />叠成一张海报。</h3>
-          <ol>
-            <li><span>FULL</span>全装</li>
-            <li><span>TROUSERS</span>外裤</li>
-            <li><span>BASE</span>基础体</li>
-          </ol>
-          <a class="collage-cta collage-cta--dark" href="/character/">
-            <span>查看全部稿件</span>
-            <strong aria-hidden="true">↗</strong>
-          </a>
-        </aside>
-
-        <div class="turnaround-stage__legend" aria-hidden="true">
-          <span>原色立绘</span>
-          <span>蓝图残影</span>
-          <span>橙色半调</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="page-shell bio-notes reveal">
-      <article class="bio-note bio-note--lead">
-        <p class="micro-label">WHO IS KAYU / 山上之海</p>
-        <h3>鲨鱼与白熊，在云端相遇。</h3>
-        <p>卡鱼是诞生于海与极地想象之间的幻想角色，住在“山上之海”。关于时间、梦境与情绪的能力仍会继续生长；比起写死的神谱，我更愿意把他留成一段可以不断续写的设定。</p>
-      </article>
-      <article class="bio-note">
-        <span class="bio-note__number">01</span>
-        <h3>我在创作</h3>
-        <p>画画、写歌，也做游戏。这个网站负责把散落在互联网各处的作品重新收回来。</p>
-      </article>
-      <article class="bio-note">
-        <span class="bio-note__number">02</span>
-        <h3>我在关注</h3>
-        <p>教育情境中的社会情感学习与性别少数实践，以及人与 AI 等非人主体如何建立情感关系。</p>
-        <small>欢迎交流；这里不提供心理咨询。</small>
-      </article>
-    </div>
-    </>}
   </section>
 
   <ProjectCinema />
@@ -342,36 +181,41 @@ const profileNotes = [
       const animate = !reducedMotion.matches;
 
       // Change the stacking order while the departing card is edge-on.
-      if (animate) {
-        await previous.animate([
-          { transform: getComputedStyle(previous).transform },
-          { transform: `translate(${-direction * 7}%, 6%) rotate(${direction * 5}deg) perspective(1100px) rotateX(-19deg)`, offset: .44 },
-          { transform: `${edge} rotateX(-90deg)` },
-        ], { duration: 270, easing: 'cubic-bezier(.48,0,.83,.5)' }).finished;
-      }
+      try {
+        if (animate) {
+          await previous.animate([
+            { transform: getComputedStyle(previous).transform },
+            { transform: `translate(${-direction * 7}%, 6%) rotate(${direction * 5}deg) perspective(1100px) rotateX(-19deg)`, offset: .44 },
+            { transform: `${edge} rotateX(-90deg)` },
+          ], { duration: 270, easing: 'cubic-bezier(.48,0,.83,.5)' }).finished;
+        }
 
-      current = (current + direction + cards.length) % cards.length;
-      cards.forEach((card, i) => {
-        const active = i === current;
-        card.dataset.position = ['front', 'right', 'left'][(i - current + cards.length) % cards.length];
-        card.dataset.bottom = String(card === previous);
-        card.tabIndex = active ? 0 : -1;
-        card.setAttribute('aria-pressed', String(active));
-        const title = card.querySelector('strong')!.textContent ?? '';
-        card.setAttribute('aria-label', active ? `${title}，翻到下一张` : title);
-        if (active) card.setAttribute('aria-describedby', `${card.id}-copy`);
-        else card.removeAttribute('aria-describedby');
-      });
-      if (deck.contains(document.activeElement)) cards[current].focus({ preventScroll: true });
+        current = (current + direction + cards.length) % cards.length;
+        cards.forEach((card, i) => {
+          const active = i === current;
+          card.dataset.position = ['front', 'right', 'left'][(i - current + cards.length) % cards.length];
+          card.dataset.bottom = String(card === previous);
+          card.tabIndex = active ? 0 : -1;
+          card.setAttribute('aria-pressed', String(active));
+          const title = card.querySelector('strong')!.textContent ?? '';
+          card.setAttribute('aria-label', active ? `${title}，翻到下一张` : title);
+          if (active) card.setAttribute('aria-describedby', `${card.id}-copy`);
+          else card.removeAttribute('aria-describedby');
+        });
+        if (deck.contains(document.activeElement)) cards[current].focus({ preventScroll: true });
 
-      if (animate) {
-        await previous.animate([
-          { transform: `${edge} rotateX(90deg)` },
-          { transform: `translate(${-direction * 16}%, 16%) rotate(${-direction * 10}deg) perspective(1100px) rotateX(44deg)`, offset: .36 },
-          { transform: 'var(--pose)' },
-        ], { duration: 360, easing: 'cubic-bezier(.18,.72,.27,1)' }).finished;
+        if (animate) {
+          await previous.animate([
+            { transform: `${edge} rotateX(90deg)` },
+            { transform: `translate(${-direction * 16}%, 16%) rotate(${-direction * 10}deg) perspective(1100px) rotateX(44deg)`, offset: .36 },
+            { transform: 'var(--pose)' },
+          ], { duration: 360, easing: 'cubic-bezier(.18,.72,.27,1)' }).finished;
+        }
+      } catch {
+        // An interrupted animation rejects `.finished`; keep the deck usable.
+      } finally {
+        turning = false;
       }
-      turning = false;
     }
 
     cards.forEach(card => {

@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import TagList from './TagList.astro';
+import { getImageSize } from '../lib/image-size';
 import '../styles/blog-transitions.css';
 
 interface Props {
@@ -15,6 +16,8 @@ const Heading = archive ? 'h2' : 'h3';
 const { title, cover, portraitCover, pubDate, tags, categories } = post.data;
 const label = tags.includes('年度纪事') ? '年度纪事' : archive ? categories.join(' / ') : categories[0];
 const date = pubDate.toISOString().slice(0, 10);
+const coverSize = getImageSize(cover);
+const portraitSize = portraitCover ? getImageSize(portraitCover) : undefined;
 ---
 
 <a
@@ -34,7 +37,17 @@ const date = pubDate.toISOString().slice(0, 10);
     <Heading>{title}</Heading>
   </header>
   <div class="media">
-    <img src={cover} data-portrait={portraitCover} alt={archive ? post.data.coverAlt : ''} loading="lazy" />
+    <img
+      src={cover}
+      width={coverSize?.width}
+      height={coverSize?.height}
+      data-portrait={portraitCover}
+      data-portrait-width={portraitSize?.width}
+      data-portrait-height={portraitSize?.height}
+      alt={archive ? post.data.coverAlt : ''}
+      loading="lazy"
+      decoding="async"
+    />
   </div>
 </a>
 
@@ -44,6 +57,8 @@ const date = pubDate.toISOString().slice(0, 10);
     const card = image.closest<HTMLElement>('.blog-board__post')!;
     const column = card.parentElement!;
     const cover = image.src;
+    const coverWidth = image.getAttribute('width');
+    const coverHeight = image.getAttribute('height');
     const portrait = image.dataset.portrait;
     const media = image.parentElement!;
     function fit() {
@@ -52,6 +67,12 @@ const date = pubDate.toISOString().slice(0, 10);
       const usePortrait = Boolean(portrait) && frame < .82;
       if (portrait && usePortrait !== (image.src !== cover)) {
         image.src = usePortrait ? portrait : cover;
+        const width = usePortrait ? image.dataset.portraitWidth : coverWidth;
+        const height = usePortrait ? image.dataset.portraitHeight : coverHeight;
+        if (width && height) {
+          image.width = Number(width);
+          image.height = Number(height);
+        }
         return;
       }
       if (!image.naturalHeight) return;

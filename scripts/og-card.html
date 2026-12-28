@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: "Barlow Condensed";
+    src: url("../public/fonts/barlow-condensed/barlow-condensed-800.woff2") format("woff2");
+    font-weight: 800;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Jost";
+    src: url("../public/fonts/jost/jost-800.woff2") format("woff2");
+    font-weight: 800;
+    font-display: block;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background: #faf7f3;
+    color: #1f3a5a;
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  }
+  .frame {
+    position: absolute;
+    inset: 26px;
+    border: 4px solid #1f3a5a;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .sun {
+    position: absolute;
+    right: -92px;
+    top: 96px;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: #ff780c;
+  }
+  .sun::after {
+    content: "";
+    position: absolute;
+    inset: -40px;
+    border-radius: 50%;
+    border: 2px dashed rgb(31 58 90 / .35);
+  }
+  .character {
+    position: absolute;
+    right: 32px;
+    bottom: -60px;
+    height: 615px;
+    width: auto;
+    filter: drop-shadow(10px 12px 0 rgb(31 58 90 / .22));
+  }
+  .content {
+    position: absolute;
+    left: 70px;
+    top: 78px;
+    width: 620px;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    border: 2px solid #1f3a5a;
+    background: #ffffff;
+    box-shadow: 4px 4px 0 #1f3a5a;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .kicker i {
+    width: 12px;
+    height: 12px;
+    background: #fb4e10;
+    display: inline-block;
+  }
+  .wordmark {
+    display: block;
+    width: 430px;
+    height: auto;
+    margin-top: 26px;
+    color: #1f3a5a;
+  }
+  h1 {
+    margin-top: 22px;
+    font-size: 54px;
+    line-height: 1.1;
+    font-weight: 900;
+    letter-spacing: .02em;
+  }
+  .footer {
+    position: absolute;
+    left: 70px;
+    bottom: 54px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .footer span {
+    padding: 6px 16px;
+    background: #1f3a5a;
+    color: #faf7f3;
+  }
+  .footer em {
+    font-style: normal;
+    color: #fb4e10;
+  }
+  .dots {
+    position: absolute;
+    left: 70px;
+    bottom: 118px;
+    width: 140px;
+    height: 14px;
+    background-image: radial-gradient(circle, #1f3a5a 3.5px, transparent 4px);
+    background-size: 14px 14px;
+    opacity: .6;
+  }
+</style>
+</head>
+<body>
+  <div class="frame"></div>
+  <div class="sun"></div>
+  <img class="character" src="../public/images/kayu-character.webp" alt="" />
+  <div class="content">
+    <div class="kicker"><i></i>KAYU'S LIFE PARK</div>
+    <svg class="wordmark" viewBox="0 1 2143.68 840" xmlns="http://www.w3.org/2000/svg">
+      <rect x="5" y="6" width="2133.68" height="830" fill="none" stroke="currentColor" stroke-width="10"/>
+      <g fill="currentColor" transform="translate(0 841) scale(.87 -1)">
+        <g transform="scale(1.2)"><path transform="translate(-72 0)" d="M72 700V0H274V700ZM463 700 263.59264 309.03596 507 0H742L484.68236 326.69680L675.0819835797288 700Z"/></g>
+        <path transform="translate(588.0 0)" d="M195 113H565L560 256H201ZM378 413 471 203 460 153 540 0H760L378 747L-3 0H217L298 160L286 203Z"/>
+        <path transform="translate(1138.0 0)" d="M468 700 345 455 221 700H-3L246 278V0H444V280L692 700Z"/>
+        <path transform="translate(1808 32.42507) scale(1 .95367847)" d="M67 700V230Q67 159 90.0 109.0Q113 59 153.5 27.5Q194 -4 247.5 -19.0Q301 -34 361 -34Q422 -34 475.0 -19.0Q528 -4 569.0 27.5Q610 59 633.0 109.0Q656 159 656 230V700H462V246Q462 198 437.0 168.5Q412 139 361 139Q311 139 286.0 168.5Q261 198 261 246V700Z"/>
+      </g>
+    </svg>
+    <h1>卡鱼的一切世界</h1>
+  </div>
+  <div class="dots"></div>
+  <div class="footer"><span>kayufish.link</span><em>2026</em></div>
+</body>
+</html>

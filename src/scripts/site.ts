@@ -7,16 +7,26 @@ const nav = document.querySelector<HTMLElement>('#site-nav');
 const navToggle = document.querySelector<HTMLButtonElement>('#nav-toggle');
 const mobileNavMenu = document.querySelector<HTMLDetailsElement>('#mobile-nav-menu');
 
+const navHiddenKey = 'kayu-nav-hidden';
+const readSession = (key: string) => {
+  try { return sessionStorage.getItem(key); } catch { return null; }
+};
+const writeSession = (key: string, value: string | null) => {
+  try {
+    if (value === null) sessionStorage.removeItem(key);
+    else sessionStorage.setItem(key, value);
+  } catch {}
+};
+
 function setNavHidden(hidden: boolean) {
   if (!nav || !navToggle) return;
   nav.dataset.visibility = hidden ? 'hidden' : 'shown';
   navToggle.setAttribute('aria-expanded', String(!hidden));
   navToggle.setAttribute('aria-label', hidden ? '展开导航' : '收起导航');
-  if (hidden) sessionStorage.setItem('kayu-nav-hidden', 'true');
-  else sessionStorage.removeItem('kayu-nav-hidden');
+  writeSession(navHiddenKey, hidden ? 'true' : null);
 }
 
-if (sessionStorage.getItem('kayu-nav-hidden') === 'true') setNavHidden(true);
+if (readSession(navHiddenKey) === 'true') setNavHidden(true);
 navToggle?.addEventListener('click', () => {
   setNavHidden(nav?.dataset.visibility === 'shown');
 });
@@ -34,18 +44,14 @@ options?.addEventListener('click', (event) => {
   if (event.target === options) options.close();
 });
 
-let savedTheme = 'system';
-try {
-  savedTheme = localStorage.getItem('kayu-theme') ?? 'system';
-} catch {}
+const effectiveTheme = root.dataset.theme === 'dark' ? 'dark' : 'light';
 
 document.querySelectorAll<HTMLInputElement>('input[name="theme"]').forEach((radio) => {
-  radio.checked = radio.value === savedTheme;
+  radio.checked = radio.value === effectiveTheme;
   radio.addEventListener('change', () => {
-    const value = radio.value;
+    const value = radio.value === 'dark' ? 'dark' : 'light';
     try { localStorage.setItem('kayu-theme', value); } catch {}
-    if (value === 'system') delete root.dataset.theme;
-    else root.dataset.theme = value;
+    root.dataset.theme = value;
   });
 });
 
@@ -96,7 +102,9 @@ if (homeMain && homeScenes.length) {
   body.classList.add('home-scenes-ready');
 
   const juiceLayer = document.querySelector<HTMLElement>('#profile-juice');
-  const juice = juiceLayer ? createJuice(juiceLayer, homeScenes[1], reducedMotion) : null;
+  const profileScene = homeMain.querySelector<HTMLElement>('#about-kayu');
+  const profileIndex = profileScene ? homeScenes.indexOf(profileScene) : -1;
+  const juice = juiceLayer && profileScene ? createJuice(juiceLayer, profileScene, reducedMotion) : null;
   const wheelInputWindow = 500;
   const sceneWheelTravel = 900;
   let activeScene = 0;
@@ -107,8 +115,8 @@ if (homeMain && homeScenes.length) {
   let scrollTimer = 0;
 
   // Touching open water should never intercept the cards or their links.
-  homeScenes[1]?.addEventListener('pointerdown', (event) => {
-    if (activeScene !== 1 || transitionLocked || event.button !== 0 || root.dataset.layoutMode === 'edit') return;
+  profileScene?.addEventListener('pointerdown', (event) => {
+    if (activeScene !== profileIndex || transitionLocked || event.button !== 0 || root.dataset.layoutMode === 'edit') return;
     if ((event.target as Element).closest('button, a')) return;
     juice?.touch(event.clientX / window.innerWidth);
   });
@@ -126,11 +134,10 @@ if (homeMain && homeScenes.length) {
   let wheelGesture: WheelGesture | null = null;
 
   const sceneVariant = (from: number, to: number): WheelGesture['variant'] => {
-    const first = Math.min(from, to);
-    const last = Math.max(from, to);
-    if (first === 0 && last === 1) return 'juice';
-    if (first === 2 && last === 3) return 'stack';
-    if (first === 3 && last === 4) return 'fade';
+    const pair = [homeScenes[from]?.id ?? '', homeScenes[to]?.id ?? ''].sort().join('|');
+    if (pair === 'about-kayu|home') return 'juice';
+    if (pair === 'blog|project') return 'stack';
+    if (pair === 'blog|contact') return 'fade';
     return 'layer';
   };
 
@@ -179,7 +186,7 @@ if (homeMain && homeScenes.length) {
     if (!transitionLayer) return;
     // Keep the final frame in place until the destination or rollback is positioned.
     if (transitionLayer.dataset.variant === 'stack') {
-      reel.style.removeProperty('transform');
+      reel?.style.removeProperty('transform');
       homeMain.style.removeProperty('--stack');
     } else if (transitionLayer.dataset.variant === 'fade') {
       homeMain.style.removeProperty('--contact-progress');
@@ -192,13 +199,14 @@ if (homeMain && homeScenes.length) {
     transitionLayer.removeAttribute('data-direction');
   };
 
-  const blog = homeScenes[3];
-  const leadPost = blog.querySelector<HTMLElement>('.lead .blog-board__post');
-  const reel = projectStage!.querySelector<HTMLElement>('.cinema__reel')!;
+  const blog = homeMain.querySelector<HTMLElement>('#blog');
+  const leadPost = blog?.querySelector<HTMLElement>('.lead .blog-board__post') ?? null;
+  const reel = projectStage?.querySelector<HTMLElement>('.cinema__reel') ?? null;
 
   // The same project canvas travels under the actual lead post in both directions.
   // Measure the destination relative to Blog so the scroll itself doesn't move it.
   const drawStack = (from: number, fraction: number) => {
+    if (!blog || !reel) return;
     const p = homeScenes[from] === blog ? 1 - fraction : fraction;
     const post = (leadPost ?? blog).getBoundingClientRect();
     const page = blog.getBoundingClientRect();
@@ -219,7 +227,7 @@ if (homeMain && homeScenes.length) {
   type BlogTransition = { from: number; variant: 'stack' | 'fade' };
   const drawBlogTransition = ({ from, variant }: BlogTransition, fraction: number) => {
     if (variant === 'stack') drawStack(from, fraction);
-    else homeMain.style.setProperty('--contact-progress', String(homeScenes[from] === blog ? fraction : 1 - fraction));
+    else if (blog) homeMain.style.setProperty('--contact-progress', String(homeScenes[from] === blog ? fraction : 1 - fraction));
   };
 
   const playBlogTransition = async (scene: BlogTransition, start = 0, commit = true) => {

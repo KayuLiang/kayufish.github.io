@@ -1,6 +1,12 @@
 ---
 import KayuTheFish from '../assets/kayu-the-fish.svg';
 
+interface Props {
+  showSettings?: boolean;
+}
+
+const { showSettings = false } = Astro.props;
+
 const section = Astro.url.pathname.split('/')[1];
 const onHome = !section;
 const brandHref = onHome ? '#home' : '/';
@@ -66,7 +72,9 @@ const links = items.map((item, index) => {
       </div>
     </details>
 
-    <button class="ticket-nav__settings" id="open-options" type="button" aria-label="设置" title="设置" aria-haspopup="dialog" aria-controls="options-panel"></button>
+    {showSettings && (
+      <button class="ticket-nav__settings" id="open-options" type="button" aria-label="切换深浅色" title="切换深浅色" aria-haspopup="dialog" aria-controls="options-panel"></button>
+    )}
   </div>
   <button class="ticket-nav__toggle" id="nav-toggle" type="button" aria-label="收起导航" aria-controls="site-nav-bar" aria-expanded="true">
     <span aria-hidden="true"></span>

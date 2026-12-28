@@ -16,7 +16,7 @@
   font-family: "LXGW Neo ZhiSong";
   font-weight: 400;
   font-display: swap;
-  src: local("IPAmjMincho"), local("IPAexMincho"), url("/fonts/LXGWNeoZhiSong.ttf") format("truetype");
+  src: url("/fonts/LXGWNeoZhiSong.woff2") format("woff2");
 }
 .article-shell .prose:has(.studio-photo) { font: 1.06rem/1.92 "Newsreader", "LXGW Neo ZhiSong", "Songti SC", SimSun, serif; }
 .article-shell .prose:has(.studio-photo) h2 { font: 900 1.38rem/1.35 var(--font-display); }

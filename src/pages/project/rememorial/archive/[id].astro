@@ -13,7 +13,7 @@ const { archive, data } = Astro.props;
 const { Content } = await render(archive);
 ---
 
-<BaseLayout title={`${data.title} — RE: Memorial 档案`} description={data.summary} pageKey="project" image={data.image}>
+<BaseLayout title={`${data.title} — RE: Memorial 档案`} description={data.summary} pageKey="project" image={data.image} readingTheme ogType="article">
   <article class="archive-detail">
     <figure class="archive-detail__image"><img src={data.image} alt={data.imageAlt} width="1200" height="900" /></figure>
     <div class="archive-detail__copy">

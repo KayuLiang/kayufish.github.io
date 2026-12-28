@@ -9,15 +9,23 @@ interface Props {
   pageKey?: 'home' | 'project' | 'blog' | 'about' | 'article';
   image?: string;
   depth?: 'complex' | 'maximal';
+  readingTheme?: boolean;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
 }
 
+const defaultImage = '/og-image.png';
 const {
   title,
   description,
   pageKey = 'article',
-  image = '/images/kayu-character.png',
+  image = defaultImage,
   depth = 'complex',
+  readingTheme = false,
+  ogType = 'website',
+  publishedTime,
 } = Astro.props;
+const isDefaultImage = image === defaultImage;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 let LayoutLab: typeof import('../components/LayoutLab.astro').default | null = null;
 if (import.meta.env.DEV) {
@@ -37,23 +45,33 @@ if (import.meta.env.DEV) {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(image, Astro.site)} />
-    <meta property="og:type" content="website" />
+    <meta property="og:image:alt" content={isDefaultImage ? 'KAYU — 卡鱼的一切世界 · kayufish.link' : title} />
+    {isDefaultImage && <meta property="og:image:width" content="1200" />}
+    {isDefaultImage && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="kayufish.link" />
+    <meta property="og:type" content={ogType} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
     <title>{title}</title>
     <script is:inline>
       (() => {
         document.documentElement.classList.add('js');
+        let theme = 'light';
         try {
           const saved = localStorage.getItem('kayu-theme');
-          if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+          if (saved === 'light' || saved === 'dark') theme = saved;
+          else if (matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
         } catch {}
+        document.documentElement.dataset.theme = theme;
       })();
     </script>
   </head>
   <body data-page={pageKey}>
     <div id="site-canvas" class="site-canvas">
       <a class="skip-link" href="#main-content">跳到主要内容</a>
-      <TicketNav />
-      <OptionsPanel />
+      <TicketNav showSettings={readingTheme} />
+      {readingTheme && <OptionsPanel />}
       <main id="main-content"><slot /></main>
       <footer class="site-footer">
         <p class="site-footer__domain">KAYUFISH.LINK · 2026</p>
