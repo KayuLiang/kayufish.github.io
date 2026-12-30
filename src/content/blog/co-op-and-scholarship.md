@@ -12,6 +12,10 @@ tags: ["随笔"]
 
 <p>终于清醒了一点了之后，一边改申请的文书材料，一边清邮件，收到了学院的通知，拿到学业表现奖学金了。</p>
 
+<figure class="studio-photo" data-ratio="0.6667" style="width:100%"><a href="/images/co-op-and-scholarship/scholarship.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看大图"><img src="/images/co-op-and-scholarship/scholarship.jpg" width="1200" height="1800" loading="lazy" alt="学院发来的学业表现奖学金 C 等获奖通知"></a></figure>
+
 <p>天呐，这可是大学四年头一次，估计也是唯一一次了。不过我大三这个成绩居然也只能拿C等，也不知道是学院没钱了，还是上面的awardee都是满绩选手。</p>
 
 <p>今天去武汉找放任口、头头和虎老师跨年了，另一个四人小群里朋友们也是一直在打喷。好热闹呀，突然感到自己对这样热闹的生活心向往之，大家就这样一起热闹一辈子吧。</p>
+
+<figure class="studio-photo" data-ratio="0.6667" style="width:100%"><a href="/images/co-op-and-scholarship/group-chat.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看大图"><img src="/images/co-op-and-scholarship/group-chat.jpg" width="1200" height="1800" loading="lazy" alt="朋友们在四人小群里聊打喷，凌晨三点二十分还在玩。"></a></figure>
