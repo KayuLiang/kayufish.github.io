@@ -27,7 +27,7 @@ const englishWords = (readableText.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) ?? [
 const readingMinutes = Math.max(1, Math.ceil(chineseCharacters / 300 + englishWords / 200));
 ---
 
-<BaseLayout title={`${post.data.title} — 卡鱼 Blog`} description={post.data.description} pageKey="blog" image={post.data.cover} ogType="article" publishedTime={post.data.pubDate.toISOString()}>
+<BaseLayout title={`${post.data.title} — 卡鱼 Blog`} description={post.data.description ?? post.data.title} pageKey="blog" image={post.data.cover} ogType="article" publishedTime={post.data.pubDate.toISOString()}>
   <ReadingProgress />
   <article class="article-shell" style={{ 'view-transition-name': `post-${post.id}` }}>
     <div class="article-toolbar">
@@ -41,7 +41,7 @@ const readingMinutes = Math.max(1, Math.ceil(chineseCharacters / 300 + englishWo
     </div>
     <header class="article-header">
       <h1>{post.data.title}</h1>
-      <p class="article-header__description">{post.data.description}</p>
+      {post.data.description && <p class="article-header__description">{post.data.description}</p>}
       <TagList tags={post.data.tags} label="文章标签" />
       <p class="article-reading-time">预计阅读 {readingMinutes} 分钟</p>
     </header>

@@ -1,6 +1,5 @@
 ---
 title: "联机游戏和奖学金"
-description: "大家就这样一起热闹一辈子吧。"
 pubDate: "2026-12-30"
 categories: ["卡鱼的碎碎念"]
 tags: ["随笔"]

@@ -534,7 +534,7 @@ main:has(> .article-shell) {
 }
 .article-header__description { margin: 14px 0 0; color: var(--color-text-muted); font-size: 1.0625rem; }
 .article-header:has(.tag-list) { padding-bottom: 18px; }
-.article-header .tag-list { margin-top: 12px; font-size: .875rem; }
+.article-header .tag-list, .article-header h1 + .tag-list { margin-top: 12px; font-size: .875rem; }
 .article-shell .prose { max-width: 700px; font-size: clamp(1rem, 1.5vw, 1.0625rem); letter-spacing: .02em; }
 .article-shell .prose :is(h2, h3) { line-height: 1.5; }
 .article-shell .prose h2 { margin: 2.6em 0 1.15em; padding: 0; border: 0; font-size: 1.35em; }

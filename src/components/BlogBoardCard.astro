@@ -21,7 +21,7 @@ const portraitSize = portraitCover ? getImageSize(portraitCover) : undefined;
 ---
 
 <a
-  class="blog-board__post"
+  class:list={['blog-board__post', { compact: !cover }]}
   style={{ 'view-transition-name': `post-${post.id}` }}
   href={`/blog/${post.id}/`}
   title={title}
@@ -36,8 +36,8 @@ const portraitSize = portraitCover ? getImageSize(portraitCover) : undefined;
     </div>
     <Heading>{title}</Heading>
   </header>
-  <div class="media">
-    {cover ? (
+  {cover && (
+    <div class="media">
       <img
         src={cover}
         width={coverSize?.width}
@@ -49,10 +49,8 @@ const portraitSize = portraitCover ? getImageSize(portraitCover) : undefined;
         loading="lazy"
         decoding="async"
       />
-    ) : (
-      <p class="excerpt">{post.data.description}</p>
-    )}
-  </div>
+    </div>
+  )}
 </a>
 
 <script>
@@ -114,6 +112,12 @@ const portraitSize = portraitCover ? getImageSize(portraitCover) : undefined;
   /* Archive rows grow with the title instead of sharing a fixed viewport height. */
   [data-blog-entry] { container-type: inline-size; grid-template-rows: auto auto; }
   [data-blog-entry] .media { width: 100%; aspect-ratio: 1.63; }
+  .blog-board__post.compact {
+    container-type: inline-size;
+    flex: none;
+    height: fit-content;
+    grid-template-rows: auto;
+  }
   header { padding: .1em .2em 0; min-width: 0; }
   .meta {
     display: flex;
@@ -151,21 +155,10 @@ const portraitSize = portraitCover ? getImageSize(portraitCover) : undefined;
     background: color-mix(in srgb, var(--color-structure-navy) 6%, var(--color-bg));
   }
   img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
-  .excerpt {
-    display: grid;
-    place-items: center;
-    height: 100%;
-    margin: 0;
-    padding-inline: 10%;
-    font: 500 clamp(16px, 5cqi, 32px)/1.8 var(--font-reading);
-    text-align: center;
-    text-wrap: balance;
-  }
   .contain { object-fit: contain; object-position: center; }
   @container (max-height: 230px) and (min-aspect-ratio: 1.45) {
     header { grid-area: 1 / 1 / -1 / 2; align-self: center; width: 59%; }
     .media { grid-area: 1 / 1 / -1 / 2; width: 37%; justify-self: end; }
-    .excerpt { font-size: clamp(11px, 3cqi, 16px); }
     h3 { font-size: clamp(14px, min(4.7cqi, 16cqh), 22px); }
     .meta { font-size: clamp(10px, 2.8cqi, 13px); }
   }

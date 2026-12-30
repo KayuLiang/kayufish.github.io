@@ -98,7 +98,7 @@ const { latest, annual, recent } = selectBoard(posts.map(post => ({
     flex: var(--weight, 1) 1 0;
     gap: var(--gap);
   }
-  .lead { flex-grow: calc(var(--weight, 1) * 1.15); }
+  .lead { flex-grow: calc(var(--weight, 1) * 1.15); justify-content: center; }
   .lead:only-child, .lead:has(+ .recent[hidden]) { max-width: min(100%, 92svh); margin-inline: auto; }
   .recent { flex-grow: 1.2; gap: calc(var(--gap) * .65); }
   .recent[hidden], .pager[hidden] { display: none; }
@@ -138,6 +138,10 @@ const { latest, annual, recent } = selectBoard(posts.map(post => ({
     }
     /* Give a single landscape cover a nearly square frame on tall screens. */
     .blog-board:has(.lead:only-child):not(:has([data-portrait])) { height: min(82svh, 114vw); }
+    .blog-board:has(.lead > .compact) {
+      grid-template-rows: auto auto;
+      height: min(82svh, 136vw);
+    }
     .lead { display: contents; }
     .blog-board__heading, .recent { grid-column: 1 / -1; }
     .blog-board__heading .blog-button { padding-inline: 1.25em; }
