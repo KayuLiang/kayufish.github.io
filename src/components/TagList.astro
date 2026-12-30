@@ -10,7 +10,7 @@ const names = tags.map(tag => tag.trim().replace(/^#+/, '')).filter(Boolean);
 
 {names.length > 0 && (
   <ul class="tag-list" aria-label={label}>
-    {names.map(name => <li><span aria-hidden="true">#</span>{name}</li>)}
+    {names.map(name => <li data-tag={name}><span aria-hidden="true">#</span>{name}</li>)}
   </ul>
 )}
 
@@ -27,7 +27,7 @@ const names = tags.map(tag => tag.trim().replace(/^#+/, '')).filter(Boolean);
     font-weight: 600;
     line-height: 1.5;
   }
-  li {
+  li:not([hidden]) {
     display: inline-flex;
     align-items: center;
     max-width: 100%;

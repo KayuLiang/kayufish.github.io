@@ -21,8 +21,8 @@ const filters = ['全部', '创作存档', '开发日志', '卡鱼的碎碎念']
         {filters.map((filter, index) => <button class="filter-button" type="button" data-filter={filter} aria-pressed={index === 0 ? 'true' : 'false'}>{filter}</button>)}
       </div>
       <div class="blog-index-grid" id="blog-grid">
-        {posts.map((post, index) => (
-          <BlogBoardCard post={post} latest={index === 0} archive />
+        {posts.map(post => (
+          <BlogBoardCard post={post} archive />
         ))}
       </div>
       <section class="timeline" aria-labelledby="timeline-title">

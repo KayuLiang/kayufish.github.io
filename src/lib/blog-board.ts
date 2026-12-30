@@ -10,6 +10,23 @@ export function monthStart(today: string) {
   return last.toISOString().slice(0, 10);
 }
 
+export function isRecent(date: string, today: string) {
+  return date >= monthStart(today) && date <= today;
+}
+
+// Static pages can stay open across midnight or return from the back/forward cache.
+export function refreshDaily(update: () => void) {
+  let timer: number;
+  function refresh() {
+    window.clearTimeout(timer);
+    update();
+    const nextDay = Date.parse(todayInChina() + 'T00:00:00+08:00') + 86400000;
+    timer = window.setTimeout(refresh, nextDay - Date.now());
+  }
+  refresh();
+  window.addEventListener('pageshow', refresh);
+}
+
 export function selectBoard<T extends { id: string; date: string; annual: boolean }>(
   posts: T[], today: string,
 ) {
@@ -17,10 +34,9 @@ export function selectBoard<T extends { id: string; date: string; annual: boolea
     .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
   const latest = published[0];
   const journal = published.find(post => post.annual);
-  const since = monthStart(today);
   return {
     latest,
     annual: journal === latest ? undefined : journal,
-    recent: published.filter(post => post !== latest && post !== journal && post.date >= since),
+    recent: published.filter(post => post !== latest && post !== journal && isRecent(post.date, today)),
   };
 }

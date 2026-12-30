@@ -1,17 +1,17 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import TagList from './TagList.astro';
+import { isRecent, todayInChina } from '../lib/blog-board';
 import { getImageSize } from '../lib/image-size';
 import '../styles/blog-transitions.css';
 
 interface Props {
   post: CollectionEntry<'blog'>;
-  latest?: boolean;
   hidden?: boolean;
   archive?: boolean;
 }
 
-const { post, latest, hidden, archive } = Astro.props;
+const { post, hidden, archive } = Astro.props;
 const Heading = archive ? 'h2' : 'h3';
 const { title, cover, portraitCover, pubDate, tags, categories } = post.data;
 const label = tags.includes('年度纪事') ? '年度纪事' : archive ? categories.join(' / ') : categories[0];
@@ -31,7 +31,7 @@ const portraitSize = portraitCover ? getImageSize(portraitCover) : undefined;
 >
   <header>
     <div class="meta">
-      <TagList tags={latest ? ['NEW', label] : [label]} label="文章标签" />
+      <TagList tags={isRecent(date, todayInChina()) ? ['NEW', label] : [label]} label="文章标签" />
       <time datetime={date}>{date.replaceAll('-', '.')}</time>
     </div>
     <Heading>{title}</Heading>
@@ -54,6 +54,16 @@ const portraitSize = portraitCover ? getImageSize(portraitCover) : undefined;
 </a>
 
 <script>
+  import { isRecent, refreshDaily, todayInChina } from '../lib/blog-board';
+
+  refreshDaily(() => {
+    const today = todayInChina();
+    document.querySelectorAll<HTMLElement>('.blog-board__post [data-tag="NEW"]').forEach(badge => {
+      const date = badge.closest('.blog-board__post')!.querySelector('time')!.dateTime;
+      badge.hidden = !isRecent(date, today);
+    });
+  });
+
   // Calculate the crop from the space left after the actual title has wrapped.
   document.querySelectorAll<HTMLImageElement>('.blog-board__post img').forEach(image => {
     const card = image.closest<HTMLElement>('.blog-board__post')!;

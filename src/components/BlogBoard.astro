@@ -18,7 +18,7 @@ const { latest, annual, recent } = selectBoard(posts.map(post => ({
       <h2><span lang="en">BLOG</span>记录</h2>
       <a class="blog-button" href="/blog/">全部记录</a>
     </header>
-    {latest && <BlogBoardCard post={latest.post} latest />}
+    {latest && <BlogBoardCard post={latest.post} />}
   </div>
   {annual && (
     <div class="annual">
@@ -43,7 +43,7 @@ const { latest, annual, recent } = selectBoard(posts.map(post => ({
 </div>
 
 <script>
-  import { monthStart, todayInChina } from '../lib/blog-board';
+  import { isRecent, refreshDaily, todayInChina } from '../lib/blog-board';
 
   function setupRecent(recent: HTMLElement) {
     const cards = Array.from(recent.querySelectorAll('a'));
@@ -51,8 +51,8 @@ const { latest, annual, recent } = selectBoard(posts.map(post => ({
     let first = 0;
 
     function render(step = 0) {
-      const since = monthStart(todayInChina());
-      const count = cards.filter(card => card.querySelector('time')!.dateTime >= since).length;
+      const today = todayInChina();
+      const count = cards.filter(card => isRecent(card.querySelector('time')!.dateTime, today)).length;
       recent.hidden = count === 0;
       if (!count) return;
       // Leave room for the thumbnail, metadata and the longest headline on any page.
@@ -70,14 +70,8 @@ const { latest, annual, recent } = selectBoard(posts.map(post => ({
 
     pager.querySelectorAll('button').forEach(button =>
       button.addEventListener('click', () => render(Number(button.dataset.step))));
-    function refresh() {
-      render();
-      const nextDay = Date.parse(todayInChina() + 'T00:00:00+08:00') + 86400000;
-      window.setTimeout(refresh, nextDay - Date.now());
-    }
-    refresh();
+    refreshDaily(render);
     new ResizeObserver(() => render()).observe(recent);
-    window.addEventListener('pageshow', () => render());
   }
   document.querySelectorAll<HTMLElement>('.blog-board .recent').forEach(setupRecent);
 </script>
