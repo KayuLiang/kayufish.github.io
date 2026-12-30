@@ -16,7 +16,7 @@ const Heading = archive ? 'h2' : 'h3';
 const { title, cover, portraitCover, pubDate, tags, categories } = post.data;
 const label = tags.includes('年度纪事') ? '年度纪事' : archive ? categories.join(' / ') : categories[0];
 const date = pubDate.toISOString().slice(0, 10);
-const coverSize = getImageSize(cover);
+const coverSize = cover ? getImageSize(cover) : undefined;
 const portraitSize = portraitCover ? getImageSize(portraitCover) : undefined;
 ---
 
@@ -37,17 +37,21 @@ const portraitSize = portraitCover ? getImageSize(portraitCover) : undefined;
     <Heading>{title}</Heading>
   </header>
   <div class="media">
-    <img
-      src={cover}
-      width={coverSize?.width}
-      height={coverSize?.height}
-      data-portrait={portraitCover}
-      data-portrait-width={portraitSize?.width}
-      data-portrait-height={portraitSize?.height}
-      alt={archive ? post.data.coverAlt : ''}
-      loading="lazy"
-      decoding="async"
-    />
+    {cover ? (
+      <img
+        src={cover}
+        width={coverSize?.width}
+        height={coverSize?.height}
+        data-portrait={portraitCover}
+        data-portrait-width={portraitSize?.width}
+        data-portrait-height={portraitSize?.height}
+        alt={archive ? post.data.coverAlt ?? '' : ''}
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      <p class="excerpt">{post.data.description}</p>
+    )}
   </div>
 </a>
 
@@ -147,10 +151,21 @@ const portraitSize = portraitCover ? getImageSize(portraitCover) : undefined;
     background: color-mix(in srgb, var(--color-structure-navy) 6%, var(--color-bg));
   }
   img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+  .excerpt {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    margin: 0;
+    padding-inline: 10%;
+    font: 500 clamp(16px, 5cqi, 32px)/1.8 var(--font-reading);
+    text-align: center;
+    text-wrap: balance;
+  }
   .contain { object-fit: contain; object-position: center; }
   @container (max-height: 230px) and (min-aspect-ratio: 1.45) {
     header { grid-area: 1 / 1 / -1 / 2; align-self: center; width: 59%; }
     .media { grid-area: 1 / 1 / -1 / 2; width: 37%; justify-self: end; }
+    .excerpt { font-size: clamp(11px, 3cqi, 16px); }
     h3 { font-size: clamp(14px, min(4.7cqi, 16cqh), 22px); }
     .meta { font-size: clamp(10px, 2.8cqi, 13px); }
   }

@@ -10,8 +10,8 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     categories: z.array(z.enum(['创作存档', '开发日志', '卡鱼的碎碎念'])),
     tags: z.array(z.string()).default([]),
-    cover: z.string(),
-    coverAlt: z.string(),
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
     portraitCover: z.string().optional(),
   }),
 });
