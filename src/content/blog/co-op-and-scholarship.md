@@ -8,6 +8,8 @@ tags: ["随笔"]
 
 <p>前天和朋友联机打星露谷打到凌晨三点，大家一起抢着给草莓浇水，一起下矿洞打怪，一起吐槽星露谷的钓鱼实在是太难上手了。最后是我困得实在受不了才下号不玩了。</p>
 
+<figure class="studio-photo" data-ratio="1.6000" style="width:100%"><a href="/images/co-op-and-scholarship/stardew-valley.png" target="_blank" rel="noopener noreferrer" aria-label="查看大图"><img src="/images/co-op-and-scholarship/stardew-valley.png" width="3024" height="1890" loading="lazy" alt="和朋友们在《星露谷物语》的鹈鹕镇广场上合影"></a></figure>
+
 <p>昨天早上十一点半才起床，感觉迷迷糊糊的，先灌了两口咖啡，吃完麦当劳又觉得还没睡醒，坐到床边咖啡的效果又慢慢涌上来了，半梦半醒的。</p>
 
 <p>终于清醒了一点了之后，一边改申请的文书材料，一边清邮件，收到了学院的通知，拿到学业表现奖学金了。</p>
